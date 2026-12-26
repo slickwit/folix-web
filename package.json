@@ -1,5 +1,6 @@
 {
   "name": "folix-web",
+  "packageManager": "pnpm@12.30.1",
   "type": "module",
   "version": "0.0.1",
   "engines": {
