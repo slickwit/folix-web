@@ -35,9 +35,9 @@ export const siteConfig = {
         supportHours: 'Monday – Saturday, 8:00 AM to 6:00 PM PHT',
     },
     navigation: [
+        { label: 'Pricing', href: '/#pricing' },
         { label: 'How It Works', href: '/#problem-solution' },
         { label: 'Industries', href: '/#verticals' },
-        { label: 'Pricing', href: '/#pricing' },
         { label: 'Features', href: '/#features' },
         { label: 'FAQ', href: '/#faq' },
     ] satisfies NavItem[],
