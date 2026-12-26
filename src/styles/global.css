@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, 'Segoe UI', sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono:
+        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        'Liberation Mono', 'Courier New', monospace;
+
+    --color-canvas: #090d16;
+    --color-surface: #0f172a;
+    --color-surface-inset: #0b1120;
+    --color-surface-raised: #131c31;
+    --color-border-subtle: #1e293b;
+    --color-border-strong: #334155;
+    --color-ink-primary: #f8fafc;
+    --color-ink-secondary: #94a3b8;
+    --color-ink-muted: #64748b;
+    --color-brand: #10b981;
+    --color-brand-bright: #34d399;
+    --color-brand-deep: #059669;
+}
+
+:root {
+    color-scheme: dark;
+    --surface-canvas: #090d16;
+    --surface-elevated: #0f172a;
+    --surface-inset: #0b1120;
+    --border-subtle: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-emerald: #10b981;
+    --accent-ring: #34d399;
+    --paper-bg: #ffffff;
+    --paper-ink: #0f172a;
+}
+
+@layer base {
+    html {
+        background-color: var(--surface-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        overflow-x: clip;
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    body {
+        min-height: 100dvh;
+        background-color: var(--surface-canvas);
+        color: var(--text-primary);
+        overflow-x: clip;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background-color: rgba(16, 185, 129, 0.25);
+        color: #f8fafc;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent-ring);
+        outline-offset: 2px;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary {
+        cursor: pointer;
+    }
+}
+
+/* Reserved strictly for printable receipt, visit summary, and intake sheet previews */
+.print-document-preview {
+    background-color: var(--paper-bg);
+    color: var(--paper-ink);
+    color-scheme: light;
+}
