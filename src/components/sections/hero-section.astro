@@ -1,0 +1,269 @@
+---
+import {
+    CheckCircle2,
+    FileCheck2,
+    Printer,
+    QrCode,
+    ShieldCheck,
+    Wallet,
+} from 'lucide-react';
+import { siteConfig } from '../../config/site';
+import CtaButton from '../ui/cta-button.astro';
+import ScreenshotFrame from '../ui/screenshot-frame.astro';
+
+const queueRows = [
+    {
+        time: '10:00 AM',
+        patient: 'Maria Santos',
+        detail: 'Oral prophylaxis · FDI #16, #26',
+        type: 'Booked',
+        consent: 'RA 10173 signed',
+        status: 'In Progress',
+        statusClasses:
+            'border-emerald-500/30 bg-emerald-500/15 text-emerald-300',
+    },
+    {
+        time: '10:20 AM',
+        patient: 'Paolo Reyes',
+        detail: 'Toothache consult · FDI #36 (M, O, D)',
+        type: 'Walk-in',
+        consent: 'QR linked',
+        status: 'Checked In',
+        statusClasses: 'border-sky-500/30 bg-sky-500/15 text-sky-300',
+    },
+    {
+        time: '11:00 AM',
+        patient: 'Camille Dizon',
+        detail: 'Orthodontic adjustment · Dr. Bautista',
+        type: 'Booked',
+        consent: 'On file',
+        status: 'Scheduled',
+        statusClasses: 'border-slate-700 bg-slate-800/90 text-slate-300',
+    },
+];
+---
+
+<section
+    aria-labelledby="hero-heading"
+    class="relative border-b border-slate-800/80 py-12 sm:py-16 lg:py-24"
+>
+    <div
+        class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(16,185,129,0.10),transparent)]"
+        aria-hidden="true"
+    ></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div class="lg:col-span-5">
+                <div class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1 text-xs font-medium text-emerald-400">
+                    <span
+                        class="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                        aria-hidden="true"
+                    ></span>
+                    <span>Built for Philippine clinics and service desks</span>
+                </div>
+
+                <h1
+                    id="hero-heading"
+                    class="mt-5 text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]"
+                >
+                    Reception, signed intake, and daily collections in one
+                    clinic desk.
+                </h1>
+
+                <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+                    Replace paper clipboards, Viber intake photos, and
+                    end-of-day GCash guesswork. Folix keeps scheduled bookings,
+                    walk-in queues, treatment records, and HMO receivables
+                    accurate across your front desk.
+                </p>
+
+                <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <CtaButton
+                        href={siteConfig.registerUrl}
+                        variant="primary"
+                        size="lg"
+                    >
+                        Start {siteConfig.trialDays}-day free trial
+                    </CtaButton>
+                    <CtaButton
+                        href="#problem-solution"
+                        variant="secondary"
+                        size="lg"
+                    >
+                        See how reception runs
+                    </CtaButton>
+                </div>
+
+                <dl class="mt-8 grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-6 text-sm sm:grid-cols-2">
+                    <div class="flex items-start gap-2.5">
+                        <QrCode
+                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                            aria-hidden="true"
+                        />
+                        <div>
+                            <dt class="font-medium text-slate-200">
+                                QR Studio & RA 10173 consent
+                            </dt>
+                            <dd class="mt-0.5 text-xs text-slate-400">
+                                Digital signatures on private tenant storage
+                            </dd>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-2.5">
+                        <Wallet
+                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                            aria-hidden="true"
+                        />
+                        <div>
+                            <dt class="font-medium text-slate-200">
+                                Cash, GCash & HMO ledger
+                            </dt>
+                            <dd class="mt-0.5 text-xs text-slate-400">
+                                Confirmed PHP totals separated from claims
+                            </dd>
+                        </div>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="min-w-0 lg:col-span-7">
+                <ScreenshotFrame
+                    alt="Folix reception workspace showing today's scheduled and walk-in queue, linked RA 10173 intake status, PHP collections ledger, and printable payment receipt preview."
+                    title="Daily Reception & Collections Workspace"
+                    urlPath="app.folix.com/workspace/check-ins"
+                    statusLabel="Asia/Manila · PHP"
+                    caption="Dark-slate workspace for all-day front-desk comfort, paired with clean white-paper layouts strictly for printed receipts and summaries."
+                >
+                    <div class="space-y-4 p-3.5 sm:p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-3.5">
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-semibold text-slate-100">
+                                    San Lorenzo Dental &amp; Family Clinic
+                                </p>
+                                <p class="text-xs text-slate-400">
+                                    Today’s reception board · 2 booked, 1
+                                    walk-in active
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+                                <ShieldCheck
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                />
+                                <span>Dental Preset</span>
+                            </span>
+                        </div>
+
+                        <div class="space-y-2">
+                            {queueRows.map((row) => (
+                                <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800/90 bg-slate-900/80 p-3 sm:flex-row sm:items-center">
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="font-mono text-xs text-slate-400 tabular-nums">
+                                                {row.time}
+                                            </span>
+                                            <span class="text-sm font-medium text-slate-100">
+                                                {row.patient}
+                                            </span>
+                                            <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[11px] text-slate-300">
+                                                {row.type}
+                                            </span>
+                                        </div>
+                                        <p class="mt-1 truncate text-xs text-slate-400">
+                                            {row.detail}
+                                        </p>
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-2 sm:shrink-0">
+                                        <span class="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                                            <FileCheck2
+                                                className="h-3.5 w-3.5 text-emerald-400"
+                                                aria-hidden="true"
+                                            />
+                                            {row.consent}
+                                        </span>
+                                        <span
+                                            class:list={[
+                                                'rounded-full border px-2 py-0.5 text-[11px] font-medium',
+                                                row.statusClasses,
+                                            ]}
+                                        >
+                                            {row.status}
+                                        </span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-12">
+                            <div class="rounded-lg border border-slate-800 bg-[#0b1120] p-3.5 sm:col-span-7">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-medium text-slate-400">
+                                        Confirmed received today
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400">
+                                        <CheckCircle2
+                                            className="h-3.5 w-3.5"
+                                            aria-hidden="true"
+                                        />
+                                        Audited
+                                    </span>
+                                </div>
+                                <p class="mt-1.5 font-mono text-xl font-semibold text-slate-50 tabular-nums">
+                                    ₱14,850.00
+                                </p>
+                                <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 tabular-nums">
+                                    <span>Cash: ₱6,200</span>
+                                    <span>GCash: ₱8,650</span>
+                                </div>
+                                <div class="mt-3 border-t border-slate-800/90 pt-2.5 text-xs text-amber-300/90 tabular-nums">
+                                    Pending HMO claims (Maxicare): ₱4,500.00
+                                    kept separate
+                                </div>
+                            </div>
+
+                            <div class="print-document-preview rounded-lg border border-slate-200 p-3.5 shadow-md sm:col-span-5">
+                                <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                                    <span class="text-[11px] font-semibold text-slate-900">
+                                        Payment Receipt
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700">
+                                        <Printer
+                                            className="h-3 w-3"
+                                            aria-hidden="true"
+                                        />
+                                        Print sheet
+                                    </span>
+                                </div>
+                                <div class="mt-2 space-y-1 text-xs">
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-500">
+                                            Patient
+                                        </span>
+                                        <span class="font-medium text-slate-900">
+                                            Maria Santos
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-500">
+                                            Method
+                                        </span>
+                                        <span class="font-medium text-slate-900">
+                                            GCash · Confirmed
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between gap-2 border-t border-slate-200 pt-1.5 font-mono font-semibold text-slate-950 tabular-nums">
+                                        <span>Amount</span>
+                                        <span>₱2,500.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ScreenshotFrame>
+            </div>
+        </div>
+    </div>
+</section>
