@@ -1,0 +1,29 @@
+---
+import { siteConfig } from '../../config/site';
+import { verticals } from '../../data/verticals';
+import VerticalTabs from '../interactive/vertical-tabs';
+import SectionHeading from '../ui/section-heading.astro';
+---
+
+<section
+    id="verticals"
+    aria-labelledby="verticals-heading"
+    class="border-b border-slate-800/80 py-16 sm:py-20 lg:py-24"
+>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+            id="verticals-heading"
+            eyebrow="Built for Philippine practices"
+            title="One clinic core, tailored presets for every specialty"
+            description="Pick a starter setup preset with your clinic's terminology, PHP service catalog, and digital intake form—or customize every label to fit your front desk."
+        />
+
+        <div class="mt-10 sm:mt-12">
+            <VerticalTabs
+                client:visible
+                verticals={verticals}
+                registerUrl={siteConfig.registerUrl}
+            />
+        </div>
+    </div>
+</section>
