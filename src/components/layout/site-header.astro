@@ -1,0 +1,70 @@
+---
+import { siteConfig } from '../../config/site';
+import CtaButton from '../ui/cta-button.astro';
+import MobileNavDrawer from './mobile-nav-drawer';
+---
+
+<header class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-[#090d16]/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <a
+            href="/"
+            class="inline-flex items-center gap-2.5 rounded-md py-1 text-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+            aria-label={`${siteConfig.name} home`}
+        >
+            <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-7 w-7 shrink-0"
+                aria-hidden="true"
+            >
+                <path d="M30.5 10H55.5L50 21H25L30.5 10Z" fill="#10B981"></path>
+                <path
+                    d="M22 27H45L39.5 38H28L20 54H8.5L22 27Z"
+                    fill="#059669"
+                ></path>
+            </svg>
+            <span class="text-lg font-semibold tracking-tight text-slate-50">
+                {siteConfig.name}
+            </span>
+            <span class="hidden rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-slate-400 sm:inline-block">
+                PH
+            </span>
+        </a>
+
+        <nav
+            aria-label="Primary navigation"
+            class="hidden items-center gap-1 lg:flex"
+        >
+            {siteConfig.navigation.map((item) => (
+                <a
+                    href={item.href}
+                    class="rounded-md px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-900 hover:text-slate-50"
+                >
+                    {item.label}
+                </a>
+            ))}
+        </nav>
+
+        <div class="hidden items-center gap-2.5 lg:flex">
+            <CtaButton href={siteConfig.loginUrl} variant="ghost" size="sm">
+                Log in
+            </CtaButton>
+            <CtaButton
+                href={siteConfig.registerUrl}
+                variant="primary"
+                size="sm"
+            >
+                Start free trial
+            </CtaButton>
+        </div>
+
+        <MobileNavDrawer
+            client:load
+            navigation={siteConfig.navigation}
+            loginUrl={siteConfig.loginUrl}
+            registerUrl={siteConfig.registerUrl}
+            trialDays={siteConfig.trialDays}
+        />
+    </div>
+</header>

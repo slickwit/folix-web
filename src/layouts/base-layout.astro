@@ -1,0 +1,82 @@
+---
+import SiteFooter from '../components/layout/site-footer.astro';
+import SiteHeader from '../components/layout/site-header.astro';
+import { siteConfig } from '../config/site';
+import '../styles/global.css';
+
+interface Props {
+    title?: string;
+    description?: string;
+    canonicalPath?: string;
+    ogImage?: string;
+    noIndex?: boolean;
+}
+
+const {
+    title = `${siteConfig.name} — ${siteConfig.tagline}`,
+    description = siteConfig.description,
+    canonicalPath,
+    ogImage = '/favicon.svg',
+    noIndex = false,
+} = Astro.props;
+
+const baseSite = Astro.site ?? new URL(siteConfig.siteUrl);
+const canonicalUrl = new URL(
+    canonicalPath ?? Astro.url.pathname,
+    baseSite,
+).toString();
+const ogImageUrl = new URL(ogImage, baseSite).toString();
+---
+
+<!doctype html>
+<html lang="en-PH" class="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content={Astro.generator} />
+        <meta name="theme-color" content="#090d16" />
+
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonicalUrl} />
+        {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteConfig.name} />
+        <meta property="og:locale" content={siteConfig.locale} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content={ogImageUrl} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImageUrl} />
+    </head>
+    <body class="flex min-h-dvh flex-col bg-[#090d16] text-slate-50 antialiased">
+        <a
+            href="#main-content"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-slate-950 focus:shadow-lg"
+        >
+            Skip to main content
+        </a>
+
+        <SiteHeader />
+
+        <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+            <slot />
+        </main>
+
+        <SiteFooter />
+    </body>
+</html>

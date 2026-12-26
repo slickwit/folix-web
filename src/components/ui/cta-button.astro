@@ -1,0 +1,58 @@
+---
+interface Props {
+    href?: string;
+    variant?: 'primary' | 'secondary' | 'ghost';
+    size?: 'sm' | 'md' | 'lg';
+    fullWidth?: boolean;
+    ariaLabel?: string;
+    type?: 'button' | 'submit' | 'reset';
+    class?: string;
+}
+
+const {
+    href,
+    variant = 'primary',
+    size = 'md',
+    fullWidth = false,
+    ariaLabel,
+    type = 'button',
+    class: className = '',
+} = Astro.props;
+
+const baseClasses =
+    'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 disabled:pointer-events-none disabled:opacity-50';
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+    primary:
+        'bg-emerald-500 text-slate-950 font-semibold hover:bg-emerald-400 active:bg-emerald-500 shadow-sm shadow-emerald-950/60',
+    secondary:
+        'border border-slate-700/90 bg-slate-900/90 text-slate-100 hover:border-slate-600 hover:bg-slate-800/90',
+    ghost: 'text-slate-300 hover:bg-slate-900/80 hover:text-slate-50',
+};
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+    sm: 'min-h-9 px-3.5 py-1.5 text-sm',
+    md: 'min-h-11 px-4 py-2.5 text-sm',
+    lg: 'min-h-12 px-5 py-3 text-base',
+};
+
+const classes = [
+    baseClasses,
+    variantClasses[variant],
+    sizeClasses[size],
+    fullWidth ? 'w-full' : '',
+    className,
+]
+    .filter(Boolean)
+    .join(' ');
+---
+
+{href ? (
+    <a href={href} aria-label={ariaLabel} class={classes}>
+        <slot />
+    </a>
+) : (
+    <button type={type} aria-label={ariaLabel} class={classes}>
+        <slot />
+    </button>
+)}
