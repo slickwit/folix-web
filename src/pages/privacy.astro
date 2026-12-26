@@ -1,0 +1,171 @@
+---
+import { siteConfig } from '../config/site';
+import BaseLayout from '../layouts/base-layout.astro';
+
+const effectiveDate = '[EFFECTIVE DATE — UPDATE BEFORE LAUNCH]';
+---
+
+<BaseLayout
+    title="Privacy Policy (RA 10173) — Folix"
+    description="Template Privacy Policy aligned with the Philippine Data Privacy Act of 2012 (Republic Act No. 10173) for Folix."
+    canonicalPath="/privacy"
+>
+    <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <header class="border-b border-slate-800 pb-8">
+            <p class="text-sm font-medium text-emerald-400">
+                Philippine Data Privacy Act (RA 10173)
+            </p>
+            <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
+                Privacy Policy
+            </h1>
+            <p class="mt-3 text-sm text-slate-400">
+                Effective date: {effectiveDate}
+            </p>
+        </header>
+
+        <section
+            aria-label="Company and legal entity details placeholder"
+            class="mt-8 rounded-xl border border-amber-500/35 bg-amber-500/10 p-5 text-sm text-amber-100"
+        >
+            <p class="font-semibold text-amber-300">
+                [COMPANY / LEGAL ENTITY DETAILS]
+            </p>
+            <p class="mt-2 leading-relaxed">
+                Before publishing this policy in production, replace the
+                bracketed placeholders below with your verified Philippine legal
+                entity and National Privacy Commission (NPC) registration
+                details:
+            </p>
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-xs text-amber-100/90">
+                <li>[LEGAL ENTITY NAME]</li>
+                <li>[SEC / DTI REGISTRATION NUMBER]</li>
+                <li>[REGISTERED OFFICE ADDRESS, PHILIPPINES]</li>
+                <li>
+                    [DATA PROTECTION OFFICER NAME &amp; EMAIL — e.g.{' '}
+                    {siteConfig.contact.supportEmail}]
+                </li>
+            </ul>
+        </section>
+
+        <div class="mt-10 space-y-8 text-sm leading-relaxed text-slate-300">
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    1. Roles Under Republic Act No. 10173
+                </h2>
+                <p>
+                    {siteConfig.name} provides a multi-tenant clinic and service
+                    operations platform operated by{' '}
+                    <strong class="font-medium text-slate-100">
+                        [LEGAL ENTITY NAME]
+                    </strong>
+                    . For client, patient, intake, treatment, and payment
+                    records encoded inside an organization workspace, the
+                    subscribing clinic or business acts as the{' '}
+                    <strong class="font-medium text-slate-100">
+                        Personal Information Controller (PIC)
+                    </strong>
+                    , and {siteConfig.name} acts as a{' '}
+                    <strong class="font-medium text-slate-100">
+                        Personal Information Processor (PIP)
+                    </strong>{' '}
+                    acting strictly on the organization’s instructions.
+                </p>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    2. Information Processed on the Platform
+                </h2>
+                <ul class="list-disc space-y-1.5 pl-5 text-slate-300">
+                    <li>
+                        Workspace account details (owner and staff names, work
+                        emails, role assignments, authentication credentials,
+                        and optional two-factor/passkey metadata).
+                    </li>
+                    <li>
+                        Client and patient records managed by the organization
+                        (contact details, pinned safety alerts, service records,
+                        follow-up schedules, and payment ledger entries).
+                    </li>
+                    <li>
+                        Intake submissions, consent wording snapshots, and
+                        digital signatures completed by a client or authorized
+                        representative via QR or web intake links.
+                    </li>
+                    <li>
+                        Private attachments uploaded to service records (such as
+                        visit photos or PDF documents).
+                    </li>
+                </ul>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    3. Private Authenticated Media &amp; Signature Storage
+                </h2>
+                <p>
+                    Digital intake signatures and private visit attachments are
+                    stored on private storage disks—never in publicly indexed
+                    directories or public URLs. Access is served exclusively
+                    through authenticated, organization-scoped routes verified
+                    against the active tenant and staff role permissions.
+                </p>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    4. SMS &amp; Messaging Privacy
+                </h2>
+                <p>
+                    {siteConfig.name} provides privacy-safe 1-by-1{' '}
+                    <code class="rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 font-mono text-xs text-slate-200">
+                        sms:
+                    </code>{' '}
+                    reminder deep-links and 1-click copy templates for Messenger
+                    or Viber so front-desk staff message one recipient at a time
+                    instead of sending group texts that disclose other clients’
+                    mobile numbers.
+                </p>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    5. Audit Logs &amp; Historical Billing Immutability
+                </h2>
+                <p>
+                    Organization-scoped activity logs record key workspace
+                    actions (such as intake linking, service record revisions,
+                    and payment voids) without storing raw signature base64
+                    strings, invite tokens, passwords, or full sensitive intake
+                    answer payloads inside log metadata. Confirmed payment
+                    entries are immutable and cannot be deleted; corrections
+                    void the erroneous entry with an actor, timestamp, and
+                    reason and create a replacement entry.
+                </p>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    6. Data Subject Rights Under RA 10173
+                </h2>
+                <p>
+                    Under the Philippine Data Privacy Act of 2012, data subjects
+                    hold rights including the right to be informed, access,
+                    rectification, erasure or blocking (subject to lawful clinic
+                    retention and financial recordkeeping rules), objection,
+                    data portability, and to file a complaint with the National
+                    Privacy Commission (NPC). Patients seeking to exercise
+                    rights over clinic records should contact the relevant
+                    clinic directly; workspace account inquiries may be sent to{' '}
+                    <a
+                        href={`mailto:${siteConfig.contact.supportEmail}`}
+                        class="font-medium text-emerald-400 hover:text-emerald-300"
+                    >
+                        {siteConfig.contact.supportEmail}
+                    </a>{' '}
+                    or [DATA PROTECTION OFFICER EMAIL].
+                </p>
+            </section>
+        </div>
+    </article>
+</BaseLayout>

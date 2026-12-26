@@ -1,0 +1,143 @@
+---
+import { siteConfig } from '../config/site';
+import BaseLayout from '../layouts/base-layout.astro';
+
+const effectiveDate = '[EFFECTIVE DATE — UPDATE BEFORE LAUNCH]';
+---
+
+<BaseLayout
+    title="Terms of Service — Folix"
+    description="Template SaaS Terms of Service for Folix, including BIR EOPT supplementary-document receipt clarification."
+    canonicalPath="/terms"
+>
+    <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <header class="border-b border-slate-800 pb-8">
+            <p class="text-sm font-medium text-emerald-400">
+                SaaS Terms &amp; Conditions
+            </p>
+            <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
+                Terms of Service
+            </h1>
+            <p class="mt-3 text-sm text-slate-400">
+                Effective date: {effectiveDate}
+            </p>
+        </header>
+
+        <section
+            aria-label="Company and legal entity details placeholder"
+            class="mt-8 rounded-xl border border-amber-500/35 bg-amber-500/10 p-5 text-sm text-amber-100"
+        >
+            <p class="font-semibold text-amber-300">
+                [COMPANY / LEGAL ENTITY DETAILS]
+            </p>
+            <p class="mt-2 leading-relaxed">
+                Replace all bracketed placeholders with your finalized corporate
+                and tax registration details before commercial launch:
+            </p>
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-xs text-amber-100/90">
+                <li>[LEGAL ENTITY NAME]</li>
+                <li>[SEC / DTI REGISTRATION NUMBER]</li>
+                <li>[REGISTERED OFFICE ADDRESS, PHILIPPINES]</li>
+                <li>
+                    [BILLING &amp; SUPPORT CONTACT — e.g.{' '}
+                    {siteConfig.contact.supportEmail}]
+                </li>
+            </ul>
+        </section>
+
+        <div class="mt-10 space-y-8 text-sm leading-relaxed text-slate-300">
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    1. Service Scope &amp; Free Trial
+                </h2>
+                <p>
+                    {siteConfig.name} provides a multi-tenant clinic and service
+                    operations software-as-a-service (SaaS) platform. New
+                    organizations may evaluate the platform under a{' '}
+                    {siteConfig.trialDays}-day free trial. Subscription tiers
+                    and Philippine Peso (PHP) pricing displayed on the marketing
+                    site are placeholder rates subject to confirmation prior to
+                    billing activation.
+                </p>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    2. Organization Ownership &amp; Staff Access
+                </h2>
+                <p>
+                    Each subscribing clinic or service business retains full
+                    ownership of its client directory, intake submissions,
+                    service records, attachments, and payment ledger entries.
+                    Workspace owners are responsible for managing staff
+                    invitations, Owner vs. Staff role permissions, and obtaining
+                    appropriate Data Privacy Act (RA 10173) consents from their
+                    clients and patients.
+                </p>
+            </section>
+
+            <section class="space-y-2.5 rounded-xl border border-slate-700 bg-slate-900/80 p-5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    3. BIR EOPT Receipt &amp; Supplementary Document
+                    Clarification
+                </h2>
+                <p>
+                    Payment receipts generated inside {siteConfig.name} (in A5
+                    Standard, Thermal 80mm, or Thermal 58mm formats) are{' '}
+                    <strong class="font-medium text-slate-100">
+                        Payment Acknowledgment Receipts / supplementary
+                        documents—not an official BIR-accredited POS or CAS
+                        invoice
+                    </strong>
+                    . Under the Philippine Ease of Paying Taxes (EOPT) Act,
+                    subscribing businesses remain solely responsible for issuing
+                    BIR-registered invoices or official tax documents and
+                    confirming tax treatment (including VAT-registered, Non-VAT,
+                    Senior Citizen, and PWD discounts) with their licensed
+                    accountant or Revenue District Office.
+                </p>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    4. Historical Billing Immutability &amp; Records
+                </h2>
+                <p>
+                    To preserve accurate cash-drawer and audit trails, confirmed
+                    payment entries inside {siteConfig.name} cannot be
+                    permanently deleted. Errors must be corrected through the
+                    platform’s void-and-replace workflow, which retains who
+                    voided the entry, when, and the stated reason.
+                </p>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    5. Acceptable Use &amp; Account Security
+                </h2>
+                <p>
+                    Users must safeguard login credentials, enable two-factor
+                    authentication or passkeys where available, avoid uploading
+                    unlawful content, and refrain from attempting to access
+                    records belonging to another tenant organization.
+                </p>
+            </section>
+
+            <section class="space-y-2.5">
+                <h2 class="text-lg font-semibold text-slate-50">
+                    6. Limitation of Liability &amp; Governing Law
+                </h2>
+                <p>
+                    To the maximum extent permitted by law,{' '}
+                    <strong class="font-medium text-slate-100">
+                        [LEGAL ENTITY NAME]
+                    </strong>{' '}
+                    shall not be liable for indirect or consequential losses
+                    arising from clinical decisions, tax filing errors, or
+                    misuse of supplementary receipt documents. These Terms are
+                    governed by the laws of the Republic of the Philippines.
+                </p>
+            </section>
+        </div>
+    </article>
+</BaseLayout>

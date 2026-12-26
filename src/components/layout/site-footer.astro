@@ -139,10 +139,20 @@ const currentYear = new Date().getFullYear();
             <p>
                 &copy; {currentYear} {siteConfig.name}. All rights reserved.
             </p>
-            <p>
-                Designed for RA 10173 consent workflows and private
-                organization-scoped records.
-            </p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                    href="/privacy"
+                    class="text-slate-400 transition-colors hover:text-emerald-400"
+                >
+                    Privacy Policy (RA 10173)
+                </a>
+                <a
+                    href="/terms"
+                    class="text-slate-400 transition-colors hover:text-emerald-400"
+                >
+                    Terms of Service
+                </a>
+            </div>
         </div>
     </div>
 </footer>
