@@ -154,15 +154,6 @@ export default function PricingToggle({
                     );
                 })}
             </div>
-
-            <p className="text-center text-xs leading-relaxed text-slate-400">
-                Placeholder PHP rates shown above are editable in{' '}
-                <code className="rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
-                    src/data/pricing.ts
-                </code>{' '}
-                before launch. Final pricing and BIR billing details are
-                confirmed prior to subscription activation.
-            </p>
         </div>
     );
 }

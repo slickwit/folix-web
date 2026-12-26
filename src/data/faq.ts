@@ -31,9 +31,8 @@ export const faqItems: FaqItem[] = [
     },
     {
         id: 'beyond-dental',
-        question:
-            'We are not a dental clinic. Will Folix still fit our workflow?',
-        answer: 'Yes. Folix runs on an industry-agnostic core where you can customize terminology labels (for example: Patients, Guests, or Pet Owners; Treatments, Sessions, or Consultations). Dental clinics get an optional FDI tooth-charting and HMO preset, while aesthetic clinics, veterinary clinics, optical shops, salons, spas, and general practices can start from tailored presets or a clean general workspace.',
+        question: 'Will Folix fit my appointment or service business?',
+        answer: 'Yes. Folix runs on an industry-agnostic core where you can customize terminology labels (for example: Clients, Guests, or Pet Owners; Treatments, Sessions, or Consultations). Salons, spas, aesthetic and wellness studios, dental and medical clinics, vet and pet care teams, optical shops, studios, and general service businesses can start from tailored presets or a general workspace. Dental FDI tooth charting and HMO receivables are optional modules you can enable if needed.',
     },
     {
         id: 'free-trial',

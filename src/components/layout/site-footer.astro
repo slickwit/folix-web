@@ -1,5 +1,5 @@
 ---
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { siteConfig } from '../../config/site';
 
 const currentYear = new Date().getFullYear();
@@ -35,10 +35,9 @@ const currentYear = new Date().getFullYear();
                 </a>
 
                 <p class="mt-3.5 max-w-md text-sm leading-relaxed text-slate-400">
-                    Multi-tenant clinic and service operations built for
-                    Philippine front desks—bringing QR intake, RA 10173 consent
-                    signatures, daily queues, treatment records, and audited PHP
-                    collections into one workspace.
+                    Front-desk tools for Philippine appointment and service
+                    businesses, bringing QR intake, daily queues, service
+                    records, and audited PHP collections into one workspace.
                 </p>
 
                 <div class="mt-5 inline-flex flex-wrap items-center gap-2 rounded-lg border border-slate-800/90 bg-slate-900/60 px-3 py-2 text-xs text-slate-300">
@@ -105,31 +104,8 @@ const currentYear = new Date().getFullYear();
                             {siteConfig.contact.supportEmail}
                         </a>
                     </li>
-                    <li class="flex items-start gap-2.5">
-                        <Phone
-                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                            aria-hidden="true"
-                        />
-                        <a
-                            href={siteConfig.contact.phoneHref}
-                            class="hover:text-emerald-400"
-                        >
-                            {siteConfig.contact.phoneDisplay}
-                        </a>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <MapPin
-                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                            aria-hidden="true"
-                        />
-                        <span>{siteConfig.contact.location}</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <Clock
-                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                            aria-hidden="true"
-                        />
-                        <span>{siteConfig.contact.supportHours}</span>
+                    <li class="text-sm leading-relaxed text-slate-400">
+                        {siteConfig.contact.supportLabel}
                     </li>
                 </ul>
             </div>

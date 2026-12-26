@@ -13,8 +13,7 @@ export interface PricingTier {
 }
 
 /**
- * Placeholder PHP pricing tiers grounded in verified Folix workspace capabilities.
- * Editable before launch. All plans begin with the platform's 30-day free trial.
+ * PHP pricing tiers. All plans begin with the platform's 30-day free trial.
  */
 export const pricingTiers: PricingTier[] = [
     {
@@ -23,9 +22,9 @@ export const pricingTiers: PricingTier[] = [
         monthlyPricePhp: 1490,
         annualMonthlyPricePhp: 1240,
         annualTotalPhp: 14880,
-        priceNote: 'Placeholder rate · billed in PHP',
+        priceNote: 'Billed in PHP',
         audience:
-            'For independent practitioners and single-chair clinics replacing paper charts and spreadsheets.',
+            'For independent practitioners and solo service businesses replacing paper records and spreadsheets.',
         ctaLabel: 'Start Free Trial',
         features: [
             '1 organization workspace (Asia/Manila default)',
@@ -37,43 +36,39 @@ export const pricingTiers: PricingTier[] = [
         ],
     },
     {
-        id: 'clinic-team',
-        name: 'Clinic Team',
-        monthlyPricePhp: 2990,
+        id: 'service-team',
+        name: 'Team',
+        monthlyPricePhp: 2999,
         annualMonthlyPricePhp: 2490,
         annualTotalPhp: 29880,
-        priceNote: 'Placeholder rate · billed in PHP',
+        priceNote: 'Billed in PHP',
         audience:
-            'For busy Philippine clinics with receptionists, associate doctors, and HMO receivables.',
+            'For appointment and service businesses with front-desk staff and providers.',
         highlighted: true,
-        badge: 'Most Practical for Clinics',
+        badge: 'Popular for Teams',
         ctaLabel: 'Start Free Trial',
         features: [
             'Everything in Solo Desk, plus multi-staff team invitations',
-            'Dental FDI tooth & surface charting + all industry presets',
-            'Third-party HMO & corporate receivables tracking',
+            'Optional Dental FDI tooth charting and HMO receivables modules',
             'Role-based permissions for reception, providers, and owners',
             'Revision history on service records & void/replace payment audit',
             'QR Studio printable counter standees and financial reports',
         ],
     },
     {
-        id: 'multi-branch',
-        name: 'Multi-Branch',
+        id: 'business',
+        name: 'Business',
         monthlyPricePhp: 5990,
         annualMonthlyPricePhp: 4990,
         annualTotalPhp: 59880,
-        priceNote: 'Placeholder rate · up to 3 branch workspaces',
+        priceNote: 'Billed in PHP',
         audience:
-            'For growing clinic groups operating separate branch workspaces under one leadership team.',
+            'For growing appointment and service businesses with larger teams.',
         ctaLabel: 'Start Free Trial',
         features: [
-            'Up to 3 isolated branch organization workspaces',
-            'Instant workspace switching with strict tenant data isolation',
             'Custom intake form templates and standardized service catalogs',
             'VAT-registered workspace toggle and printable table reports',
             'Full organization-scoped staff activity log per branch',
-            'Assisted catalog setup with our Manila onboarding team',
         ],
     },
 ];

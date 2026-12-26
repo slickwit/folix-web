@@ -16,9 +16,9 @@ export interface NavItem {
 export const siteConfig = {
     name: 'Folix',
     tagline:
-        'Clinic and appointment operations built for Philippine front desks',
+        'Front-desk tools for Philippine appointment and service businesses',
     description:
-        'Manage QR patient intake with RA 10173 consent signatures, scheduled and walk-in queues, treatment records, Cash/GCash collections, and HMO receivables in one multi-tenant workspace.',
+        'Manage QR intake, scheduled and walk-in queues, service records, and daily collections in one workspace built for Philippine appointment and service businesses.',
     siteUrl,
     appBaseUrl,
     loginUrl: `${appBaseUrl}/login`,
@@ -30,17 +30,15 @@ export const siteConfig = {
     contact: {
         supportEmail: 'support@folix.com',
         salesEmail: 'hello@folix.com',
-        phoneDisplay: '+63 (02) 8555 0194',
-        phoneHref: 'tel:+63285550194',
-        mobileDisplay: '+63 917 555 0194',
-        location: 'Metro Manila, Philippines',
+        supportLabel:
+            'Support for Philippine appointment and service businesses',
         supportHours: 'Monday – Saturday, 8:00 AM to 6:00 PM PHT',
     },
     navigation: [
         { label: 'How It Works', href: '/#problem-solution' },
-        { label: 'Features', href: '/#features' },
-        { label: 'Clinics & Verticals', href: '/#verticals' },
+        { label: 'Industries', href: '/#verticals' },
         { label: 'Pricing', href: '/#pricing' },
+        { label: 'Features', href: '/#features' },
         { label: 'FAQ', href: '/#faq' },
     ] satisfies NavItem[],
 } as const;
