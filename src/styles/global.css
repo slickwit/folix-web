@@ -25,6 +25,8 @@
 
 :root {
     color-scheme: dark;
+    scrollbar-color: #334155 #090d16;
+    scrollbar-width: thin;
     --surface-canvas: #090d16;
     --surface-elevated: #0f172a;
     --surface-inset: #0b1120;
@@ -35,6 +37,25 @@
     --accent-ring: #34d399;
     --paper-bg: #ffffff;
     --paper-ink: #0f172a;
+}
+
+*::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+*::-webkit-scrollbar-track {
+    background: #090d16;
+}
+
+*::-webkit-scrollbar-thumb {
+    border: 2px solid #090d16;
+    border-radius: 9999px;
+    background: #334155;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
 }
 
 @layer base {
