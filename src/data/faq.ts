@@ -37,6 +37,6 @@ export const faqItems: FaqItem[] = [
     {
         id: 'free-trial',
         question: 'What is included in the 30-day free trial?',
-        answer: 'You get full access to set up your organization workspace, pick an industry preset, load or customize your PHP service catalog, print your reception QR intake card, and invite your staff so you can test real daily check-ins and collections before committing.',
+        answer: 'You get full access to the all-inclusive plan for 30 days, including your workspace, team roles, digital intake, appointments, payment tools, and optional Dental FDI and HMO modules. After the trial, the plan is ₱999 per month per location. Cancel anytime.',
     },
 ];

@@ -11,12 +11,8 @@ import TrustCompliance from '../components/sections/trust-compliance.astro';
 import VerticalsShowcase from '../components/sections/verticals-showcase.astro';
 import { siteConfig } from '../config/site';
 import { faqItems } from '../data/faq';
-import { pricingTiers } from '../data/pricing';
+import { pricingPlan } from '../data/pricing';
 import BaseLayout from '../layouts/base-layout.astro';
-
-const monthlyRates = pricingTiers.map((tier) => tier.monthlyPricePhp);
-const lowestRate = Math.min(...monthlyRates);
-const highestRate = Math.max(...monthlyRates);
 
 const softwareApplicationSchema = {
     '@context': 'https://schema.org',
@@ -31,18 +27,12 @@ const softwareApplicationSchema = {
         name: 'Philippines',
     },
     offers: {
-        '@type': 'AggregateOffer',
+        '@type': 'Offer',
+        name: pricingPlan.name,
         priceCurrency: 'PHP',
-        lowPrice: String(lowestRate),
-        highPrice: String(highestRate),
-        offerCount: String(pricingTiers.length),
-        offers: pricingTiers.map((tier) => ({
-            '@type': 'Offer',
-            name: tier.name,
-            price: String(tier.monthlyPricePhp),
-            priceCurrency: 'PHP',
-            url: siteConfig.registerUrl,
-        })),
+        price: String(pricingPlan.monthlyPricePhp),
+        description: `${pricingPlan.trialDays}-day free trial, then PHP ${pricingPlan.monthlyPricePhp} per month per location.`,
+        url: siteConfig.registerUrl,
     },
 };
 
