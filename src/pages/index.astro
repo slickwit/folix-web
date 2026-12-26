@@ -9,10 +9,58 @@ import PricingSection from '../components/sections/pricing-section.astro';
 import ProblemSolution from '../components/sections/problem-solution.astro';
 import TrustCompliance from '../components/sections/trust-compliance.astro';
 import VerticalsShowcase from '../components/sections/verticals-showcase.astro';
+import { siteConfig } from '../config/site';
+import { faqItems } from '../data/faq';
+import { pricingTiers } from '../data/pricing';
 import BaseLayout from '../layouts/base-layout.astro';
+
+const monthlyRates = pricingTiers.map((tier) => tier.monthlyPricePhp);
+const lowestRate = Math.min(...monthlyRates);
+const highestRate = Math.max(...monthlyRates);
+
+const softwareApplicationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: siteConfig.name,
+    description: siteConfig.description,
+    url: siteConfig.siteUrl,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    areaServed: {
+        '@type': 'Country',
+        name: 'Philippines',
+    },
+    offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'PHP',
+        lowPrice: String(lowestRate),
+        highPrice: String(highestRate),
+        offerCount: String(pricingTiers.length),
+        offers: pricingTiers.map((tier) => ({
+            '@type': 'Offer',
+            name: tier.name,
+            price: String(tier.monthlyPricePhp),
+            priceCurrency: 'PHP',
+            url: siteConfig.registerUrl,
+        })),
+    },
+};
+
+const faqPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+        },
+    })),
+};
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={[softwareApplicationSchema, faqPageSchema]}>
     <HeroSection />
     <ProblemSolution />
     <VerticalsShowcase />
