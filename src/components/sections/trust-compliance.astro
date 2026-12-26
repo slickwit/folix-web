@@ -1,0 +1,126 @@
+---
+import {
+    FileCheck2,
+    History,
+    Lock,
+    MessageSquareLock,
+    ReceiptText,
+    ShieldCheck,
+} from 'lucide-react';
+import SectionHeading from '../ui/section-heading.astro';
+
+const trustPillars = [
+    {
+        title: 'RA 10173 alignment',
+        description:
+            'Configurable Data Privacy Act consent wording is preserved verbatim on every signed submission, supporting either the client or an authorized representative signer.',
+        icon: 'privacy',
+    },
+    {
+        title: 'Strictly private authenticated media URLs',
+        description:
+            'Digital signatures and up to 5 visit photos or PDFs per record live on private storage disks served through organization-scoped, authenticated routes—never public/storage.',
+        icon: 'media',
+    },
+    {
+        title: '1-by-1 SMS privacy',
+        description:
+            'Reminder queues open individual sms: drafts per client so front-desk staff never send accidental group texts that expose other patients’ mobile numbers.',
+        icon: 'sms',
+    },
+    {
+        title: 'Historical billing immutability',
+        description:
+            'Confirmed payments cannot be silently deleted. Corrections void the erroneous entry with actor, timestamp, and reason, and record a clean replacement entry.',
+        icon: 'billing',
+    },
+    {
+        title: 'Organization-scoped activity logs',
+        description:
+            'Tenant-isolated audit logs capture intake linking, record revisions, role changes, and payment voids—without storing raw signature base64 data or passwords.',
+        icon: 'audit',
+    },
+    {
+        title: 'Honest BIR EOPT document clarity',
+        description:
+            'Printable receipts state clearly that they are Payment Acknowledgment Receipts / supplementary documents—not a BIR-accredited POS invoice—so clinics stay transparent with patients and accountants.',
+        icon: 'bir',
+    },
+] as const;
+---
+
+<section
+    id="trust"
+    aria-labelledby="trust-heading"
+    class="border-b border-slate-800/80 py-16 sm:py-20 lg:py-24"
+>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+            id="trust-heading"
+            eyebrow="Security & Philippine compliance"
+            title="Practical safeguards built for clinic data and daily audits"
+            description="No vague enterprise promises—just concrete technical controls around patient consent, private files, messaging, and cash-drawer integrity."
+        />
+
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
+            {trustPillars.map((pillar) => (
+                <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                        {pillar.icon === 'privacy' && (
+                            <ShieldCheck
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                            />
+                        )}
+                        {pillar.icon === 'media' && (
+                            <Lock className="h-4 w-4" aria-hidden="true" />
+                        )}
+                        {pillar.icon === 'sms' && (
+                            <MessageSquareLock
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                            />
+                        )}
+                        {pillar.icon === 'billing' && (
+                            <ReceiptText
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                            />
+                        )}
+                        {pillar.icon === 'audit' && (
+                            <History className="h-4 w-4" aria-hidden="true" />
+                        )}
+                        {pillar.icon === 'bir' && (
+                            <FileCheck2
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                            />
+                        )}
+                    </span>
+
+                    <h3 class="mt-4 text-base font-semibold text-slate-50">
+                        {pillar.title}
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        {pillar.description}
+                    </p>
+                </article>
+            ))}
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-800/80 pt-6 text-sm">
+            <a
+                href="/privacy"
+                class="font-medium text-emerald-400 underline-offset-4 hover:text-emerald-300 hover:underline"
+            >
+                Read Privacy Policy (RA 10173)
+            </a>
+            <a
+                href="/terms"
+                class="font-medium text-emerald-400 underline-offset-4 hover:text-emerald-300 hover:underline"
+            >
+                Read Terms of Service
+            </a>
+        </div>
+    </div>
+</section>

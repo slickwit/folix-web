@@ -2,6 +2,8 @@ export interface PricingTier {
     id: string;
     name: string;
     monthlyPricePhp: number;
+    annualMonthlyPricePhp: number;
+    annualTotalPhp: number;
     priceNote: string;
     audience: string;
     highlighted?: boolean;
@@ -12,17 +14,19 @@ export interface PricingTier {
 
 /**
  * Placeholder PHP pricing tiers grounded in verified Folix workspace capabilities.
- * All plans begin with the platform's 30-day free trial.
+ * Editable before launch. All plans begin with the platform's 30-day free trial.
  */
 export const pricingTiers: PricingTier[] = [
     {
         id: 'solo-desk',
         name: 'Solo Desk',
         monthlyPricePhp: 1490,
-        priceNote: 'Placeholder rate · billed monthly in PHP',
+        annualMonthlyPricePhp: 1240,
+        annualTotalPhp: 14880,
+        priceNote: 'Placeholder rate · billed in PHP',
         audience:
             'For independent practitioners and single-chair clinics replacing paper charts and spreadsheets.',
-        ctaLabel: 'Start 30-day free trial',
+        ctaLabel: 'Start Free Trial',
         features: [
             '1 organization workspace (Asia/Manila default)',
             'QR patient intake forms with RA 10173 consent & signature',
@@ -36,12 +40,14 @@ export const pricingTiers: PricingTier[] = [
         id: 'clinic-team',
         name: 'Clinic Team',
         monthlyPricePhp: 2990,
-        priceNote: 'Placeholder rate · billed monthly in PHP',
+        annualMonthlyPricePhp: 2490,
+        annualTotalPhp: 29880,
+        priceNote: 'Placeholder rate · billed in PHP',
         audience:
             'For busy Philippine clinics with receptionists, associate doctors, and HMO receivables.',
         highlighted: true,
         badge: 'Most Practical for Clinics',
-        ctaLabel: 'Start 30-day free trial',
+        ctaLabel: 'Start Free Trial',
         features: [
             'Everything in Solo Desk, plus multi-staff team invitations',
             'Dental FDI tooth & surface charting + all industry presets',
@@ -55,10 +61,12 @@ export const pricingTiers: PricingTier[] = [
         id: 'multi-branch',
         name: 'Multi-Branch',
         monthlyPricePhp: 5990,
+        annualMonthlyPricePhp: 4990,
+        annualTotalPhp: 59880,
         priceNote: 'Placeholder rate · up to 3 branch workspaces',
         audience:
             'For growing clinic groups operating separate branch workspaces under one leadership team.',
-        ctaLabel: 'Talk to PH onboarding',
+        ctaLabel: 'Start Free Trial',
         features: [
             'Up to 3 isolated branch organization workspaces',
             'Instant workspace switching with strict tenant data isolation',
