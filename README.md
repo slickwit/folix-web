@@ -1,43 +1,45 @@
-# Astro Starter Kit: Minimal
+# Folix Marketing Website (`folix-web`)
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Standalone static marketing site for **Folix**, a multi-tenant clinic and service operations platform built for Philippine front desks.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with **Astro 7**, **Tailwind CSS v4** (`@tailwindcss/vite`), **React 19** (`client:visible` interactive islands), **`@astrojs/sitemap`**, and **Lucide** icons.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+Run all commands from the `folix-web` directory using **`pnpm`**:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+| Command        | Description                                             |
+| :------------- | :------------------------------------------------------ |
+| `pnpm install` | Install dependencies from `pnpm-lock.yaml`              |
+| `pnpm dev`     | Start local Astro dev server at `http://localhost:4321` |
+| `pnpm build`   | Build static production site and sitemap into `./dist/` |
+| `pnpm preview` | Preview the `./dist/` production build locally          |
+| `pnpm check`   | Run ESLint (`eslint .`) and Prettier format check       |
+| `pnpm format`  | Format project files with Prettier                      |
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Configuration & Content Locations
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- **Domain, App URLs & Support Contact**:
+    - Copy `.env.example` to `.env` (never commit `.env`) and set `PUBLIC_SITE_URL` (marketing domain) and `PUBLIC_APP_URL` (Folix Laravel app origin, e.g. `https://app.folix.com`).
+    - Default fallbacks, trial duration (`trialDays`), and Philippine contact details live in `src/config/site.ts`.
+    - When changing the final production domain, also update the `Sitemap:` URL in `public/robots.txt`.
+- **PHP Pricing Tiers**:
+    - Edit monthly/annual PHP amounts, tier descriptions, and feature bullets in `src/data/pricing.ts`.
+- **Verticals, Core Features & FAQ**:
+    - Vertical tabs and `/for/[slug]` landing pages: `src/data/verticals.ts`
+    - Core feature metadata: `src/data/features.ts`
+    - FAQ accordion & `FAQPage` JSON-LD source: `src/data/faq.ts`
+- **Product Screenshots**:
+    - Place anonymized `.webp` screenshots inside `public/images/screenshots/` (`intake-mobile-form.webp`, `walk-in-queue-link.webp`, `qr-studio-desk-card.webp`, `appointments-followup-tracker.webp`, `ph-messaging-panel.webp`, `billing-sc-pwd-ledger.webp`, `receipt-print-light.webp`, `client-profile-alerts-media.webp`, `dental-fdi-tooth-chart.webp`).
+    - `src/components/ui/screenshot-frame.astro` automatically switches from its structured fallback UI to the `.webp` image once a file is present on disk.
+- **Deployment & Security Headers**:
+    - Vercel headers: `vercel.json`
+    - Cloudflare Pages headers: `public/_headers`
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Pre-Launch Checklist
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [ ] Set `PUBLIC_SITE_URL` and `PUBLIC_APP_URL` in your hosting provider environment variables (and update `src/config/site.ts` fallbacks + `public/robots.txt` if the final domain differs from `https://folix.com`).
+- [ ] Replace placeholder PHP pricing tiers in `src/data/pricing.ts` with finalized commercial rates.
+- [ ] Replace all `[COMPANY / LEGAL ENTITY DETAILS]`, `[EFFECTIVE DATE]`, and Data Protection Officer (DPO) placeholders in `src/pages/privacy.astro` and `src/pages/terms.astro`, and update Philippine support phone/email in `src/config/site.ts`.
+- [ ] Review or replace `public/og-image.png` (`1200×630`) with final brand social share artwork.
+- [ ] Drop real anonymized `.webp` app screenshots into `public/images/screenshots/` and run `pnpm build`.
