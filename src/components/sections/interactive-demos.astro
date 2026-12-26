@@ -1,0 +1,25 @@
+---
+import QrDeskCardDemo from '../interactive/qr-desk-card-demo';
+import ScPwdCalculator from '../interactive/sc-pwd-calculator';
+import SectionHeading from '../ui/section-heading.astro';
+---
+
+<section
+    id="demos"
+    aria-labelledby="demos-heading"
+    class="border-b border-slate-800/80 bg-[#0b1120]/60 py-16 sm:py-20 lg:py-24"
+>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+            id="demos-heading"
+            eyebrow="Interactive front-desk previews"
+            title="Try the Philippine billing calculator and QR Studio standee"
+            description="Test real clinic outputs before signing up—every printable receipt and desk card renders in crisp light-mode paper layout ready for thermal or A5/A4 printers."
+        />
+
+        <div class="mt-10 space-y-8 sm:mt-12 sm:space-y-10">
+            <ScPwdCalculator client:visible />
+            <QrDeskCardDemo client:visible />
+        </div>
+    </div>
+</section>
