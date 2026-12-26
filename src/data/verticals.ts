@@ -3,6 +3,11 @@ export interface VerticalWorkflowHighlight {
     detail: string;
 }
 
+export interface VerticalPainPoint {
+    problem: string;
+    resolution: string;
+}
+
 export interface VerticalPreviewItem {
     primary: string;
     secondary: string;
@@ -32,6 +37,7 @@ export interface VerticalProfile {
         VerticalWorkflowHighlight,
         VerticalWorkflowHighlight,
     ];
+    painPoints: [VerticalPainPoint, VerticalPainPoint, VerticalPainPoint];
     paymentFocus: string;
     preview: {
         urlPath: string;
@@ -81,6 +87,26 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         paymentFocus: 'Cash, GCash, Card, Bank transfer, and HMO receivables',
+        painPoints: [
+            {
+                problem:
+                    'Paper dental charts bury allergy warnings and tooth surface history in thick folders.',
+                resolution:
+                    'Pin penicillin or anesthetic alerts across 4 clinic views and log FDI tooth & surface notes inside every treatment record.',
+            },
+            {
+                problem:
+                    'Unpaid Maxicare or Intellicare LOAs get mixed into today’s cash and GCash drawer totals.',
+                resolution:
+                    'Track third-party HMO claims separately under Receivables while confirmed Cash, GCash, and Card entries calculate your received total.',
+            },
+            {
+                problem:
+                    'Revising one patient intake question forces reception to print new QR posters.',
+                resolution:
+                    'Draft updates publish to the exact same QR Studio link while preserving each signed RA 10173 submission verbatim.',
+            },
+        ],
         preview: {
             urlPath: 'app.folix.com/workspace/service-records',
             workspaceTitle: 'San Lorenzo Dental Clinic',
@@ -146,6 +172,26 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         paymentFocus: 'GCash, Card, Bank transfer, and multi-payment sessions',
+        painPoints: [
+            {
+                problem:
+                    'Before/after progress photos sit in staff phone galleries or public chat threads.',
+                resolution:
+                    'Capture up to 5 private authenticated photos or PDFs per visit stored strictly off public URLs.',
+            },
+            {
+                problem:
+                    'Multi-session skin and laser packages lose track of signed consent per visit date.',
+                resolution:
+                    'Collect fresh QR procedure waivers that snapshot the exact wording shown, paired with revision-audited session notes.',
+            },
+            {
+                problem:
+                    'Deposits and session balances get miscounted across GCash, card, and cash logs.',
+                resolution:
+                    'Link partial payments cleanly to each service record with overpayment guardrails and void-and-replace history.',
+            },
+        ],
         preview: {
             urlPath: 'app.folix.com/workspace/clients/session-log',
             workspaceTitle: 'Claro Derma & Aesthetics',
@@ -213,6 +259,26 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         paymentFocus: 'Cash, GCash, and itemized multi-service visit totals',
+        painPoints: [
+            {
+                problem:
+                    'Critical pet handling warnings are forgotten between busy grooming and vet shifts.',
+                resolution:
+                    'Pin temperament and handling notes across profiles, check-ins, appointments, and care records.',
+            },
+            {
+                problem:
+                    'Household members sharing one mobile number trigger duplicate-contact errors.',
+                resolution:
+                    'Folix allows shared household contact numbers while supporting authorized representative drop-off consent.',
+            },
+            {
+                problem:
+                    'Vaccine boosters and deworming recalls fall through paper logbooks.',
+                resolution:
+                    'Track follow-up due dates inside one queue with Email, 1-by-1 SMS deep links, and 1-click Copy for Messenger/Viber.',
+            },
+        ],
         preview: {
             urlPath: 'app.folix.com/workspace/check-ins',
             workspaceTitle: 'Bantay Paws Vet & Grooming',
@@ -278,6 +344,26 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         paymentFocus: 'Deposits, balance pickups, GCash, Card, and HMO billing',
+        painPoints: [
+            {
+                problem:
+                    'Frame/lens downpayments and pickup balances get lost across separate receipt stubs.',
+                resolution:
+                    'Attach multiple partial payments to a single consultation record with automatic remaining-balance tracking.',
+            },
+            {
+                problem:
+                    'Corporate optical benefits and HMO vouchers inflate daily retail cash reports.',
+                resolution:
+                    'Separate third-party receivables from confirmed Cash, GCash, and Card collections automatically.',
+            },
+            {
+                problem:
+                    'Senior Citizen and PWD optical discounts create manual VAT rounding errors at checkout.',
+                resolution:
+                    'Built-in 2-decimal VAT-exemption and 20% discount reconciliation prints cleanly on A5 or Thermal 80mm/58mm paper.',
+            },
+        ],
         preview: {
             urlPath: 'app.folix.com/workspace/payments',
             workspaceTitle: 'Clearview Optical Desk',
@@ -343,6 +429,26 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         paymentFocus: 'Cash, GCash, Maya/Bank transfer, and Card',
+        painPoints: [
+            {
+                problem:
+                    'Walk-in rush hours collide with booked slots in a single messy paper logbook.',
+                resolution:
+                    'Run scheduled appointments and walk-in guests side by side with clear stylist or therapist assignments.',
+            },
+            {
+                problem:
+                    'Sensitivity checks and wellness waivers slow down reception on first-time visits.',
+                resolution:
+                    'Let guests scan your counter QR standee on their phone while waiting—no re-encoding handwriting later.',
+            },
+            {
+                problem:
+                    'End-of-day drawer closing wastes time reconciling Cash, GCash, and card slips.',
+                resolution:
+                    'Review confirmed totals broken down by payment method with an immutable void-and-replace correction trail.',
+            },
+        ],
         preview: {
             urlPath: 'app.folix.com/workspace/appointments',
             workspaceTitle: 'Tala Hair & Wellness Studio',
@@ -408,6 +514,26 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         paymentFocus: 'Configurable PHP payment methods and third-party payers',
+        painPoints: [
+            {
+                problem:
+                    'Dental-only clinic apps force awkward medical labels onto non-dental service desks.',
+                resolution:
+                    'Rename core labels—clients, visits, providers, and intake forms—so your whole team uses familiar wording.',
+            },
+            {
+                problem:
+                    'Notes encoded after clinic hours overwrite timestamps or hide prior corrections.',
+                resolution:
+                    'Backdate service records cleanly while keeping entry dates, revision history, and organization activity logs intact.',
+            },
+            {
+                problem:
+                    'Unscoped staff logins risk exposing owner settings or sensitive client uploads.',
+                resolution:
+                    'Assign Owner vs. Staff roles per organization with private, authenticated routes for every signature and attachment.',
+            },
+        ],
         preview: {
             urlPath: 'app.folix.com/workspace/receivables',
             workspaceTitle: 'Kalinaw Therapy & Consult Desk',

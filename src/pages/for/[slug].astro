@@ -1,0 +1,325 @@
+---
+import {
+    AlertTriangle,
+    ArrowLeft,
+    ArrowUpRight,
+    CheckCircle2,
+    ChevronRight,
+    SlidersHorizontal,
+} from 'lucide-react';
+import ScPwdCalculator from '../../components/interactive/sc-pwd-calculator';
+import FinalCta from '../../components/sections/final-cta.astro';
+import CtaButton from '../../components/ui/cta-button.astro';
+import ScreenshotFrame from '../../components/ui/screenshot-frame.astro';
+import SectionHeading from '../../components/ui/section-heading.astro';
+import { siteConfig } from '../../config/site';
+import { verticals, type VerticalProfile } from '../../data/verticals';
+import BaseLayout from '../../layouts/base-layout.astro';
+
+export function getStaticPaths() {
+    return verticals.map((vertical) => ({
+        params: { slug: vertical.slug },
+        props: { vertical },
+    }));
+}
+
+interface Props {
+    vertical: VerticalProfile;
+}
+
+const { vertical } = Astro.props;
+const otherVerticals = verticals.filter((item) => item.slug !== vertical.slug);
+
+const toneClasses: Record<
+    VerticalProfile['preview']['items'][number]['tone'],
+    string
+> = {
+    emerald: 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300',
+    sky: 'border-sky-500/30 bg-sky-500/15 text-sky-300',
+    amber: 'border-amber-500/30 bg-amber-500/15 text-amber-300',
+    slate: 'border-slate-700 bg-slate-800/90 text-slate-300',
+};
+---
+
+<BaseLayout
+    title={`Folix for ${vertical.name} — Philippine Clinic Operations`}
+    description={vertical.summary}
+    canonicalPath={`/for/${vertical.slug}`}
+>
+    {/* Vertical Hero */}
+    <section
+        aria-labelledby="vertical-hero-heading"
+        class="border-b border-slate-800/80 py-12 sm:py-16 lg:py-20"
+    >
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <nav
+                aria-label="Breadcrumb"
+                class="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-slate-400"
+            >
+                <a href="/" class="hover:text-emerald-400">
+                    Home
+                </a>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <a href="/#verticals" class="hover:text-emerald-400">
+                    Verticals
+                </a>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span class="text-slate-200">{vertical.shortName}</span>
+            </nav>
+
+            <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div class="min-w-0 lg:col-span-6">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                        <span>{vertical.presetBadge}</span>
+                    </div>
+
+                    <h1
+                        id="vertical-hero-heading"
+                        class="mt-4 text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl lg:text-5xl lg:leading-[1.12]"
+                    >
+                        Folix for {vertical.name}
+                    </h1>
+
+                    <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+                        {vertical.summary}
+                    </p>
+
+                    <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <CtaButton
+                            href={siteConfig.registerUrl}
+                            variant="primary"
+                            size="lg"
+                        >
+                            Start {siteConfig.trialDays}-day free trial
+                        </CtaButton>
+                        <CtaButton
+                            href="#vertical-calculator"
+                            variant="secondary"
+                            size="lg"
+                        >
+                            Test PH SC/PWD calculator
+                        </CtaButton>
+                    </div>
+
+                    <div class="mt-7 rounded-xl border border-slate-800 bg-[#0b1120] p-4">
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-300">
+                            <SlidersHorizontal
+                                className="h-3.5 w-3.5 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                Starter /setup preset:{' '}
+                                {vertical.setupPreset.name}
+                            </span>
+                        </div>
+                        <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-200">
+                            <span class="rounded border border-slate-700 bg-slate-900 px-2 py-1 font-medium">
+                                {vertical.terminologyPreview.organization}
+                            </span>
+                            <ChevronRight
+                                className="h-3.5 w-3.5 text-slate-500"
+                                aria-hidden="true"
+                            />
+                            <span class="rounded border border-slate-700 bg-slate-900 px-2 py-1 font-medium">
+                                {vertical.terminologyPreview.client}
+                            </span>
+                            <ChevronRight
+                                className="h-3.5 w-3.5 text-slate-500"
+                                aria-hidden="true"
+                            />
+                            <span class="rounded border border-slate-700 bg-slate-900 px-2 py-1 font-medium">
+                                {vertical.terminologyPreview.record}
+                            </span>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                            {vertical.setupPreset.catalogSample.map(
+                                (sample) => (
+                                    <span class="rounded-md border border-slate-800 bg-slate-900/90 px-2 py-1 font-mono text-[11px] text-slate-300 tabular-nums">
+                                        {sample}
+                                    </span>
+                                ),
+                            )}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-0 lg:col-span-6">
+                    <ScreenshotFrame
+                        src={vertical.preview.screenshotSrc}
+                        width={960}
+                        height={640}
+                        loading="eager"
+                        fetchpriority="high"
+                        alt={`${vertical.name} workspace preview in Folix`}
+                        title={vertical.preview.workspaceTitle}
+                        urlPath={vertical.preview.urlPath}
+                        statusLabel="Asia/Manila · PHT"
+                        caption={`Representative workspace preview for ${vertical.name}. All labels and intake questions remain editable after setup.`}
+                    >
+                        <div class="space-y-4 p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-3">
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-semibold text-slate-100">
+                                        {vertical.preview.workspaceTitle}
+                                    </p>
+                                    <p class="text-xs text-slate-400">
+                                        {vertical.setupPreset.defaultPayments}
+                                    </p>
+                                </div>
+                                <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
+                                    {vertical.preview.badge}
+                                </span>
+                            </div>
+
+                            <div class="rounded-lg border border-slate-800/90 bg-[#0b1120] px-3 py-2.5 text-xs text-slate-300">
+                                {vertical.preview.highlightBanner}
+                            </div>
+
+                            <div class="space-y-2.5">
+                                {vertical.preview.items.map((item) => (
+                                    <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800/90 bg-slate-900/80 p-3 sm:flex-row sm:items-center">
+                                        <div class="min-w-0">
+                                            <p class="truncate text-sm font-medium text-slate-100">
+                                                {item.primary}
+                                            </p>
+                                            <p class="mt-0.5 text-xs text-slate-400">
+                                                {item.secondary}
+                                            </p>
+                                        </div>
+                                        <span
+                                            class:list={[
+                                                'inline-flex w-fit shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
+                                                toneClasses[item.tone],
+                                            ]}
+                                        >
+                                            {item.status}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {/* Vertical Pain Points & Daily Workflows */}
+    <section
+        aria-labelledby="vertical-pain-points-heading"
+        class="border-b border-slate-800/80 bg-[#0b1120]/60 py-16 sm:py-20"
+    >
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+                id="vertical-pain-points-heading"
+                eyebrow={`Built for ${vertical.shortName}`}
+                title="Everyday front-desk bottlenecks—solved cleanly"
+                description="Grounded workflows tailored to how Philippine teams handle intake, care history, and daily collections."
+            />
+
+            <div class="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+                {vertical.painPoints.map((point) => (
+                    <article class="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900/75 p-5">
+                        <div class="flex items-start gap-2.5">
+                            <AlertTriangle
+                                className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+                                aria-hidden="true"
+                            />
+                            <p class="text-sm font-medium leading-snug text-slate-200">
+                                {point.problem}
+                            </p>
+                        </div>
+                        <div class="mt-4 flex flex-1 items-start gap-2.5 border-t border-slate-800/80 pt-4">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <p class="text-sm leading-relaxed text-slate-300">
+                                {point.resolution}
+                            </p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+
+            <div class="mt-10 rounded-xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6">
+                <h2 class="text-base font-semibold text-slate-50">
+                    Included daily workflows for {vertical.name}
+                </h2>
+                <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+                    {vertical.dailyWorkflows.map((workflow) => (
+                        <div class="space-y-1">
+                            <p class="text-sm font-semibold text-emerald-300">
+                                {workflow.title}
+                            </p>
+                            <p class="text-sm leading-relaxed text-slate-400">
+                                {workflow.detail}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {/* Interactive SC/PWD Calculator */}
+    <section
+        id="vertical-calculator"
+        aria-labelledby="vertical-calc-heading"
+        class="border-b border-slate-800/80 py-16 sm:py-20"
+    >
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+                id="vertical-calc-heading"
+                eyebrow="Philippine billing preview"
+                title={`Try SC/PWD & VAT reconciliation for ${vertical.shortName}`}
+                description="Preview exact 2-decimal VAT-exempt discount math and crisp white-paper Payment Acknowledgment Receipts before checkout."
+            />
+
+            <div class="mt-10">
+                <ScPwdCalculator client:visible />
+            </div>
+        </div>
+    </section>
+
+    {/* Explore Other Verticals */}
+    <section
+        aria-labelledby="other-verticals-heading"
+        class="border-b border-slate-800/80 bg-[#0b1120]/40 py-12 sm:py-16"
+    >
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <h2
+                    id="other-verticals-heading"
+                    class="text-lg font-semibold text-slate-100"
+                >
+                    Explore other clinic &amp; studio verticals
+                </h2>
+                <a
+                    href="/"
+                    class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-400 hover:text-emerald-300"
+                >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>Back to overview</span>
+                </a>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                {otherVerticals.map((item) => (
+                    <a
+                        href={`/for/${item.slug}`}
+                        class="group flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/75 px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/40 hover:bg-slate-900 hover:text-emerald-300"
+                    >
+                        <span class="truncate">{item.shortName}</span>
+                        <ArrowUpRight
+                            className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-emerald-400"
+                            aria-hidden="true"
+                        />
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <FinalCta />
+</BaseLayout>
