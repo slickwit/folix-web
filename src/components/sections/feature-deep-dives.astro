@@ -1,0 +1,643 @@
+---
+import {
+    AlertTriangle,
+    CalendarClock,
+    Camera,
+    CheckCircle2,
+    Copy,
+    FileCheck2,
+    Lock,
+    Mail,
+    MessageSquare,
+    Printer,
+    QrCode,
+    ShieldCheck,
+    Wallet,
+} from 'lucide-react';
+import ScreenshotFrame from '../ui/screenshot-frame.astro';
+import SectionHeading from '../ui/section-heading.astro';
+---
+
+<section
+    id="features"
+    aria-labelledby="features-heading"
+    class="border-b border-slate-800/80 py-16 sm:py-20 lg:py-24"
+>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+            id="features-heading"
+            eyebrow="Verified workspace capabilities"
+            title="Built for every step between check-in and closing the cash drawer"
+            description="Four connected workflows designed around real Philippine clinic desks—no bolted-on spreadsheets or public file links."
+        />
+
+        <div class="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
+            {/* Block 1: Digital Intake, Walk-In Queue & QR Studio */}
+            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div class="min-w-0 space-y-5 lg:col-span-5">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+                        <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>
+                            Digital Intake, Walk-In Queue &amp; QR Studio
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                        Update intake questions without reprinting your counter
+                        standee
+                    </h3>
+
+                    <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
+                        Walk-ins scan a reception QR code on their phone to
+                        complete intake history and sign RA 10173 consent. Draft
+                        changes stay isolated until published, keeping the
+                        printed QR link identical while preserving each past
+                        submission’s exact wording.
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                Supports adult patients and authorized
+                                representative signers (parents or guardians)
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                Audited walk-in linking to client profiles
+                                without overwriting original answers
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                QR Studio prints crisp A6, A5, and A4 standees
+                                for intake forms, Wi-Fi, or QRPh/GCash payments
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="min-w-0 space-y-4 lg:col-span-7">
+                    <ScreenshotFrame
+                        src="/images/screenshots/intake-mobile-form.webp"
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        alt="Mobile patient intake form with Data Privacy Act (RA 10173) consent text and digital signature pad."
+                        title="Mobile Intake & Consent Form"
+                        urlPath="app.folix.com/intake/01j9x..."
+                        statusLabel="Versioned QR"
+                    >
+                        <div class="space-y-3.5 p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-100">
+                                        Patient Information Form (v3 published)
+                                    </p>
+                                    <p class="text-xs text-slate-400">
+                                        Mobile QR view · unchanged standee link
+                                    </p>
+                                </div>
+                                <span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                                    <FileCheck2
+                                        className="h-3 w-3"
+                                        aria-hidden="true"
+                                    />
+                                    RA 10173 Consent
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-3">
+                                    <p class="text-[11px] text-slate-400">
+                                        Full name
+                                    </p>
+                                    <p class="mt-0.5 text-sm text-slate-100">
+                                        Elena Mendoza
+                                    </p>
+                                </div>
+                                <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-3">
+                                    <p class="text-[11px] text-slate-400">
+                                        Signer role
+                                    </p>
+                                    <p class="mt-0.5 text-sm text-slate-100">
+                                        Client (self) · Signed
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="rounded-lg border border-slate-800 bg-[#0b1120] p-3 text-xs text-slate-300">
+                                Exact consent wording shown to the respondent is
+                                frozen with this submission.
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <ScreenshotFrame
+                            src="/images/screenshots/walk-in-queue-link.webp"
+                            width={960}
+                            height={640}
+                            loading="lazy"
+                            alt="Front-desk walk-in queue showing unlinked intake submissions ready to be matched to an existing or new client profile."
+                            title="Walk-In Queue Linking"
+                            urlPath="app.folix.com/workspace/check-ins"
+                            statusLabel="Audited Link"
+                        >
+                            <div class="space-y-2 p-3.5">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="font-medium text-slate-200">
+                                        Pending intake match
+                                    </span>
+                                    <span class="rounded border border-sky-500/30 bg-sky-500/15 px-2 py-0.5 text-[10px] font-medium text-sky-300">
+                                        Link Client
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400">
+                                    Elena Mendoza · submitted 2 mins ago · actor
+                                    &amp; timestamp logged on link change.
+                                </p>
+                            </div>
+                        </ScreenshotFrame>
+
+                        <ScreenshotFrame
+                            src="/images/screenshots/qr-studio-desk-card.webp"
+                            width={960}
+                            height={640}
+                            loading="lazy"
+                            alt="Printable light-mode QR Studio counter standee for walk-in intake."
+                            title="QR Studio Desk Card"
+                            urlPath="app.folix.com/workspace/qr-studio"
+                            statusLabel="A6 / A5 / A4"
+                        >
+                            <div class="p-3.5">
+                                <div class="print-document-preview rounded-lg border border-slate-300 p-3 text-center">
+                                    <div class="mx-auto mb-2 h-1.5 w-16 rounded-full bg-emerald-600"></div>
+                                    <p class="text-xs font-bold text-slate-900">
+                                        Scan for Walk-In Intake
+                                    </p>
+                                    <p class="mt-0.5 text-[10px] text-slate-600">
+                                        White-paper standee ready for counter
+                                        printing
+                                    </p>
+                                </div>
+                            </div>
+                        </ScreenshotFrame>
+                    </div>
+                </div>
+            </article>
+
+            {/* Block 2: Appointments, Follow-Ups & PH-Friendly Messaging */}
+            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div class="min-w-0 space-y-5 lg:order-2 lg:col-span-5">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+                        <CalendarClock
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                        />
+                        <span>Appointments, Follow-Ups &amp; PH Messaging</span>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                        Follow up on Philippine channels without leaking phone
+                        numbers
+                    </h3>
+
+                    <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
+                        Manage booked appointments and walk-in queues beside due
+                        recalls. When it is time to remind patients, reach them
+                        on the channels Filipinos actually read—without risky
+                        group text blasts or expensive SMS gateways.
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <Mail
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Email reminders
+                                </strong>{' '}
+                                ready to send directly from appointment and
+                                follow-up rows
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <MessageSquare
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Privacy-safe 1-by-1 <code>sms:</code>{' '}
+                                    deep-link queue
+                                </strong>{' '}
+                                — opens one recipient at a time, never group
+                                texts that expose other patients’ numbers
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <Copy
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    1-click Copy for Messenger / Viber
+                                </strong>{' '}
+                                so receptionists paste clean, accurate details
+                                in seconds
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="min-w-0 space-y-4 lg:order-1 lg:col-span-7">
+                    <ScreenshotFrame
+                        src="/images/screenshots/appointments-followup-tracker.webp"
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        alt="Appointments board and recall follow-up tracker displaying due dates, assigned providers, and visit statuses."
+                        title="Appointments & Follow-Up Tracker"
+                        urlPath="app.folix.com/workspace/follow-ups"
+                        statusLabel="Booked + Walk-In"
+                    >
+                        <div class="space-y-2.5 p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                                <p class="text-sm font-semibold text-slate-100">
+                                    Upcoming Follow-Ups &amp; Recalls
+                                </p>
+                                <span class="rounded border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+                                    3 Due This Week
+                                </span>
+                            </div>
+
+                            <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 p-3 sm:flex-row sm:items-center">
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-medium text-slate-100">
+                                        Camille Dizon · Ortho adjustment
+                                    </p>
+                                    <p class="text-xs text-slate-400">
+                                        Dr. Bautista · Last visit 4 weeks ago
+                                    </p>
+                                </div>
+                                <span class="w-fit rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                                    Due Today
+                                </span>
+                            </div>
+
+                            <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 p-3 sm:flex-row sm:items-center">
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-medium text-slate-100">
+                                        Paolo Reyes · 6-month cleaning recall
+                                    </p>
+                                    <p class="text-xs text-slate-400">
+                                        Oral prophylaxis follow-up note attached
+                                    </p>
+                                </div>
+                                <span class="w-fit rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                                    In 3 Days
+                                </span>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+
+                    <ScreenshotFrame
+                        src="/images/screenshots/ph-messaging-panel.webp"
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        alt="Philippine-friendly reminder panel with Email, 1-by-1 SMS deep-link queue, and 1-click Copy for Messenger or Viber."
+                        title="PH-Friendly Messaging Panel"
+                        urlPath="app.folix.com/workspace/appointments"
+                        statusLabel="1-by-1 Privacy"
+                    >
+                        <div class="flex flex-wrap items-center gap-2 p-4">
+                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200">
+                                <Mail
+                                    className="h-3.5 w-3.5 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                                Send Email
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300">
+                                <MessageSquare
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                />
+                                1-by-1 SMS Queue (sms:)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200">
+                                <Copy
+                                    className="h-3.5 w-3.5 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                                Copy for Messenger / Viber
+                            </span>
+                        </div>
+                    </ScreenshotFrame>
+                </div>
+            </article>
+
+            {/* Block 3: PH Billing, HMO Receivables & Print-Ready Receipts */}
+            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div class="min-w-0 space-y-5 lg:col-span-5">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+                        <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>PH Billing, HMO Receivables &amp; Prints</span>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                        Protect the cash drawer with overpayment guardrails and
+                        light-mode prints
+                    </h3>
+
+                    <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
+                        Confirmed Cash, GCash, Card, and Bank transfers power
+                        your received total while pending third-party HMO claims
+                        stay separated under Receivables. Errors are voided with
+                        a reason and replaced—never silently deleted.
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                Overpayment guardrails warn staff before
+                                collecting more than a service record’s net
+                                balance
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                Third-party payer receivables separated by HMO
+                                or corporate account (Maxicare, Intellicare,
+                                MediCard, PhilCare, and more)
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                Crisp white-paper Payment Acknowledgment
+                                Receipts formatted for A5 standard plus Thermal
+                                80mm and 58mm printers
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="min-w-0 space-y-4 lg:col-span-7">
+                    <ScreenshotFrame
+                        src="/images/screenshots/billing-sc-pwd-ledger.webp"
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        alt="Billing ledger showing confirmed PHP payments, SC/PWD VAT-exempt discount calculation, overpayment guardrail, and pending HMO receivables."
+                        title="PHP Billing & HMO Receivables Ledger"
+                        urlPath="app.folix.com/workspace/receivables"
+                        statusLabel="No Silent Deletes"
+                    >
+                        <div class="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5">
+                            <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-3.5">
+                                <p class="text-xs text-slate-400">
+                                    Confirmed received (PHP)
+                                </p>
+                                <p class="mt-1 font-mono text-xl font-semibold text-emerald-400 tabular-nums">
+                                    ₱18,450.00
+                                </p>
+                                <p class="mt-1.5 text-[11px] text-slate-400">
+                                    Cash, GCash, Card &amp; Bank transfers only
+                                </p>
+                            </div>
+                            <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-3.5">
+                                <p class="text-xs text-slate-400">
+                                    Pending HMO receivables
+                                </p>
+                                <p class="mt-1 font-mono text-xl font-semibold text-amber-300 tabular-nums">
+                                    ₱7,200.00
+                                </p>
+                                <p class="mt-1.5 text-[11px] text-slate-400">
+                                    Tracked separately until confirmed
+                                </p>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+
+                    <ScreenshotFrame
+                        src="/images/screenshots/receipt-print-light.webp"
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        alt="Light-mode printable Payment Acknowledgment Receipt supporting A5, Thermal 80mm, and Thermal 58mm paper sizes."
+                        title="Light-Mode Receipt Printouts"
+                        urlPath="app.folix.com/workspace/print/receipt"
+                        statusLabel="A5 · 80mm · 58mm"
+                    >
+                        <div class="p-4 sm:p-5">
+                            <div class="print-document-preview mx-auto max-w-sm rounded-md border border-slate-300 p-4 text-xs shadow-md">
+                                <div class="flex items-center justify-between gap-2 border-b border-dashed border-slate-400 pb-2">
+                                    <span class="font-bold text-slate-900">
+                                        Payment Acknowledgment Receipt
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700">
+                                        <Printer
+                                            className="h-3 w-3"
+                                            aria-hidden="true"
+                                        />
+                                        A5 / 80mm / 58mm
+                                    </span>
+                                </div>
+                                <div class="mt-2 space-y-1 font-mono text-[11px] text-slate-800 tabular-nums">
+                                    <div class="flex justify-between gap-2">
+                                        <span>Remaining Balance Check:</span>
+                                        <span class="font-semibold text-emerald-800">
+                                            ₱0.00 (Paid)
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="mt-2 text-[10px] text-slate-600">
+                                    Supplementary acknowledgment document—not an
+                                    official BIR-accredited POS invoice.
+                                </p>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+                </div>
+            </article>
+
+            {/* Block 4: Client Safety, Private Media & Vertical Tools */}
+            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div class="min-w-0 space-y-5 lg:order-2 lg:col-span-5">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+                        <ShieldCheck
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                        />
+                        <span>
+                            Client Safety, Private Media &amp; Verticals
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                        Critical alerts across 4 views and private visit photos
+                        off public URLs
+                    </h3>
+
+                    <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
+                        Whether it is a penicillin allergy, a pet’s handling
+                        warning, or a derma contraindication, staff see pinned
+                        client alerts right where they work—not buried inside an
+                        old intake PDF.
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <AlertTriangle
+                                className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Pinned Client Alerts across 4 views
+                                </strong>{' '}
+                                — client profile, check-ins, appointments, and
+                                service records
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <Camera
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                Up to{' '}
+                                <strong class="font-medium text-slate-100">
+                                    5 private authenticated photos or PDFs per
+                                    visit
+                                </strong>{' '}
+                                captured straight from a phone camera—never on
+                                public URLs
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <Lock
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                Optional Dental FDI tooth &amp; surface charting
+                                (<code>11–48</code>, <code>51–85</code>) plus
+                                printable Full Profile and Payment Statements
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="min-w-0 space-y-4 lg:order-1 lg:col-span-7">
+                    <ScreenshotFrame
+                        src="/images/screenshots/client-profile-alerts-media.webp"
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        alt="Client profile displaying a pinned allergy alert banner and private authenticated visit photos and PDF attachments."
+                        title="Client Alerts & Private Visit Media"
+                        urlPath="app.folix.com/workspace/clients/01j9..."
+                        statusLabel="Private Disk"
+                    >
+                        <div class="space-y-3 p-4 sm:p-5">
+                            <div class="flex items-start gap-2.5 rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-200">
+                                <AlertTriangle
+                                    className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+                                    aria-hidden="true"
+                                />
+                                <div>
+                                    <p class="font-semibold">
+                                        Pinned Client Alert (visible in 4 views)
+                                    </p>
+                                    <p class="mt-0.5 text-amber-100/90">
+                                        Allergic to penicillin and local
+                                        anesthetic preservatives—verify chart
+                                        before treatment.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 p-3 text-xs">
+                                <span class="flex items-center gap-2 text-slate-200">
+                                    <Camera
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                    <span>
+                                        Visit attachments: 3 / 5 private files
+                                    </span>
+                                </span>
+                                <span class="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                                    Auth-gated route
+                                </span>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+
+                    <ScreenshotFrame
+                        src="/images/screenshots/dental-fdi-tooth-chart.webp"
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        alt="Dental FDI two-digit tooth and surface selector for permanent and primary teeth inside a treatment record."
+                        title="Dental FDI Tooth & Surface Charting"
+                        urlPath="app.folix.com/workspace/service-records"
+                        statusLabel="Optional Preset"
+                    >
+                        <div class="space-y-2.5 p-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <span class="font-medium text-slate-200">
+                                    Selected FDI teeth &amp; surfaces
+                                </span>
+                                <span class="text-slate-400">
+                                    Permanent 11–48 · Primary 51–85
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                                <span class="rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-1 text-emerald-300">
+                                    #36 · M, O, D
+                                </span>
+                                <span class="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-slate-300">
+                                    #16 · O
+                                </span>
+                                <span class="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-slate-300">
+                                    #26 · B, L
+                                </span>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>

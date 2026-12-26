@@ -1,0 +1,100 @@
+---
+import {
+    BookOpen,
+    FileSpreadsheet,
+    ShieldCheck,
+    SlidersHorizontal,
+} from 'lucide-react';
+import SectionHeading from '../ui/section-heading.astro';
+
+const onboardingCards = [
+    {
+        title: 'Guided /setup wizard by vertical',
+        badge: 'Starter Presets',
+        description:
+            'Choose Dental, Salon, Spa, Pet Care, Tattoo Studio, or General Service Business presets to pre-load terminology labels, a starter PHP catalog, and a draft RA 10173 intake form.',
+        icon: 'setup',
+    },
+    {
+        title: '7 interactive in-app Guided Workflows',
+        badge: 'Zero guesswork',
+        description:
+            'Built-in step-by-step walkthroughs guide front-desk staff through intake linking, queue transitions, service records, and payment confirmations right inside the workspace.',
+        icon: 'workflows',
+    },
+    {
+        title: 'Owner vs. Staff roles + downloadable PDF Guidelines',
+        badge: 'Team ready',
+        description:
+            'Scope permissions cleanly between clinic owners, providers, and receptionists—paired with printable PDF onboarding guidelines your staff can keep at the desk.',
+        icon: 'roles',
+    },
+    {
+        title: 'Excel/Sheets CSV import, Activity Log & digests',
+        badge: 'Audit visibility',
+        description:
+            'Import existing client directories from Excel or Google Sheets CSV files, review every edit in the organization Activity Log, and stay informed with automated operational digests.',
+        icon: 'import',
+    },
+] as const;
+---
+
+<section
+    id="onboarding"
+    aria-labelledby="onboarding-heading"
+    class="border-b border-slate-800/80 bg-[#0b1120]/60 py-16 sm:py-20 lg:py-24"
+>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+            id="onboarding-heading"
+            eyebrow="Fast clinic rollout"
+            title="Move off paper and spreadsheets in a single afternoon"
+            description="Practical onboarding built for busy clinic owners who do not have an IT department."
+        />
+
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+            {onboardingCards.map((card) => (
+                <article class="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900/75 p-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                            {card.icon === 'setup' && (
+                                <SlidersHorizontal
+                                    className="h-4 w-4"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {card.icon === 'workflows' && (
+                                <BookOpen
+                                    className="h-4 w-4"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {card.icon === 'roles' && (
+                                <ShieldCheck
+                                    className="h-4 w-4"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {card.icon === 'import' && (
+                                <FileSpreadsheet
+                                    className="h-4 w-4"
+                                    aria-hidden="true"
+                                />
+                            )}
+                        </span>
+                        <span class="rounded border border-slate-700/80 bg-slate-950/70 px-2 py-0.5 text-[11px] font-medium text-slate-300">
+                            {card.badge}
+                        </span>
+                    </div>
+
+                    <h3 class="mt-4 text-base font-semibold leading-snug text-slate-50">
+                        {card.title}
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        {card.description}
+                    </p>
+                </article>
+            ))}
+        </div>
+    </div>
+</section>

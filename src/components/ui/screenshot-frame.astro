@@ -1,4 +1,7 @@
 ---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
 import { Lock, Monitor } from 'lucide-react';
 
 interface Props {
@@ -8,6 +11,10 @@ interface Props {
     urlPath?: string;
     statusLabel?: string;
     caption?: string;
+    width?: number;
+    height?: number;
+    loading?: 'lazy' | 'eager';
+    fetchpriority?: 'high' | 'low' | 'auto';
     class?: string;
 }
 
@@ -18,10 +25,18 @@ const {
     urlPath = 'app.folix.com/workspace/check-ins',
     statusLabel = 'Asia/Manila · PHT',
     caption,
+    width,
+    height,
+    loading = 'lazy',
+    fetchpriority,
     class: className = '',
 } = Astro.props;
 
 const hasSlot = Astro.slots.has('default');
+const hasImageFile = Boolean(
+    src &&
+    existsSync(path.resolve(process.cwd(), 'public', src.replace(/^\/+/, ''))),
+);
 const fallbackScript =
     "this.hidden = true; const next = this.nextElementSibling; if (next) { next.removeAttribute('hidden'); }";
 ---
@@ -59,12 +74,15 @@ const fallbackScript =
         </div>
 
         <div class="relative bg-[#090d16]">
-            {src ? (
+            {src && hasImageFile ? (
                 <>
                     <img
                         src={src}
                         alt={alt}
-                        loading="lazy"
+                        width={width}
+                        height={height}
+                        loading={loading}
+                        fetchpriority={fetchpriority}
                         decoding="async"
                         class="block h-auto w-full object-cover"
                         onerror={fallbackScript}
