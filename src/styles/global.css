@@ -80,6 +80,17 @@
         outline-offset: 2px;
     }
 
+    section[id] {
+        scroll-margin-top: 5rem;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    input {
+        touch-action: manipulation;
+    }
+
     a[href],
     button:not(:disabled),
     summary {

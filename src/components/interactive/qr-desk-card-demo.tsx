@@ -185,7 +185,7 @@ export default function QrDeskCardDemo() {
 
     const toggleClass = (active: boolean) =>
         [
-            'min-h-10 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors sm:text-sm',
+            'min-h-11 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors sm:text-sm',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400',
             active
                 ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
@@ -225,6 +225,8 @@ export default function QrDeskCardDemo() {
                         </label>
                         <input
                             id="qr-clinic-name"
+                            name="clinicName"
+                            autoComplete="off"
                             type="text"
                             maxLength={60}
                             value={clinicName}
@@ -311,7 +313,7 @@ export default function QrDeskCardDemo() {
                                                 setPrintSize(sizeKey)
                                             }
                                             className={[
-                                                'min-h-10 rounded-lg border px-2.5 py-2 text-center text-xs font-medium transition-colors',
+                                                'min-h-11 rounded-lg border px-2.5 py-2 text-center text-xs font-medium transition-colors',
                                                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400',
                                                 isActive
                                                     ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
@@ -367,7 +369,7 @@ export default function QrDeskCardDemo() {
                         <article
                             aria-label={`${preset.label} printable desk card preview for ${displayClinicName}`}
                             className={[
-                                'print-document-preview mx-auto w-full overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-900 shadow-xl shadow-black/50 transition-all duration-200',
+                                'print-document-preview mx-auto w-full max-w-full overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-900 shadow-xl shadow-black/50 transition-[max-width] duration-200',
                                 sizeSpec.maxWidthClass,
                             ].join(' ')}
                         >
@@ -391,7 +393,7 @@ export default function QrDeskCardDemo() {
                                         {preset.badge}
                                     </span>
 
-                                    <h4 className="pt-0.5 text-lg leading-tight font-bold text-slate-950">
+                                    <h4 className="pt-0.5 text-lg leading-tight font-bold break-words text-slate-950">
                                         {preset.headline}
                                     </h4>
 
@@ -447,7 +449,7 @@ export default function QrDeskCardDemo() {
                                 {cardType === 'wifi' && (
                                     <div className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left font-mono text-[11px] text-slate-700">
                                         <div className="flex justify-between gap-2">
-                                            <span className="text-slate-500">
+                                            <span className="text-slate-600">
                                                 Network:
                                             </span>
                                             <span className="truncate font-semibold text-slate-900">
@@ -455,7 +457,7 @@ export default function QrDeskCardDemo() {
                                             </span>
                                         </div>
                                         <div className="mt-0.5 flex justify-between gap-2">
-                                            <span className="text-slate-500">
+                                            <span className="text-slate-600">
                                                 Security:
                                             </span>
                                             <span className="font-semibold text-slate-900">
@@ -465,7 +467,7 @@ export default function QrDeskCardDemo() {
                                     </div>
                                 )}
 
-                                <p className="w-full border-t border-slate-200 pt-3 text-[11px] leading-snug text-slate-500">
+                                <p className="w-full border-t border-slate-200 pt-3 text-[11px] leading-snug break-words text-slate-600">
                                     {preset.footer}
                                 </p>
                             </div>

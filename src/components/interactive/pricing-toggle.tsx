@@ -33,14 +33,14 @@ export default function PricingToggle({
                 <div
                     role="group"
                     aria-label="Billing frequency"
-                    className="inline-flex rounded-xl border border-slate-800 bg-slate-950 p-1"
+                    className="flex w-full rounded-xl border border-slate-800 bg-slate-950 p-1 sm:inline-flex sm:w-auto"
                 >
                     <button
                         type="button"
                         aria-pressed={!isAnnual}
                         onClick={() => setBillingCycle('monthly')}
                         className={[
-                            'min-h-10 rounded-lg px-4 py-2 text-sm font-medium transition-colors',
+                            'min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors sm:flex-initial sm:px-4',
                             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400',
                             !isAnnual
                                 ? 'bg-emerald-500 text-slate-950 shadow-sm'
@@ -54,7 +54,7 @@ export default function PricingToggle({
                         aria-pressed={isAnnual}
                         onClick={() => setBillingCycle('annual')}
                         className={[
-                            'min-h-10 rounded-lg px-4 py-2 text-sm font-medium transition-colors',
+                            'min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors sm:flex-initial sm:px-4',
                             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400',
                             isAnnual
                                 ? 'bg-emerald-500 text-slate-950 shadow-sm'

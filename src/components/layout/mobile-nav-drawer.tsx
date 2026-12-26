@@ -56,7 +56,7 @@ export default function MobileNavDrawer({
                 ref={toggleRef}
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/90 text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/90 text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                 aria-expanded={isOpen}
                 aria-controls="mobile-menu-drawer"
                 aria-label={
@@ -73,7 +73,7 @@ export default function MobileNavDrawer({
             {isOpen && (
                 <div
                     id="mobile-menu-drawer"
-                    className="absolute inset-x-0 top-16 border-b border-slate-800 bg-[#0b1120] shadow-2xl shadow-black/60"
+                    className="absolute inset-x-0 top-16 overscroll-contain border-b border-slate-800 bg-[#0b1120] shadow-2xl shadow-black/60"
                 >
                     <nav
                         aria-label="Mobile navigation"

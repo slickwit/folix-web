@@ -151,7 +151,7 @@ export default function ScPwdCalculator() {
 
     const toggleClass = (active: boolean) =>
         [
-            'min-h-10 rounded-lg border px-3 py-2 text-xs font-medium transition-colors sm:text-sm',
+            'min-h-11 rounded-lg border px-3 py-2 text-xs font-medium transition-colors sm:text-sm',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400',
             active
                 ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
@@ -203,7 +203,7 @@ export default function ScPwdCalculator() {
                                             setAmountInput(String(preset))
                                         }
                                         className={[
-                                            'min-h-10 rounded-lg border px-2 py-1.5 font-mono text-xs font-medium tabular-nums transition-colors',
+                                            'min-h-11 rounded-lg border px-2 py-1.5 font-mono text-xs font-medium tabular-nums transition-colors',
                                             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400',
                                             isSelected
                                                 ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
@@ -225,6 +225,8 @@ export default function ScPwdCalculator() {
                             </span>
                             <input
                                 id="calc-gross-amount"
+                                name="grossAmount"
+                                autoComplete="off"
                                 type="number"
                                 min="0"
                                 max={MAX_GROSS_AMOUNT}
@@ -326,6 +328,9 @@ export default function ScPwdCalculator() {
                         </label>
                         <input
                             id="calc-discount-id"
+                            name="discountId"
+                            autoComplete="off"
+                            spellCheck={false}
                             type="text"
                             maxLength={32}
                             disabled={!isScOrPwd}
@@ -470,7 +475,9 @@ export default function ScPwdCalculator() {
                                     <span className="text-slate-600">
                                         Gross Service Fee:
                                     </span>
-                                    <span>{formatPhp(breakdown.gross)}</span>
+                                    <span className="shrink-0 whitespace-nowrap">
+                                        {formatPhp(breakdown.gross)}
+                                    </span>
                                 </div>
 
                                 {breakdown.isVatExemptApplied && (
@@ -479,7 +486,7 @@ export default function ScPwdCalculator() {
                                             <span className="text-slate-600">
                                                 VAT-Exempt Base (÷1.12):
                                             </span>
-                                            <span>
+                                            <span className="shrink-0 whitespace-nowrap">
                                                 {formatPhp(breakdown.base)}
                                             </span>
                                         </div>
@@ -487,7 +494,7 @@ export default function ScPwdCalculator() {
                                             <span className="text-slate-600">
                                                 Less 12% VAT Exemption:
                                             </span>
-                                            <span>
+                                            <span className="shrink-0 whitespace-nowrap">
                                                 -
                                                 {formatPhp(
                                                     breakdown.vatExemption,
@@ -502,7 +509,7 @@ export default function ScPwdCalculator() {
                                         <span className="text-slate-600">
                                             Less {discountLabel}:
                                         </span>
-                                        <span>
+                                        <span className="shrink-0 whitespace-nowrap">
                                             -{formatPhp(breakdown.discount)}
                                         </span>
                                     </div>
@@ -515,14 +522,14 @@ export default function ScPwdCalculator() {
                             >
                                 <div className="flex items-baseline justify-between gap-2 text-xs font-bold text-slate-950">
                                     <span>NET PAYABLE:</span>
-                                    <span>
+                                    <span className="shrink-0 whitespace-nowrap">
                                         {formatPhp(breakdown.netPayable)}
                                     </span>
                                 </div>
                                 {breakdown.totalSavings > 0 && (
                                     <div className="flex justify-between gap-2 text-[10px] text-emerald-800">
                                         <span>Total savings applied:</span>
-                                        <span className="font-semibold">
+                                        <span className="shrink-0 font-semibold whitespace-nowrap">
                                             {formatPhp(breakdown.totalSavings)}
                                         </span>
                                     </div>
@@ -565,7 +572,7 @@ export default function ScPwdCalculator() {
 
                             <dl className="grid grid-cols-1 gap-x-4 gap-y-2 border-b border-slate-200 py-3 text-[11px] sm:grid-cols-2">
                                 <div>
-                                    <dt className="text-slate-500">
+                                    <dt className="text-slate-600">
                                         Customer / Patient
                                     </dt>
                                     <dd className="font-semibold text-slate-900">
@@ -573,7 +580,7 @@ export default function ScPwdCalculator() {
                                     </dd>
                                 </div>
                                 <div>
-                                    <dt className="text-slate-500">
+                                    <dt className="text-slate-600">
                                         Discount Classification
                                     </dt>
                                     <dd className="font-semibold text-slate-900">
@@ -585,11 +592,11 @@ export default function ScPwdCalculator() {
                                     </dd>
                                 </div>
                                 {isScOrPwd && trimmedId && (
-                                    <div className="sm:col-span-2">
-                                        <dt className="text-slate-500">
+                                    <div className="min-w-0 sm:col-span-2">
+                                        <dt className="text-slate-600">
                                             {idLabel}
                                         </dt>
-                                        <dd className="font-mono font-semibold text-slate-900">
+                                        <dd className="font-mono font-semibold break-all text-slate-900">
                                             {trimmedId}
                                         </dd>
                                     </div>
@@ -680,7 +687,7 @@ export default function ScPwdCalculator() {
                                 </p>
                             </div>
 
-                            <div className="mt-5 grid grid-cols-2 gap-6 text-[10px] text-slate-500">
+                            <div className="mt-5 grid grid-cols-2 gap-4 text-[10px] text-slate-600 sm:gap-6">
                                 <div className="border-t border-slate-300 pt-1.5">
                                     Patient / Representative
                                 </div>

@@ -259,7 +259,7 @@ export default function VerticalTabs({
                                     </div>
 
                                     <div className="flex min-w-0 flex-1 items-center justify-center sm:max-w-xs">
-                                        <div className="flex max-w-full items-center gap-1.5 truncate rounded-md border border-slate-800/90 bg-slate-900/90 px-2.5 py-1 text-xs text-slate-400">
+                                        <div className="flex min-w-0 max-w-full items-center gap-1.5 truncate rounded-md border border-slate-800/90 bg-slate-900/90 px-2.5 py-1 text-xs text-slate-400">
                                             <Lock
                                                 className="h-3 w-3 shrink-0 text-emerald-400"
                                                 aria-hidden="true"
