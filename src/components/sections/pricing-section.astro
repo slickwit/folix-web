@@ -1,5 +1,14 @@
 ---
+import {
+    Building2,
+    CheckCircle2,
+    Monitor,
+    Package,
+    ShoppingBag,
+    Stethoscope,
+} from 'lucide-react';
 import { siteConfig } from '../../config/site';
+import { includedModules, proAddOnModules } from '../../data/modules';
 import { pricingPlan } from '../../data/pricing';
 import SectionHeading from '../ui/section-heading.astro';
 ---
@@ -12,9 +21,9 @@ import SectionHeading from '../ui/section-heading.astro';
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
             id="pricing-heading"
-            eyebrow="One plan, everything included"
+            eyebrow="Modular pricing, zero clutter"
             title="Start your first month free"
-            description="Full access to the Folix workspace from day one, with optional clinical modules included when you need them."
+            description="Every workspace includes core front-desk operations plus optional industry modules. Add Retail Inventory, Counter Checkout, or the Offline Desktop Terminal only when you need them."
         />
 
         <div class="mt-10 sm:mt-12">
@@ -55,17 +64,20 @@ import SectionHeading from '../ui/section-heading.astro';
                             Full access from day one. No credit card required.
                         </p>
 
-                        <a
-                            href={siteConfig.registerUrl}
-                            class="mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm shadow-emerald-950/50 transition-colors hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                        <button
+                            type="button"
+                            data-open-trial-modal
+                            data-trial-source="Pricing - Free Trial"
+                            data-trial-plan={pricingPlan.name}
+                            class="mt-7 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm shadow-emerald-950/50 transition-colors hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                         >
                             Start {pricingPlan.trialDays}-day free trial
-                        </a>
+                        </button>
                     </div>
 
                     <div class="p-5 sm:p-8 lg:p-10">
                         <h3 class="text-lg font-semibold tracking-tight text-slate-50">
-                            Everything included
+                            Everything included in every workspace
                         </h3>
                         <ul class="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 text-sm leading-relaxed text-slate-300 sm:grid-cols-2">
                             {pricingPlan.features.map((feature) => (
@@ -92,17 +104,156 @@ import SectionHeading from '../ui/section-heading.astro';
                 </div>
             </div>
 
-            <div class="mt-4 flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            {/* Modular Architecture: Included Optional Modules vs. Pro Add-Ons */}
+            <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="space-y-3 lg:col-span-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-semibold tracking-tight text-slate-100">
+                            Optional Industry Modules
+                        </h3>
+                        <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                            Included
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">
+                        Turn on only what fits your business inside Settings →
+                        Modules &amp; Add-Ons.
+                    </p>
+                    <div class="space-y-3">
+                        {includedModules.map((mod) => (
+                            <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+                                            {mod.icon === 'stethoscope' && (
+                                                <Stethoscope
+                                                    className="h-4 w-4"
+                                                    aria-hidden="true"
+                                                />
+                                            )}
+                                            {mod.icon === 'building' && (
+                                                <Building2
+                                                    className="h-4 w-4"
+                                                    aria-hidden="true"
+                                                />
+                                            )}
+                                        </span>
+                                        <div>
+                                            <h4 class="text-sm font-semibold text-slate-100">
+                                                {mod.name}
+                                            </h4>
+                                            <p class="mt-0.5 text-xs text-slate-400">
+                                                {mod.industryHint}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                                        {mod.tierBadge}
+                                    </span>
+                                </div>
+                                <p class="mt-2.5 text-xs leading-relaxed text-slate-300">
+                                    {mod.tagline}
+                                </p>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+
+                <div class="space-y-3 lg:col-span-7">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-semibold tracking-tight text-slate-100">
+                            Retail &amp; Offline Counter Expansion
+                        </h3>
+                        <span class="rounded-full border border-sky-500/35 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
+                            3 Pro Add-Ons
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">
+                        Available individually or bundled with your trial for
+                        front desks that sell retail products or run offline.
+                    </p>
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        {proAddOnModules.map((mod) => (
+                            <article class="flex h-full flex-col rounded-xl border border-slate-700/80 bg-slate-900/75 p-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-300">
+                                        {mod.icon === 'package' && (
+                                            <Package
+                                                className="h-4 w-4"
+                                                aria-hidden="true"
+                                            />
+                                        )}
+                                        {mod.icon === 'shopping-bag' && (
+                                            <ShoppingBag
+                                                className="h-4 w-4"
+                                                aria-hidden="true"
+                                            />
+                                        )}
+                                        {mod.icon === 'monitor' && (
+                                            <Monitor
+                                                className="h-4 w-4"
+                                                aria-hidden="true"
+                                            />
+                                        )}
+                                    </span>
+                                    <span class="rounded-full border border-sky-500/35 bg-sky-500/10 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
+                                        {mod.tierBadge}
+                                    </span>
+                                </div>
+                                <h4 class="mt-3 text-sm font-semibold leading-snug text-slate-100">
+                                    {mod.name}
+                                </h4>
+                                <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-400">
+                                    {mod.tagline}
+                                </p>
+                                <ul class="mt-3 space-y-1.5 border-t border-slate-800 pt-2.5 text-[11px] text-slate-300">
+                                    {mod.highlights.slice(0, 2).map((item) => (
+                                        <li
+                                            key={item}
+                                            class="flex items-start gap-1.5"
+                                        >
+                                            <CheckCircle2
+                                                className="mt-0.5 h-3 w-3 shrink-0 text-emerald-400"
+                                                aria-hidden="true"
+                                            />
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                {mod.requires && (
+                                    <p class="mt-2.5 text-[10px] font-medium text-amber-300/90">
+                                        {mod.requires}
+                                    </p>
+                                )}
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-5">
                 <p class="text-slate-300">
-                    Running 2 or more branches? Talk to us for multi-branch
-                    rates.
+                    Want Retail Inventory, Counter Checkout, or the Offline
+                    Desktop Terminal enabled on your trial? Let us know when you
+                    request access.
                 </p>
-                <a
-                    href={`mailto:${siteConfig.contact.salesEmail}?subject=Multi-branch%20rates`}
-                    class="min-h-11 inline-flex items-center font-medium text-emerald-400 underline-offset-4 hover:text-emerald-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-                >
-                    Contact Folix
-                </a>
+                <div class="flex flex-wrap items-center gap-4">
+                    <button
+                        type="button"
+                        data-open-trial-modal
+                        data-trial-source="Pricing - Pro Add-Ons"
+                        data-trial-plan="All-Inclusive + Pro Add-Ons"
+                        class="inline-flex min-h-9 cursor-pointer items-center font-medium text-emerald-400 underline-offset-4 hover:text-emerald-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                    >
+                        Request trial + add-ons
+                    </button>
+                    <a
+                        href={`mailto:${siteConfig.contact.salesEmail}?subject=Multi-branch%20rates`}
+                        class="inline-flex min-h-9 items-center font-medium text-slate-300 underline-offset-4 hover:text-slate-100 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                    >
+                        Multi-branch rates
+                    </a>
+                </div>
             </div>
         </div>
     </div>

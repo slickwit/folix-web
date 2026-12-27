@@ -1,6 +1,7 @@
 ---
 import {
     AlertTriangle,
+    BarChart3,
     CalendarClock,
     Camera,
     CheckCircle2,
@@ -9,9 +10,12 @@ import {
     Lock,
     Mail,
     MessageSquare,
+    Monitor,
+    Package,
     Printer,
     QrCode,
     ShieldCheck,
+    ShoppingBag,
     Wallet,
 } from 'lucide-react';
 import ScreenshotFrame from '../ui/screenshot-frame.astro';
@@ -28,7 +32,7 @@ import SectionHeading from '../ui/section-heading.astro';
             id="features-heading"
             eyebrow="Verified workspace capabilities"
             title="Built for every step between check-in and closing the cash drawer"
-            description="Four connected workflows designed around real Philippine clinic desks—no bolted-on spreadsheets or public file links."
+            description="Five connected workflows designed around real Philippine front desks—from QR intake and appointments to retail counter checkout and offline desktop sync."
         />
 
         <div class="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
@@ -633,6 +637,178 @@ import SectionHeading from '../ui/section-heading.astro';
                                 <span class="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-slate-300">
                                     #26 · B, L
                                 </span>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+                </div>
+            </article>
+
+            {/* Block 5: Retail Inventory, Counter Checkout & Offline Desktop Terminal */}
+            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div class="min-w-0 space-y-5 lg:col-span-5">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300">
+                        <ShoppingBag
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                        />
+                        <span>Pro Add-Ons · Retail &amp; Offline Counter</span>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                        Ring up services and retail products together—even when
+                        Wi-Fi drops
+                    </h3>
+
+                    <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
+                        Add our 3 modular Pro Add-Ons when your desk sells
+                        take-home products or handles peak-hour traffic:
+                        append-only stock tracking, unified counter checkout,
+                        and our offline-first Windows &amp; macOS desktop app (
+                        <span class="font-mono text-xs text-slate-300">
+                            v0.6.0
+                        </span>
+                        ).
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <Package
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Retail Inventory &amp; Stock Ledger
+                                </strong>{' '}
+                                — SKU &amp; USB barcode lookup, append-only
+                                Stock-In / Adjustment / Damage ledger, low-stock
+                                alerts, and owner-only cost/margin visibility
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <ShoppingBag
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Counter Checkout &amp; Order Slips
+                                </strong>{' '}
+                                — unified service + retail cart (zero
+                                double-discounting), split payments across Cash,
+                                GCash, Card, Bank Transfer &amp; HMO, and atomic
+                                void restocking
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <Monitor
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Offline Desktop Terminal (Windows &amp;
+                                    macOS)
+                                </strong>{' '}
+                                — local SQLite sync, silent 1-click 58mm/80mm
+                                ESC/POS printing, automatic cash drawer kick on
+                                cash/split tenders, and retail-reconciled Daily
+                                Closeout (X-Read)
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <BarChart3
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Retail &amp; Margin Reporting
+                                </strong>{' '}
+                                — Service vs. Retail revenue splits, COGS &amp;
+                                Gross Margin (owner/manager only), and
+                                Top-Selling Products with zero double-counting
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="min-w-0 space-y-4 lg:col-span-7">
+                    <ScreenshotFrame
+                        title="Retail & Margin Reporting Roll-Up"
+                        urlPath="app.folix.com/workspace/reports"
+                        statusLabel="Zero Double-Count"
+                    >
+                        <div class="space-y-3 p-4 sm:p-5">
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-3">
+                                    <p class="text-[11px] text-slate-400">
+                                        Service revenue
+                                    </p>
+                                    <p class="mt-1 font-mono text-lg font-semibold text-slate-100 tabular-nums">
+                                        ₱24,800.00
+                                    </p>
+                                </div>
+                                <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-3">
+                                    <p class="text-[11px] text-slate-400">
+                                        Retail revenue
+                                    </p>
+                                    <p class="mt-1 font-mono text-lg font-semibold text-emerald-400 tabular-nums">
+                                        ₱9,450.00
+                                    </p>
+                                </div>
+                                <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-3">
+                                    <p class="text-[11px] text-slate-400">
+                                        Gross margin (Owner)
+                                    </p>
+                                    <p class="mt-1 font-mono text-lg font-semibold text-sky-300 tabular-nums">
+                                        48.2%
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#0b1120] px-3 py-2 text-xs text-slate-300">
+                                <span>
+                                    Split tenders: Cash + GCash + Card + HMO
+                                </span>
+                                <span class="font-mono text-[11px] text-emerald-300">
+                                    Desktop X-Read synced
+                                </span>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+
+                    <ScreenshotFrame
+                        title="Order / Acknowledgment Slip (Thermal & A5)"
+                        urlPath="folix-desktop · /checkout"
+                        statusLabel="ESC/POS 58mm / 80mm / A5"
+                    >
+                        <div class="p-4 sm:p-5">
+                            <div class="print-document-preview mx-auto max-w-sm rounded-md border border-slate-300 p-4 font-mono text-[11px] text-slate-900 shadow-md">
+                                <p class="text-center text-xs font-bold uppercase">
+                                    Order / Acknowledgment Slip
+                                </p>
+                                <div class="my-2 border-y border-dashed border-slate-400 py-2 space-y-1 tabular-nums">
+                                    <div class="flex justify-between gap-2">
+                                        <span>1× Care Serum (Retail)</span>
+                                        <span>PHP 950.00</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <span>Visit Settlement</span>
+                                        <span>PHP 500.00</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2 border-t border-slate-300 pt-1 font-bold">
+                                        <span>GRAND TOTAL</span>
+                                        <span>PHP 1,450.00</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2 text-[10px] text-slate-600">
+                                        <span>Cash + GCash (Split)</span>
+                                        <span>Drawer kick ready</span>
+                                    </div>
+                                </div>
+                                <p class="text-center text-[9px] font-bold uppercase tracking-wide text-slate-800">
+                                    THIS DOCUMENT IS NOT VALID FOR CLAIM OF
+                                    INPUT TAX.
+                                </p>
                             </div>
                         </div>
                     </ScreenshotFrame>

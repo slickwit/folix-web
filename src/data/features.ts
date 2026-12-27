@@ -58,15 +58,15 @@ export const coreFeatures: CoreFeature[] = [
     },
     {
         id: 'payments-receivables',
-        kicker: 'PHP Collections & HMO Ledger',
-        title: 'Separate confirmed cash & GCash from pending HMO claims',
+        kicker: 'PHP Collections & Retail Counter',
+        title: 'Separate confirmed cash & GCash from pending HMO claims and track retail sales',
         description:
-            'Stop mixing unverified bank transfers or unpaid HMO LOAs into today’s cash drawer. Payments cannot be silently deleted—mistakes are voided with a reason and replaced cleanly.',
+            'Stop mixing unverified transfers or unpaid HMO LOAs into today’s cash drawer. With optional Pro Add-Ons, ring up retail products beside visits in one cart with zero double-discounting and retail-reconciled reporting.',
         icon: 'wallet',
         highlights: [
             'Track Cash, GCash, Bank transfer, Card, and third-party HMO payers',
-            'Multiple partial payments or deposits linked to a single service record',
-            'Confirmed total vs. pending receivables always calculated separately',
+            'Optional Retail Inventory (SKU/barcode) & Counter Checkout Order Slips',
+            'Service vs. Retail revenue split, owner-only COGS & gross margin reports',
         ],
     },
     {

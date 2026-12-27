@@ -42,7 +42,7 @@ const toneClasses: Record<
 ---
 
 <BaseLayout
-    title={`Folix for ${vertical.name} — Philippine Clinic Operations`}
+    title={`Folix for ${vertical.name} — Philippine Service Operations`}
     description={vertical.summary}
     canonicalPath={`/for/${vertical.slug}`}
 >
@@ -86,7 +86,8 @@ const toneClasses: Record<
 
                     <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                         <CtaButton
-                            href={siteConfig.registerUrl}
+                            trialSource={`/for/${vertical.slug}`}
+                            trialPlan={vertical.name}
                             variant="primary"
                             size="lg"
                         >
@@ -321,5 +322,8 @@ const toneClasses: Record<
         </div>
     </section>
 
-    <FinalCta />
+    <FinalCta
+        source={`/for/${vertical.slug} - Bottom CTA`}
+        plan={vertical.name}
+    />
 </BaseLayout>
