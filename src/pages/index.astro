@@ -21,7 +21,7 @@ const softwareApplicationSchema = {
     description: siteConfig.description,
     url: siteConfig.siteUrl,
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
+    operatingSystem: 'Web, Windows, macOS',
     areaServed: {
         '@type': 'Country',
         name: 'Philippines',
@@ -32,7 +32,7 @@ const softwareApplicationSchema = {
         priceCurrency: 'PHP',
         price: String(pricingPlan.monthlyPricePhp),
         description: `${pricingPlan.trialDays}-day free trial, then PHP ${pricingPlan.monthlyPricePhp} per month per location.`,
-        url: siteConfig.registerUrl,
+        url: `${siteConfig.siteUrl}/#pricing`,
     },
 };
 
