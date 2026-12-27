@@ -1,6 +1,13 @@
 ---
 import { siteConfig } from '../../config/site';
 import CtaButton from '../ui/cta-button.astro';
+
+interface Props {
+    source?: string;
+    plan?: string;
+}
+
+const { source = 'Final CTA Banner', plan } = Astro.props;
 ---
 
 <section aria-labelledby="final-cta-heading" class="py-16 sm:py-20 lg:py-24">
@@ -18,16 +25,18 @@ import CtaButton from '../ui/cta-button.astro';
                         Set up your service workspace with our guided wizard
                     </h2>
                     <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-                        Get full access for your first {siteConfig.trialDays}
-                        days, including digital intake, appointments, payments,
-                        and optional Dental FDI and HMO modules. Then continue
-                        for ₱999 per month per location.
+                        Get full access for your first {siteConfig.trialDays}{' '}
+                        days, including digital intake, appointments, Quick-View
+                        client drawers, SC/PWD billing, and optional Dental FDI
+                        and HMO modules—with Retail Inventory, Counter Checkout,
+                        and Offline Desktop Terminal available as Pro Add-Ons.
                     </p>
                 </div>
 
                 <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
                     <CtaButton
-                        href={siteConfig.registerUrl}
+                        trialSource={source}
+                        trialPlan={plan}
                         variant="primary"
                         size="lg"
                     >

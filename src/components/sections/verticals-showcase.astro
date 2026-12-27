@@ -1,5 +1,4 @@
 ---
-import { siteConfig } from '../../config/site';
 import { verticals } from '../../data/verticals';
 import VerticalTabs from '../interactive/vertical-tabs';
 import SectionHeading from '../ui/section-heading.astro';
@@ -19,11 +18,7 @@ import SectionHeading from '../ui/section-heading.astro';
         />
 
         <div class="mt-10 sm:mt-12">
-            <VerticalTabs
-                client:visible
-                verticals={verticals}
-                registerUrl={siteConfig.registerUrl}
-            />
+            <VerticalTabs client:visible verticals={verticals} />
         </div>
     </div>
 </section>

@@ -10,10 +10,10 @@ import type {
     VerticalPreviewItem,
     VerticalProfile,
 } from '../../data/verticals';
+import { openTrialRequestModal } from './trial-request-modal';
 
 interface VerticalTabsProps {
     verticals: VerticalProfile[];
-    registerUrl: string;
 }
 
 const TONE_CLASSES: Record<VerticalPreviewItem['tone'], string> = {
@@ -23,10 +23,7 @@ const TONE_CLASSES: Record<VerticalPreviewItem['tone'], string> = {
     slate: 'border-slate-700 bg-slate-800/90 text-slate-300',
 };
 
-export default function VerticalTabs({
-    verticals,
-    registerUrl,
-}: VerticalTabsProps) {
+export default function VerticalTabs({ verticals }: VerticalTabsProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [failedImages, setFailedImages] = useState<Record<string, boolean>>(
         {},
@@ -236,12 +233,18 @@ export default function VerticalTabs({
                                 />
                             </a>
 
-                            <a
-                                href={registerUrl}
-                                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-700/90 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-100 transition-colors hover:border-slate-600 hover:bg-slate-800/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    openTrialRequestModal({
+                                        source: `Vertical Tab - ${activeVertical.shortName}`,
+                                        plan: activeVertical.name,
+                                    })
+                                }
+                                className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-slate-700/90 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-100 transition-colors hover:border-slate-600 hover:bg-slate-800/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                             >
                                 Try this preset free
-                            </a>
+                            </button>
                         </div>
                     </div>
 

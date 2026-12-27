@@ -50,11 +50,7 @@ import MobileNavDrawer from './mobile-nav-drawer';
             <CtaButton href={siteConfig.loginUrl} variant="ghost" size="sm">
                 Log in
             </CtaButton>
-            <CtaButton
-                href={siteConfig.registerUrl}
-                variant="primary"
-                size="sm"
-            >
+            <CtaButton trialSource="Navbar CTA" variant="primary" size="sm">
                 Start free trial
             </CtaButton>
         </div>
@@ -63,7 +59,6 @@ import MobileNavDrawer from './mobile-nav-drawer';
             client:visible
             navigation={siteConfig.navigation}
             loginUrl={siteConfig.loginUrl}
-            registerUrl={siteConfig.registerUrl}
             trialDays={siteConfig.trialDays}
         />
     </div>

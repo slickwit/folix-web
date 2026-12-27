@@ -1,18 +1,17 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { NavItem } from '../../config/site';
+import { openTrialRequestModal } from '../interactive/trial-request-modal';
 
 interface MobileNavDrawerProps {
     navigation: readonly NavItem[];
     loginUrl: string;
-    registerUrl: string;
     trialDays: number;
 }
 
 export default function MobileNavDrawer({
     navigation,
     loginUrl,
-    registerUrl,
     trialDays,
 }: MobileNavDrawerProps) {
     const [isOpen, setIsOpen] = useState(false);
@@ -98,13 +97,18 @@ export default function MobileNavDrawer({
                             >
                                 Log in to workspace
                             </a>
-                            <a
-                                href={registerUrl}
-                                onClick={() => setIsOpen(false)}
-                                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm shadow-emerald-950/60 transition-colors hover:bg-emerald-400"
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setIsOpen(false);
+                                    openTrialRequestModal({
+                                        source: 'Mobile Navbar CTA',
+                                    });
+                                }}
+                                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm shadow-emerald-950/60 transition-colors hover:bg-emerald-400"
                             >
                                 Start {trialDays}-day free trial
-                            </a>
+                            </button>
                         </div>
                     </nav>
                 </div>
