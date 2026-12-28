@@ -66,4 +66,10 @@ import MobileNavDrawer from './mobile-nav-drawer';
             trialDays={siteConfig.trialDays}
         />
     </div>
+    <div
+        data-scroll-progress
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-emerald-400/50 opacity-0 transition-opacity duration-300 group-data-[scrolled=true]:opacity-100 motion-reduce:hidden"
+        style="transform: scaleX(0)"
+    ></div>
 </header>

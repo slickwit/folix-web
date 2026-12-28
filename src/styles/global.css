@@ -133,7 +133,7 @@
 @keyframes folix-hero-in {
     from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(10px);
     }
 
     to {
@@ -145,20 +145,20 @@
 @keyframes folix-ambient-breathe {
     0%,
     100% {
-        opacity: 0.65;
+        opacity: 0.75;
         transform: scale(1);
     }
 
     50% {
         opacity: 1;
-        transform: scale(1.06);
+        transform: scale(1.03);
     }
 }
 
 @keyframes folix-panel-enter {
     from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(5px);
     }
 
     to {
@@ -169,7 +169,7 @@
 
 @keyframes folix-calc-flash {
     0% {
-        background-color: rgba(16, 185, 129, 0.22);
+        background-color: rgba(16, 185, 129, 0.2);
     }
 
     100% {
@@ -177,33 +177,78 @@
     }
 }
 
+@keyframes folix-modal-backdrop-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes folix-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 @keyframes folix-marquee {
     0% {
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 
     100% {
-        transform: translateX(-50%);
+        transform: translate3d(-50%, 0, 0);
     }
 }
 
 .folix-hero-enter {
-    animation: folix-hero-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: folix-hero-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--hero-delay, 0ms);
 }
 
 .folix-ambient-glow {
-    animation: folix-ambient-breathe 9s ease-in-out infinite;
+    animation: folix-ambient-breathe 10s ease-in-out infinite;
     will-change: transform, opacity;
 }
 
 .folix-panel-enter {
-    animation: folix-panel-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: folix-panel-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .folix-calc-flash {
     border-radius: 0.25rem;
-    animation: folix-calc-flash 480ms ease-out;
+    animation: folix-calc-flash 420ms ease-out;
+}
+
+.folix-modal-backdrop {
+    animation: folix-modal-backdrop-in 180ms ease-out both;
+}
+
+.folix-modal-panel {
+    animation: folix-modal-in 200ms ease-out both;
+}
+
+/* Smooth FAQ accordion (CSS grid-template-rows, zero layout snap) */
+.folix-faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 220ms ease-out;
+}
+
+.folix-faq-item[data-open='true'] .folix-faq-panel {
+    grid-template-rows: 1fr;
+}
+
+.folix-faq-inner {
+    overflow: hidden;
 }
 
 /* Scroll reveals: visible by default when JS is disabled or above the fold */
@@ -214,20 +259,20 @@
 
 [data-reveal][data-reveal-state='hidden'] {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(10px);
 }
 
 [data-reveal='paper'][data-reveal-state='hidden'] {
     opacity: 0;
-    transform: translateY(22px) scale(0.985);
+    transform: translateY(12px) scale(0.992);
 }
 
 [data-reveal][data-reveal-state='visible'] {
     opacity: 1;
     transform: none;
     transition:
-        opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+        opacity 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 /* Tactile dark-slate card hover lift & desktop-only cursor spotlight */
@@ -242,8 +287,8 @@
 
 .folix-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(16, 185, 129, 0.35);
-    box-shadow: 0 12px 30px -12px rgba(2, 6, 23, 0.65);
+    border-color: rgba(16, 185, 129, 0.3);
+    box-shadow: 0 10px 24px -12px rgba(2, 6, 23, 0.55);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -254,11 +299,11 @@
         pointer-events: none;
         opacity: 0;
         background: radial-gradient(
-            280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-            rgba(16, 185, 129, 0.1),
+            260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+            rgba(16, 185, 129, 0.07),
             transparent 65%
         );
-        transition: opacity 250ms ease-out;
+        transition: opacity 220ms ease-out;
     }
 
     .folix-card[data-spotlight]:hover::before {
@@ -281,44 +326,28 @@
     background: linear-gradient(
         110deg,
         transparent,
-        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.24),
         transparent
     );
     transform: translateX(-140%) skewX(-20deg);
-    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .folix-cta-sheen:hover::after {
     transform: translateX(460%) skewX(-20deg);
 }
 
-/* Infinite clinic-type marquee */
-.folix-marquee-mask {
-    mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 8%,
-        black 92%,
-        transparent
-    );
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 8%,
-        black 92%,
-        transparent
-    );
-}
-
+/* Infinite clinic-type marquee (GPU-composited translate3d, static edge overlays) */
 .folix-marquee-track {
     display: flex;
     width: max-content;
-    animation: folix-marquee 34s linear infinite;
+    animation: folix-marquee 28s linear infinite;
     will-change: transform;
+    backface-visibility: hidden;
 }
 
-.folix-marquee-mask:hover .folix-marquee-track,
-.folix-marquee-mask:focus-within .folix-marquee-track {
+.folix-marquee-viewport:hover .folix-marquee-track,
+.folix-marquee-viewport:focus-within .folix-marquee-track {
     animation-play-state: paused;
 }
 
@@ -326,8 +355,14 @@
     .folix-hero-enter,
     .folix-ambient-glow,
     .folix-panel-enter,
-    .folix-calc-flash {
+    .folix-calc-flash,
+    .folix-modal-backdrop,
+    .folix-modal-panel {
         animation: none !important;
+    }
+
+    .folix-faq-panel {
+        transition: none !important;
     }
 
     [data-reveal],
@@ -346,19 +381,21 @@
         display: none;
     }
 
-    .folix-marquee-mask {
-        mask-image: none;
-        -webkit-mask-image: none;
-    }
-
     .folix-marquee-track {
         width: auto;
-        flex-wrap: wrap;
         justify-content: center;
         animation: none !important;
+        will-change: auto;
     }
 
-    [data-marquee-clone] {
+    .folix-marquee-half {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    [data-marquee-clone],
+    [data-marquee-fade] {
         display: none !important;
     }
 }

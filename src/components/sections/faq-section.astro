@@ -18,23 +18,48 @@ import SectionHeading from '../ui/section-heading.astro';
         />
 
         <div class="mt-10 space-y-3 sm:mt-12">
-            {faqItems.map((item, index) => (
-                <details
-                    class="group overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 open:border-slate-700 open:bg-slate-900"
-                    open={index === 0}
-                >
-                    <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-100 marker:content-none hover:bg-slate-800/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400 sm:text-base [&::-webkit-details-marker]:hidden">
-                        <span>{item.question}</span>
-                        <ChevronDown
-                            className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-open:rotate-180 group-open:text-emerald-400"
-                            aria-hidden="true"
-                        />
-                    </summary>
-                    <div class="border-t border-slate-800/80 px-5 py-4 text-sm leading-relaxed text-slate-300">
-                        {item.answer}
+            {faqItems.map((item, index) => {
+                const isInitialOpen = index === 0;
+                const panelId = `faq-panel-${index}`;
+                const triggerId = `faq-trigger-${index}`;
+
+                return (
+                    <div
+                        data-faq-item
+                        data-open={isInitialOpen ? 'true' : 'false'}
+                        class="folix-faq-item group overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 transition-colors duration-200 data-[open=true]:border-slate-700 data-[open=true]:bg-slate-900"
+                    >
+                        <h3>
+                            <button
+                                id={triggerId}
+                                type="button"
+                                data-faq-trigger
+                                aria-expanded={isInitialOpen ? 'true' : 'false'}
+                                aria-controls={panelId}
+                                class="flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-100 transition-colors hover:bg-slate-800/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400 sm:text-base"
+                            >
+                                <span>{item.question}</span>
+                                <ChevronDown
+                                    className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ease-out group-data-[open=true]:rotate-180 group-data-[open=true]:text-emerald-400 motion-reduce:transition-none"
+                                    aria-hidden="true"
+                                />
+                            </button>
+                        </h3>
+                        <div
+                            id={panelId}
+                            role="region"
+                            aria-labelledby={triggerId}
+                            class="folix-faq-panel"
+                        >
+                            <div class="folix-faq-inner">
+                                <div class="border-t border-slate-800/80 px-5 py-4 text-sm leading-relaxed text-slate-300">
+                                    {item.answer}
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </details>
-            ))}
+                );
+            })}
         </div>
     </div>
 </section>

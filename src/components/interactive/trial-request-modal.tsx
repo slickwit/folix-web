@@ -472,7 +472,7 @@ export default function TrialRequestModal() {
 
     return (
         <div
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+            className="folix-modal-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
             role="presentation"
             onMouseDown={(event) => {
                 if (event.target === event.currentTarget) {
@@ -485,7 +485,7 @@ export default function TrialRequestModal() {
                 aria-modal="true"
                 aria-labelledby="trial-modal-title"
                 aria-describedby="trial-modal-description"
-                className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-700/90 bg-[#0d1424] p-6 text-slate-50 shadow-2xl shadow-black/60 sm:p-7"
+                className="folix-modal-panel relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-700/90 bg-[#0d1424] p-6 text-slate-50 shadow-2xl shadow-black/60 sm:p-7"
             >
                 <button
                     type="button"

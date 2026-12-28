@@ -1,22 +1,80 @@
 let cleanupController: AbortController | null = null;
 let revealObserver: IntersectionObserver | null = null;
+let scrollRafId: number | null = null;
 
-function initShrinkingNavbar(signal: AbortSignal): void {
+function initNavbarAndScrollProgress(signal: AbortSignal): void {
     const header = document.querySelector<HTMLElement>('[data-site-header]');
-    if (!header) {
+    const progressBar = document.querySelector<HTMLElement>(
+        '[data-scroll-progress]',
+    );
+
+    if (!header && !progressBar) {
         return;
     }
 
-    const syncScrollState = () => {
-        const isScrolled = window.scrollY > 24;
-        header.dataset.scrolled = isScrolled ? 'true' : 'false';
+    const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    const update = () => {
+        scrollRafId = null;
+        const scrollY = window.scrollY;
+
+        if (header) {
+            header.dataset.scrolled = scrollY > 24 ? 'true' : 'false';
+        }
+
+        if (progressBar && !prefersReducedMotion) {
+            const doc = document.documentElement;
+            const scrollable = doc.scrollHeight - window.innerHeight;
+            const ratio =
+                scrollable > 0
+                    ? Math.min(1, Math.max(0, scrollY / scrollable))
+                    : 0;
+            progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
     };
 
-    syncScrollState();
-    window.addEventListener('scroll', syncScrollState, {
+    const scheduleUpdate = () => {
+        if (scrollRafId !== null) {
+            return;
+        }
+        scrollRafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', scheduleUpdate, {
         passive: true,
         signal,
     });
+    window.addEventListener('resize', scheduleUpdate, {
+        passive: true,
+        signal,
+    });
+}
+
+function initFaqAccordions(signal: AbortSignal): void {
+    const triggers =
+        document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]');
+
+    for (const trigger of triggers) {
+        trigger.addEventListener(
+            'click',
+            () => {
+                const item = trigger.closest<HTMLElement>('[data-faq-item]');
+                if (!item) {
+                    return;
+                }
+                const nextOpen = item.dataset.open !== 'true';
+                item.dataset.open = nextOpen ? 'true' : 'false';
+                trigger.setAttribute(
+                    'aria-expanded',
+                    nextOpen ? 'true' : 'false',
+                );
+            },
+            { signal },
+        );
+    }
 }
 
 function initScrollReveals(): void {
@@ -113,11 +171,16 @@ function initSiteMotion(): void {
     cleanupController?.abort();
     revealObserver?.disconnect();
     revealObserver = null;
+    if (scrollRafId !== null) {
+        window.cancelAnimationFrame(scrollRafId);
+        scrollRafId = null;
+    }
 
     cleanupController = new AbortController();
     const { signal } = cleanupController;
 
-    initShrinkingNavbar(signal);
+    initNavbarAndScrollProgress(signal);
+    initFaqAccordions(signal);
     initScrollReveals();
     initCardSpotlights(signal);
 }
