@@ -517,8 +517,7 @@ export default function TrialRequestModal() {
                             >
                                 We sent your{' '}
                                 <strong className="font-semibold text-slate-100">
-                                    &ldquo;Set Password &amp; Launch
-                                    Workspace&rdquo;
+                                    &ldquo;Activate Workspace&rdquo;
                                 </strong>{' '}
                                 activation link to{' '}
                                 <strong className="font-semibold text-emerald-300">
