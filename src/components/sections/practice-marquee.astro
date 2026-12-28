@@ -1,0 +1,139 @@
+---
+import {
+    Building2,
+    Eye,
+    PawPrint,
+    Scissors,
+    Sparkles,
+    Stethoscope,
+} from 'lucide-react';
+
+const practices = [
+    { label: 'Dental', slug: 'dental', icon: 'dental' },
+    { label: 'Aesthetic & Derma', slug: 'aesthetic-derma', icon: 'aesthetic' },
+    { label: 'Veterinary', slug: 'veterinary', icon: 'vet' },
+    { label: 'Optical', slug: 'optical', icon: 'optical' },
+    { label: 'Salon & Spa', slug: 'salons-spas', icon: 'salon' },
+    { label: 'General Clinic', slug: 'general-practices', icon: 'general' },
+] as const;
+
+const cloneGroups = [0, 1, 2] as const;
+---
+
+<section
+    aria-label="Industries powered by Folix"
+    class="overflow-x-clip border-b border-slate-800/80 bg-[#0b1120]/70 py-5"
+>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="mb-3 text-center text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+            Tailored front-desk presets across Philippine service businesses
+        </p>
+
+        <div class="folix-marquee-mask overflow-hidden">
+            <div class="folix-marquee-track gap-3">
+                <div class="flex shrink-0 items-center gap-3">
+                    {practices.map((item) => (
+                        <a
+                            href={`/for/${item.slug}`}
+                            class="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-slate-800 bg-slate-900/85 px-4 py-1.5 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/45 hover:bg-slate-900 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                        >
+                            {item.icon === 'dental' && (
+                                <Stethoscope
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'aesthetic' && (
+                                <Sparkles
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'vet' && (
+                                <PawPrint
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'optical' && (
+                                <Eye
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'salon' && (
+                                <Scissors
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'general' && (
+                                <Building2
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            <span class="whitespace-nowrap">{item.label}</span>
+                        </a>
+                    ))}
+                </div>
+
+                {cloneGroups.map((groupIndex) => (
+                    <div
+                        data-marquee-clone={groupIndex}
+                        aria-hidden="true"
+                        class="flex shrink-0 items-center gap-3"
+                    >
+                        {practices.map((item) => (
+                            <a
+                                href={`/for/${item.slug}`}
+                                tabindex="-1"
+                                class="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-slate-800 bg-slate-900/85 px-4 py-1.5 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/45 hover:bg-slate-900 hover:text-emerald-300"
+                            >
+                                {item.icon === 'dental' && (
+                                    <Stethoscope
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'aesthetic' && (
+                                    <Sparkles
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'vet' && (
+                                    <PawPrint
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'optical' && (
+                                    <Eye
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'salon' && (
+                                    <Scissors
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'general' && (
+                                    <Building2
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                <span class="whitespace-nowrap">
+                                    {item.label}
+                                </span>
+                            </a>
+                        ))}
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+</section>

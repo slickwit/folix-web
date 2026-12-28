@@ -5,6 +5,7 @@ import FinalCta from '../components/sections/final-cta.astro';
 import HeroSection from '../components/sections/hero-section.astro';
 import InteractiveDemos from '../components/sections/interactive-demos.astro';
 import OnboardingStrip from '../components/sections/onboarding-strip.astro';
+import PracticeMarquee from '../components/sections/practice-marquee.astro';
 import PricingSection from '../components/sections/pricing-section.astro';
 import ProblemSolution from '../components/sections/problem-solution.astro';
 import TrustCompliance from '../components/sections/trust-compliance.astro';
@@ -52,6 +53,7 @@ const faqPageSchema = {
 
 <BaseLayout jsonLd={[softwareApplicationSchema, faqPageSchema]}>
     <HeroSection />
+    <PracticeMarquee />
     <PricingSection />
     <ProblemSolution />
     <VerticalsShowcase />
