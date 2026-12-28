@@ -654,7 +654,7 @@ export default function TrialRequestModal() {
                                             }));
                                         }
                                     }}
-                                    placeholder="you@yourbusiness.ph"
+                                    placeholder="you@yourbusiness.com"
                                     className={inputClassName(
                                         Boolean(fieldErrors.email),
                                     )}

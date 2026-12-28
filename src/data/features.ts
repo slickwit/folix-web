@@ -22,11 +22,11 @@ export const coreFeatures: CoreFeature[] = [
         kicker: 'QR Studio & Digital Consent',
         title: 'Counter QR intake that never breaks your printed standee',
         description:
-            'Patients scan once on their phone to fill out history and sign Data Privacy Act (RA 10173) consent. Edit draft questions anytime—publishing updates keeps the exact same QR code.',
+            'Clients scan once on their phone to fill out history and sign Data Privacy Act (RA 10173) consent. Edit draft questions anytime—publishing updates keeps the exact same QR code.',
         icon: 'qr-code',
         highlights: [
             'Preserves the exact questions and consent wording shown on every submission',
-            'Supports adult patients or authorized representative signers (parents/guardians)',
+            'Supports adult clients or authorized representative signers (parents/guardians)',
             'Audited staff linking to client profiles without altering original answers',
         ],
     },
