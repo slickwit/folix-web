@@ -244,8 +244,10 @@ export default function TrialRequestModal() {
         };
     }, [isOpen]);
 
+    const isSuccess = submitState === 'success';
+
     useEffect(() => {
-        if (!isOpen || submitState === 'success' || !hasTurnstileSiteKey) {
+        if (!isOpen || isSuccess || !hasTurnstileSiteKey) {
             return;
         }
 
@@ -317,7 +319,7 @@ export default function TrialRequestModal() {
             turnstileWidgetIdRef.current = null;
             setTurnstileToken('');
         };
-    }, [isOpen, submitState, hasTurnstileSiteKey]);
+    }, [isOpen, isSuccess, hasTurnstileSiteKey]);
 
     const fallbackMailto = (() => {
         const subject = `Folix Free Trial Request — ${businessName.trim() || 'New Business'}`;
@@ -333,6 +335,10 @@ export default function TrialRequestModal() {
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        if (submitState === 'submitting') {
+            return;
+        }
 
         const trimmedName = name.trim();
         const trimmedEmail = email.trim();
