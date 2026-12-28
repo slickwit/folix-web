@@ -29,6 +29,7 @@ export function openTrialRequestModal(detail: TrialModalDetail = {}): void {
 interface TurnstileRenderOptions {
     sitekey: string;
     theme?: 'light' | 'dark' | 'auto';
+    size?: 'normal' | 'compact' | 'flexible';
     callback?: (token: string) => void;
     'expired-callback'?: () => void;
     'error-callback'?: () => void;
@@ -269,6 +270,7 @@ export default function TrialRequestModal() {
                     {
                         sitekey: siteConfig.turnstileSiteKey,
                         theme: 'dark',
+                        size: 'flexible',
                         callback: (token: string) => {
                             if (!cancelled) {
                                 setTurnstileToken(token);
@@ -714,10 +716,10 @@ export default function TrialRequestModal() {
 
                             <div className="space-y-1.5">
                                 {hasTurnstileSiteKey ? (
-                                    <div className="min-h-[65px] rounded-lg border border-slate-800 bg-slate-950/50 p-2">
+                                    <div className="min-h-[65px] w-full">
                                         <div
                                             ref={turnstileContainerRef}
-                                            className="flex justify-center"
+                                            className="w-full"
                                         />
                                         {turnstileStatus === 'loading' && (
                                             <p className="flex items-center justify-center gap-2 py-3 text-xs text-slate-400">
