@@ -578,7 +578,7 @@ export default function TrialRequestModal() {
 
                         <form
                             onSubmit={handleSubmit}
-                            className="mt-5 space-y-4"
+                            className="mt-5 flex flex-col gap-4"
                             noValidate={false}
                         >
                             <div className="space-y-1.5">
@@ -710,15 +710,12 @@ export default function TrialRequestModal() {
                                 )}
                             </div>
 
-                            <input type="hidden" name="source" value={source} />
-                            <input type="hidden" name="plan" value={plan} />
-
-                            <div className="space-y-1.5">
+                            <div className="flex flex-col gap-1.5">
                                 {hasTurnstileSiteKey ? (
                                     <div className="min-h-[65px] w-full">
                                         <div
                                             ref={turnstileContainerRef}
-                                            className="w-full"
+                                            className="flex w-full flex-col [&_iframe]:block"
                                         />
                                         {turnstileStatus === 'loading' && (
                                             <p className="flex items-center justify-center gap-2 py-3 text-xs text-slate-400">
