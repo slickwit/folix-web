@@ -19,6 +19,10 @@ const practices = [
 
 const pillClass =
     'inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-slate-800 bg-slate-900 px-4 py-1.5 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/45 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400';
+
+// 3 sets per half-track (~2550px+) prevents blank gaps even on 2560px ultrawide displays.
+const halfTrackCloneSets = [0, 1] as const;
+const secondHalfItems = [...practices, ...practices, ...practices];
 ---
 
 <section
@@ -44,7 +48,7 @@ const pillClass =
             ></div>
 
             <div class="folix-marquee-track">
-                {/* Half-track A (2 sets of 6 = wider than 1280px; trailing pr-3 matches gap-3 for exact -50% seam) */}
+                {/* Half-track A (3 sets of 6 = ~2550px+ for ultrawide safety; trailing pr-3 matches gap-3 for exact -50% seam) */}
                 <div class="folix-marquee-half flex shrink-0 items-center gap-3 pr-3">
                     {practices.map((item) => (
                         <a href={`/for/${item.slug}`} class={pillClass}>
@@ -88,53 +92,57 @@ const pillClass =
                         </a>
                     ))}
 
-                    {practices.map((item) => (
-                        <a
-                            data-marquee-clone
-                            href={`/for/${item.slug}`}
-                            aria-hidden="true"
-                            tabindex="-1"
-                            class={pillClass}
-                        >
-                            {item.icon === 'dental' && (
-                                <Stethoscope
-                                    className="h-4 w-4 text-emerald-400"
-                                    aria-hidden="true"
-                                />
-                            )}
-                            {item.icon === 'aesthetic' && (
-                                <Sparkles
-                                    className="h-4 w-4 text-emerald-400"
-                                    aria-hidden="true"
-                                />
-                            )}
-                            {item.icon === 'vet' && (
-                                <PawPrint
-                                    className="h-4 w-4 text-emerald-400"
-                                    aria-hidden="true"
-                                />
-                            )}
-                            {item.icon === 'optical' && (
-                                <Eye
-                                    className="h-4 w-4 text-emerald-400"
-                                    aria-hidden="true"
-                                />
-                            )}
-                            {item.icon === 'salon' && (
-                                <Scissors
-                                    className="h-4 w-4 text-emerald-400"
-                                    aria-hidden="true"
-                                />
-                            )}
-                            {item.icon === 'general' && (
-                                <Building2
-                                    className="h-4 w-4 text-emerald-400"
-                                    aria-hidden="true"
-                                />
-                            )}
-                            <span class="whitespace-nowrap">{item.label}</span>
-                        </a>
-                    ))}
+                    {halfTrackCloneSets.map(() =>
+                        practices.map((item) => (
+                            <a
+                                data-marquee-clone
+                                href={`/for/${item.slug}`}
+                                aria-hidden="true"
+                                tabindex="-1"
+                                class={pillClass}
+                            >
+                                {item.icon === 'dental' && (
+                                    <Stethoscope
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'aesthetic' && (
+                                    <Sparkles
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'vet' && (
+                                    <PawPrint
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'optical' && (
+                                    <Eye
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'salon' && (
+                                    <Scissors
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {item.icon === 'general' && (
+                                    <Building2
+                                        className="h-4 w-4 text-emerald-400"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                <span class="whitespace-nowrap">
+                                    {item.label}
+                                </span>
+                            </a>
+                        )),
+                    )}
                 </div>
 
                 {/* Half-track B (exact clone of Half-track A) */}
@@ -143,7 +151,7 @@ const pillClass =
                     aria-hidden="true"
                     class="flex shrink-0 items-center gap-3 pr-3"
                 >
-                    {[...practices, ...practices].map((item) => (
+                    {secondHalfItems.map((item) => (
                         <a
                             href={`/for/${item.slug}`}
                             tabindex="-1"

@@ -65,6 +65,7 @@
         font-family: var(--font-sans);
         overflow-x: clip;
         scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
@@ -341,7 +342,7 @@
 .folix-marquee-track {
     display: flex;
     width: max-content;
-    animation: folix-marquee 28s linear infinite;
+    animation: folix-marquee 40s linear infinite;
     will-change: transform;
     backface-visibility: hidden;
 }
