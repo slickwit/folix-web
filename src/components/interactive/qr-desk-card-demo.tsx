@@ -184,7 +184,7 @@ export default function QrDeskCardDemo() {
         const rect = event.currentTarget.getBoundingClientRect();
         const normX = (event.clientX - rect.left) / rect.width - 0.5;
         const normY = (event.clientY - rect.top) / rect.height - 0.5;
-        const maxDeg = 5;
+        const maxDeg = 3.5;
         setTilt({
             rx: Number((-normY * maxDeg * 2).toFixed(2)),
             ry: Number((normX * maxDeg * 2).toFixed(2)),
