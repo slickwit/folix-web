@@ -17,25 +17,84 @@ const practices = [
     { label: 'General Clinic', slug: 'general-practices', icon: 'general' },
 ] as const;
 
-const cloneGroups = [0, 1, 2] as const;
+const pillClass =
+    'inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-slate-800 bg-slate-900 px-4 py-1.5 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/45 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400';
 ---
 
 <section
     aria-label="Industries powered by Folix"
-    class="overflow-x-clip border-b border-slate-800/80 bg-[#0b1120]/70 py-5"
+    class="overflow-x-clip border-b border-slate-800/80 bg-[#0b1120] py-5"
 >
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p class="mb-3 text-center text-[11px] font-medium tracking-wider text-slate-400 uppercase">
             Tailored front-desk presets across Philippine service businesses
         </p>
 
-        <div class="folix-marquee-mask overflow-hidden">
-            <div class="folix-marquee-track gap-3">
-                <div class="flex shrink-0 items-center gap-3">
+        <div class="folix-marquee-viewport relative overflow-hidden">
+            {/* Static edge-fade overlays matching #0b1120 — avoids per-frame CSS mask-image compositing */}
+            <div
+                data-marquee-fade
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#0b1120] to-transparent sm:w-20"
+            ></div>
+            <div
+                data-marquee-fade
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#0b1120] to-transparent sm:w-20"
+            ></div>
+
+            <div class="folix-marquee-track">
+                {/* Half-track A (2 sets of 6 = wider than 1280px; trailing pr-3 matches gap-3 for exact -50% seam) */}
+                <div class="folix-marquee-half flex shrink-0 items-center gap-3 pr-3">
+                    {practices.map((item) => (
+                        <a href={`/for/${item.slug}`} class={pillClass}>
+                            {item.icon === 'dental' && (
+                                <Stethoscope
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'aesthetic' && (
+                                <Sparkles
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'vet' && (
+                                <PawPrint
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'optical' && (
+                                <Eye
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'salon' && (
+                                <Scissors
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'general' && (
+                                <Building2
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            <span class="whitespace-nowrap">{item.label}</span>
+                        </a>
+                    ))}
+
                     {practices.map((item) => (
                         <a
+                            data-marquee-clone
                             href={`/for/${item.slug}`}
-                            class="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-slate-800 bg-slate-900/85 px-4 py-1.5 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/45 hover:bg-slate-900 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                            aria-hidden="true"
+                            tabindex="-1"
+                            class={pillClass}
                         >
                             {item.icon === 'dental' && (
                                 <Stethoscope
@@ -78,61 +137,58 @@ const cloneGroups = [0, 1, 2] as const;
                     ))}
                 </div>
 
-                {cloneGroups.map((groupIndex) => (
-                    <div
-                        data-marquee-clone={groupIndex}
-                        aria-hidden="true"
-                        class="flex shrink-0 items-center gap-3"
-                    >
-                        {practices.map((item) => (
-                            <a
-                                href={`/for/${item.slug}`}
-                                tabindex="-1"
-                                class="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-slate-800 bg-slate-900/85 px-4 py-1.5 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/45 hover:bg-slate-900 hover:text-emerald-300"
-                            >
-                                {item.icon === 'dental' && (
-                                    <Stethoscope
-                                        className="h-4 w-4 text-emerald-400"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                {item.icon === 'aesthetic' && (
-                                    <Sparkles
-                                        className="h-4 w-4 text-emerald-400"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                {item.icon === 'vet' && (
-                                    <PawPrint
-                                        className="h-4 w-4 text-emerald-400"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                {item.icon === 'optical' && (
-                                    <Eye
-                                        className="h-4 w-4 text-emerald-400"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                {item.icon === 'salon' && (
-                                    <Scissors
-                                        className="h-4 w-4 text-emerald-400"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                {item.icon === 'general' && (
-                                    <Building2
-                                        className="h-4 w-4 text-emerald-400"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                <span class="whitespace-nowrap">
-                                    {item.label}
-                                </span>
-                            </a>
-                        ))}
-                    </div>
-                ))}
+                {/* Half-track B (exact clone of Half-track A) */}
+                <div
+                    data-marquee-clone
+                    aria-hidden="true"
+                    class="flex shrink-0 items-center gap-3 pr-3"
+                >
+                    {[...practices, ...practices].map((item) => (
+                        <a
+                            href={`/for/${item.slug}`}
+                            tabindex="-1"
+                            class={pillClass}
+                        >
+                            {item.icon === 'dental' && (
+                                <Stethoscope
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'aesthetic' && (
+                                <Sparkles
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'vet' && (
+                                <PawPrint
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'optical' && (
+                                <Eye
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'salon' && (
+                                <Scissors
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {item.icon === 'general' && (
+                                <Building2
+                                    className="h-4 w-4 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            <span class="whitespace-nowrap">{item.label}</span>
+                        </a>
+                    ))}
+                </div>
             </div>
         </div>
     </div>
