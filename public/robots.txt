@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://folix.com/sitemap-index.xml
+Sitemap: https://folixdesk.com/sitemap-index.xml
