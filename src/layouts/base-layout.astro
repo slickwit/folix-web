@@ -1,4 +1,5 @@
 ---
+import Analytics from '@vercel/analytics/astro';
 import TrialRequestModal from '../components/interactive/trial-request-modal';
 import SiteFooter from '../components/layout/site-footer.astro';
 import SiteHeader from '../components/layout/site-header.astro';
@@ -94,5 +95,6 @@ const ogImageUrl = new URL(ogImage, baseSite).toString();
         <SiteFooter />
 
         <TrialRequestModal client:load />
+        <Analytics />
     </body>
 </html>
