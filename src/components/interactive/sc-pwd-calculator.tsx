@@ -1,5 +1,5 @@
 import { Calculator, Printer, Receipt } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 type TaxStatus = 'non-vat' | 'vat';
 type DiscountType = 'regular' | 'senior' | 'pwd';
@@ -134,7 +134,19 @@ export default function ScPwdCalculator() {
     const [receiptFormat, setReceiptFormat] = useState<ReceiptFormat>('80mm');
     const [sampleBusinessId, setSampleBusinessId] =
         useState<SampleBusinessId>('salon');
+    const [pulseKey, setPulseKey] = useState(0);
+    const hasMountedRef = useRef(false);
     const sampleBusiness = SAMPLE_BUSINESSES[sampleBusinessId];
+
+    useEffect(() => {
+        if (!hasMountedRef.current) {
+            hasMountedRef.current = true;
+            return;
+        }
+        setPulseKey((prev) => prev + 1);
+    }, [amountInput, taxStatus, discountType]);
+
+    const flashClass = pulseKey > 0 ? 'folix-calc-flash px-1 -mx-1' : '';
 
     const numericGross = useMemo(() => {
         const parsed = Number.parseFloat(amountInput);
@@ -472,6 +484,7 @@ export default function ScPwdCalculator() {
 
                     {receiptFormat === '80mm' ? (
                         <article
+                            data-reveal="paper"
                             aria-label="Thermal 80mm payment acknowledgment receipt preview"
                             className="print-document-preview mx-auto w-full max-w-[300px] border border-slate-300 px-4 py-5 font-mono text-[11px] leading-snug text-slate-900 shadow-xl shadow-black/50"
                         >
@@ -565,7 +578,10 @@ export default function ScPwdCalculator() {
                                             <span className="text-slate-600">
                                                 Less 12% VAT Exemption:
                                             </span>
-                                            <span className="shrink-0 whitespace-nowrap">
+                                            <span
+                                                key={`vat-80-${pulseKey}`}
+                                                className={`shrink-0 whitespace-nowrap tabular-nums ${flashClass}`}
+                                            >
                                                 -
                                                 {formatPhp(
                                                     breakdown.vatExemption,
@@ -580,7 +596,10 @@ export default function ScPwdCalculator() {
                                         <span className="text-slate-600">
                                             Less {discountLabel}:
                                         </span>
-                                        <span className="shrink-0 whitespace-nowrap">
+                                        <span
+                                            key={`disc-80-${pulseKey}`}
+                                            className={`shrink-0 whitespace-nowrap tabular-nums ${flashClass}`}
+                                        >
                                             -{formatPhp(breakdown.discount)}
                                         </span>
                                     </div>
@@ -593,14 +612,20 @@ export default function ScPwdCalculator() {
                             >
                                 <div className="flex items-baseline justify-between gap-2 text-xs font-bold text-slate-950">
                                     <span>NET PAYABLE:</span>
-                                    <span className="shrink-0 whitespace-nowrap">
+                                    <span
+                                        key={`net-80-${pulseKey}`}
+                                        className={`shrink-0 whitespace-nowrap tabular-nums ${flashClass}`}
+                                    >
                                         {formatPhp(breakdown.netPayable)}
                                     </span>
                                 </div>
                                 {breakdown.totalSavings > 0 && (
                                     <div className="flex justify-between gap-2 text-[10px] text-emerald-800">
                                         <span>Total savings applied:</span>
-                                        <span className="shrink-0 font-semibold whitespace-nowrap">
+                                        <span
+                                            key={`sav-80-${pulseKey}`}
+                                            className={`shrink-0 font-semibold whitespace-nowrap tabular-nums ${flashClass}`}
+                                        >
                                             {formatPhp(breakdown.totalSavings)}
                                         </span>
                                     </div>
@@ -613,6 +638,7 @@ export default function ScPwdCalculator() {
                         </article>
                     ) : (
                         <article
+                            data-reveal="paper"
                             aria-label="A5 standard payment acknowledgment receipt preview"
                             className="print-document-preview mx-auto w-full max-w-full rounded-sm border border-slate-300 p-5 font-sans text-xs text-slate-900 shadow-xl shadow-black/50 sm:max-w-[460px] sm:p-6"
                         >
@@ -710,11 +736,18 @@ export default function ScPwdCalculator() {
                                                     <td className="py-2 text-slate-600">
                                                         Less 12% VAT Exemption
                                                     </td>
-                                                    <td className="py-2 text-right font-mono text-slate-700">
-                                                        -
-                                                        {formatPhp(
-                                                            breakdown.vatExemption,
-                                                        )}
+                                                    <td className="py-2 text-right font-mono text-slate-700 tabular-nums">
+                                                        <span
+                                                            key={`vat-a5-${pulseKey}`}
+                                                            className={
+                                                                flashClass
+                                                            }
+                                                        >
+                                                            -
+                                                            {formatPhp(
+                                                                breakdown.vatExemption,
+                                                            )}
+                                                        </span>
                                                     </td>
                                                 </tr>
                                             </>
@@ -724,11 +757,16 @@ export default function ScPwdCalculator() {
                                                 <td className="py-2 text-slate-600">
                                                     Less {discountLabel}
                                                 </td>
-                                                <td className="py-2 text-right font-mono text-slate-700">
-                                                    -
-                                                    {formatPhp(
-                                                        breakdown.discount,
-                                                    )}
+                                                <td className="py-2 text-right font-mono text-slate-700 tabular-nums">
+                                                    <span
+                                                        key={`disc-a5-${pulseKey}`}
+                                                        className={flashClass}
+                                                    >
+                                                        -
+                                                        {formatPhp(
+                                                            breakdown.discount,
+                                                        )}
+                                                    </span>
                                                 </td>
                                             </tr>
                                         )}
@@ -747,11 +785,21 @@ export default function ScPwdCalculator() {
                                     {breakdown.totalSavings > 0 && (
                                         <p className="text-[11px] font-medium text-emerald-800">
                                             Total savings:{' '}
-                                            {formatPhp(breakdown.totalSavings)}
+                                            <span
+                                                key={`sav-a5-${pulseKey}`}
+                                                className={flashClass}
+                                            >
+                                                {formatPhp(
+                                                    breakdown.totalSavings,
+                                                )}
+                                            </span>
                                         </p>
                                     )}
                                 </div>
-                                <p className="font-mono text-lg font-bold text-slate-950">
+                                <p
+                                    key={`net-a5-${pulseKey}`}
+                                    className={`font-mono text-lg font-bold text-slate-950 tabular-nums ${flashClass}`}
+                                >
                                     {formatPhp(breakdown.netPayable)}
                                 </p>
                             </div>

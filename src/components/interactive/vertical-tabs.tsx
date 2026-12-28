@@ -5,7 +5,7 @@ import {
     Lock,
     SlidersHorizontal,
 } from 'lucide-react';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type {
     VerticalPreviewItem,
     VerticalProfile,
@@ -28,9 +28,43 @@ export default function VerticalTabs({ verticals }: VerticalTabsProps) {
     const [failedImages, setFailedImages] = useState<Record<string, boolean>>(
         {},
     );
+    const [indicator, setIndicator] = useState<{
+        left: number;
+        top: number;
+        width: number;
+        height: number;
+    } | null>(null);
+    const tabListRef = useRef<HTMLDivElement>(null);
     const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
     const activeVertical = verticals[activeIndex] ?? verticals[0];
+
+    useEffect(() => {
+        const updateIndicator = () => {
+            const activeTab = tabRefs.current[activeIndex];
+            if (!activeTab) {
+                return;
+            }
+            setIndicator({
+                left: activeTab.offsetLeft,
+                top: activeTab.offsetTop,
+                width: activeTab.offsetWidth,
+                height: activeTab.offsetHeight,
+            });
+        };
+
+        updateIndicator();
+
+        const listEl = tabListRef.current;
+        if (!listEl || typeof ResizeObserver === 'undefined') {
+            return;
+        }
+
+        const observer = new ResizeObserver(updateIndicator);
+        observer.observe(listEl);
+
+        return () => observer.disconnect();
+    }, [activeIndex]);
 
     const activateAndFocus = (nextIndex: number) => {
         const clamped =
@@ -79,10 +113,22 @@ export default function VerticalTabs({ verticals }: VerticalTabsProps) {
     return (
         <div className="space-y-6">
             <div
+                ref={tabListRef}
                 role="tablist"
                 aria-label="Service business verticals"
-                className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-wrap"
+                className="relative grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-wrap"
             >
+                {indicator && (
+                    <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 left-0 rounded-lg border border-emerald-500/60 bg-emerald-500/15 shadow-sm shadow-emerald-950/50 transition-[transform,width,height] duration-300 ease-out motion-reduce:transition-none"
+                        style={{
+                            width: `${indicator.width}px`,
+                            height: `${indicator.height}px`,
+                            transform: `translate3d(${indicator.left}px, ${indicator.top}px, 0)`,
+                        }}
+                    />
+                )}
                 {verticals.map((vertical, index) => {
                     const isActive = index === activeIndex;
                     return (
@@ -102,10 +148,12 @@ export default function VerticalTabs({ verticals }: VerticalTabsProps) {
                                 handleTabKeyDown(event, index)
                             }
                             className={[
-                                'min-h-11 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors sm:text-sm lg:text-center',
+                                'relative z-10 min-h-11 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors sm:text-sm lg:text-center',
                                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400',
                                 isActive
-                                    ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300 shadow-sm shadow-emerald-950/50'
+                                    ? indicator
+                                        ? 'border-transparent bg-transparent text-emerald-300'
+                                        : 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300 shadow-sm shadow-emerald-950/50'
                                     : 'border-slate-800 bg-slate-900/75 text-slate-300 hover:border-slate-700 hover:bg-slate-900 hover:text-slate-100',
                             ].join(' ')}
                         >
@@ -124,7 +172,10 @@ export default function VerticalTabs({ verticals }: VerticalTabsProps) {
                 tabIndex={0}
                 className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:p-6 lg:p-8"
             >
-                <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+                <div
+                    key={activeVertical.id}
+                    className="folix-panel-enter grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+                >
                     <div className="min-w-0 space-y-6 lg:col-span-6">
                         <div>
                             <div className="flex flex-wrap items-center gap-2">
@@ -222,7 +273,7 @@ export default function VerticalTabs({ verticals }: VerticalTabsProps) {
                         <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                             <a
                                 href={`/for/${activeVertical.slug}`}
-                                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm shadow-emerald-950/60 transition-colors hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                                className="folix-cta-sheen inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm shadow-emerald-950/60 transition-colors hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                             >
                                 <span>
                                     Explore Folix for {activeVertical.shortName}

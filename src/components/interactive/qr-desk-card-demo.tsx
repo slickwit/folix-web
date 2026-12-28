@@ -5,7 +5,7 @@ import {
     Wallet,
     Wifi,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type PointerEvent } from 'react';
 
 type CardType = 'intake' | 'payment' | 'wifi';
 type PrintSize = 'a6' | 'a5' | 'a4';
@@ -165,6 +165,37 @@ export default function QrDeskCardDemo() {
     const [businessName, setBusinessName] = useState('Sola Hair & Wellness');
     const [cardType, setCardType] = useState<CardType>('payment');
     const [printSize, setPrintSize] = useState<PrintSize>('a6');
+    const [tilt, setTilt] = useState<{ rx: number; ry: number }>({
+        rx: 0,
+        ry: 0,
+    });
+
+    const handleCardPointerMove = (event: PointerEvent<HTMLElement>) => {
+        if (event.pointerType !== 'mouse') {
+            return;
+        }
+        if (
+            typeof window === 'undefined' ||
+            !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+            return;
+        }
+        const rect = event.currentTarget.getBoundingClientRect();
+        const normX = (event.clientX - rect.left) / rect.width - 0.5;
+        const normY = (event.clientY - rect.top) / rect.height - 0.5;
+        const maxDeg = 5;
+        setTilt({
+            rx: Number((-normY * maxDeg * 2).toFixed(2)),
+            ry: Number((normX * maxDeg * 2).toFixed(2)),
+        });
+    };
+
+    const handleCardPointerLeave = () => {
+        if (tilt.rx !== 0 || tilt.ry !== 0) {
+            setTilt({ rx: 0, ry: 0 });
+        }
+    };
 
     const preset = CARD_PRESETS[cardType];
     const sizeSpec = PRINT_SIZES[printSize];
@@ -367,9 +398,17 @@ export default function QrDeskCardDemo() {
 
                     <div className="flex items-center justify-center py-1">
                         <article
+                            onPointerMove={handleCardPointerMove}
+                            onPointerLeave={handleCardPointerLeave}
                             aria-label={`${preset.label} printable desk card preview for ${displayBusinessName}`}
+                            style={{
+                                transform:
+                                    tilt.rx !== 0 || tilt.ry !== 0
+                                        ? `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
+                                        : 'perspective(900px) rotateX(0deg) rotateY(0deg)',
+                            }}
                             className={[
-                                'print-document-preview mx-auto w-full max-w-full overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-900 shadow-xl shadow-black/50 transition-[max-width] duration-200',
+                                'print-document-preview mx-auto w-full max-w-full overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-900 shadow-xl shadow-black/50 transition-[max-width,transform] duration-300 ease-out will-change-transform motion-reduce:transform-none motion-reduce:transition-none',
                                 sizeSpec.maxWidthClass,
                             ].join(' ')}
                         >
