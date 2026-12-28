@@ -72,7 +72,7 @@ export default function MobileNavDrawer({
             {isOpen && (
                 <div
                     id="mobile-menu-drawer"
-                    className="absolute inset-x-0 top-16 overscroll-contain border-b border-slate-800 bg-[#0b1120] shadow-2xl shadow-black/60"
+                    className="absolute inset-x-0 top-full overscroll-contain border-b border-slate-800 bg-slate-950/95 shadow-2xl shadow-black/60 backdrop-blur-md"
                 >
                     <nav
                         aria-label="Mobile navigation"

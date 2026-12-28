@@ -88,13 +88,18 @@ const ogImageUrl = new URL(ogImage, baseSite).toString();
 
         <SiteHeader />
 
-        <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+        <main
+            id="main-content"
+            tabindex="-1"
+            class="flex-1 pt-20 focus:outline-none"
+        >
             <slot />
         </main>
 
         <SiteFooter />
 
         <TrialRequestModal client:load />
+        <script src="../scripts/motion.ts"></script>
         <Analytics />
     </body>
 </html>
