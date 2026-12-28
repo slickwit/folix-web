@@ -108,7 +108,7 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         preview: {
-            urlPath: 'app.folix.com/workspace/appointments',
+            urlPath: 'app.folixdesk.com/workspace/appointments',
             workspaceTitle: 'Tala Hair & Wellness Studio',
             badge: 'Salon & Spa Preset',
             highlightBanner:
@@ -193,7 +193,7 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         preview: {
-            urlPath: 'app.folix.com/workspace/clients/session-log',
+            urlPath: 'app.folixdesk.com/workspace/clients/session-log',
             workspaceTitle: 'Claro Derma & Aesthetics',
             badge: 'Private Media Disk',
             highlightBanner:
@@ -280,7 +280,7 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         preview: {
-            urlPath: 'app.folix.com/workspace/service-records',
+            urlPath: 'app.folixdesk.com/workspace/service-records',
             workspaceTitle: 'San Lorenzo Dental Clinic',
             badge: 'FDI Charting Active',
             highlightBanner:
@@ -365,7 +365,7 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         preview: {
-            urlPath: 'app.folix.com/workspace/check-ins',
+            urlPath: 'app.folixdesk.com/workspace/check-ins',
             workspaceTitle: 'Bantay Paws Vet & Grooming',
             badge: 'Pet Care Preset',
             highlightBanner:
@@ -450,7 +450,7 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         preview: {
-            urlPath: 'app.folix.com/workspace/payments',
+            urlPath: 'app.folixdesk.com/workspace/payments',
             workspaceTitle: 'Clearview Optical Desk',
             badge: 'Partial Payments',
             highlightBanner:
@@ -535,7 +535,7 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         preview: {
-            urlPath: 'app.folix.com/workspace/receivables',
+            urlPath: 'app.folixdesk.com/workspace/receivables',
             workspaceTitle: 'Kalinaw Therapy & Consult Desk',
             badge: 'General Core',
             highlightBanner:

@@ -343,6 +343,8 @@ export default function VerticalTabs({ verticals }: VerticalTabsProps) {
                                                     .screenshotSrc
                                             }
                                             alt={`${activeVertical.name} workspace preview in Folix`}
+                                            width={960}
+                                            height={640}
                                             loading="lazy"
                                             decoding="async"
                                             className="block h-auto w-full object-cover"
