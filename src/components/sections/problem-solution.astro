@@ -72,8 +72,13 @@ const comparisons: WorkflowComparison[] = [
         />
 
         <div class="mt-10 space-y-4 sm:mt-12">
-            {comparisons.map((item) => (
-                <article class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70">
+            {comparisons.map((item, idx) => (
+                <article
+                    data-reveal
+                    data-spotlight
+                    style={`--reveal-delay: ${idx * 70}ms`}
+                    class="folix-card overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70"
+                >
                     <div class="border-b border-slate-800/80 bg-[#090d16]/80 px-4 py-2.5 sm:px-6">
                         <p class="text-xs font-medium text-slate-300">
                             {item.area}

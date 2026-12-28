@@ -125,3 +125,240 @@
     color: var(--paper-ink);
     color-scheme: light;
 }
+
+/* ==========================================================================
+   Lightweight Motion System (GPU-composited transforms & opacity)
+   ========================================================================== */
+
+@keyframes folix-hero-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes folix-ambient-breathe {
+    0%,
+    100% {
+        opacity: 0.65;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes folix-panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes folix-calc-flash {
+    0% {
+        background-color: rgba(16, 185, 129, 0.22);
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+@keyframes folix-marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.folix-hero-enter {
+    animation: folix-hero-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--hero-delay, 0ms);
+}
+
+.folix-ambient-glow {
+    animation: folix-ambient-breathe 9s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.folix-panel-enter {
+    animation: folix-panel-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.folix-calc-flash {
+    border-radius: 0.25rem;
+    animation: folix-calc-flash 480ms ease-out;
+}
+
+/* Scroll reveals: visible by default when JS is disabled or above the fold */
+[data-reveal] {
+    opacity: 1;
+    transform: none;
+}
+
+[data-reveal][data-reveal-state='hidden'] {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+[data-reveal='paper'][data-reveal-state='hidden'] {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+}
+
+[data-reveal][data-reveal-state='visible'] {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+/* Tactile dark-slate card hover lift & desktop-only cursor spotlight */
+.folix-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 200ms ease-out,
+        border-color 200ms ease-out,
+        box-shadow 200ms ease-out;
+}
+
+.folix-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(16, 185, 129, 0.35);
+    box-shadow: 0 12px 30px -12px rgba(2, 6, 23, 0.65);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .folix-card[data-spotlight]::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+            280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+            rgba(16, 185, 129, 0.1),
+            transparent 65%
+        );
+        transition: opacity 250ms ease-out;
+    }
+
+    .folix-card[data-spotlight]:hover::before {
+        opacity: 1;
+    }
+}
+
+/* Primary CTA subtle diagonal sheen sweep */
+.folix-cta-sheen {
+    position: relative;
+    overflow: hidden;
+}
+
+.folix-cta-sheen::after {
+    content: '';
+    position: absolute;
+    inset: -20% auto -20% -35%;
+    width: 32%;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.28),
+        transparent
+    );
+    transform: translateX(-140%) skewX(-20deg);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folix-cta-sheen:hover::after {
+    transform: translateX(460%) skewX(-20deg);
+}
+
+/* Infinite clinic-type marquee */
+.folix-marquee-mask {
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+.folix-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: folix-marquee 34s linear infinite;
+    will-change: transform;
+}
+
+.folix-marquee-mask:hover .folix-marquee-track,
+.folix-marquee-mask:focus-within .folix-marquee-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folix-hero-enter,
+    .folix-ambient-glow,
+    .folix-panel-enter,
+    .folix-calc-flash {
+        animation: none !important;
+    }
+
+    [data-reveal],
+    [data-reveal][data-reveal-state='hidden'],
+    [data-reveal='paper'][data-reveal-state='hidden'] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .folix-card:hover {
+        transform: none;
+    }
+
+    .folix-cta-sheen::after {
+        display: none;
+    }
+
+    .folix-marquee-mask {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    .folix-marquee-track {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: none !important;
+    }
+
+    [data-marquee-clone] {
+        display: none !important;
+    }
+}

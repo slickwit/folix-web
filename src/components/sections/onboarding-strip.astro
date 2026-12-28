@@ -53,8 +53,13 @@ const onboardingCards = [
         />
 
         <div class="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
-            {onboardingCards.map((card) => (
-                <article class="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900/75 p-5">
+            {onboardingCards.map((card, idx) => (
+                <article
+                    data-reveal
+                    data-spotlight
+                    style={`--reveal-delay: ${idx * 60}ms`}
+                    class="folix-card flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900/75 p-5"
+                >
                     <div class="flex items-center justify-between gap-2">
                         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
                             {card.icon === 'setup' && (

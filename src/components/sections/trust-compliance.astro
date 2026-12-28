@@ -63,8 +63,13 @@ const trustPillars = [
         />
 
         <div class="mt-10 grid grid-cols-1 gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
-            {trustPillars.map((pillar) => (
-                <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+            {trustPillars.map((pillar, idx) => (
+                <article
+                    data-reveal
+                    data-spotlight
+                    style={`--reveal-delay: ${(idx % 3) * 60}ms`}
+                    class="folix-card rounded-xl border border-slate-800 bg-slate-900/70 p-5"
+                >
                     <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
                         {pillar.icon === 'privacy' && (
                             <ShieldCheck

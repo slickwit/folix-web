@@ -37,7 +37,10 @@ import SectionHeading from '../ui/section-heading.astro';
 
         <div class="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
             {/* Block 1: Digital Intake, Walk-In Queue & QR Studio */}
-            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <article
+                data-reveal
+                class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            >
                 <div class="min-w-0 space-y-5 lg:col-span-5">
                     <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
                         <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
@@ -206,7 +209,10 @@ import SectionHeading from '../ui/section-heading.astro';
             </article>
 
             {/* Block 2: Appointments, Follow-Ups & PH-Friendly Messaging */}
-            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <article
+                data-reveal
+                class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            >
                 <div class="min-w-0 space-y-5 lg:order-2 lg:col-span-5">
                     <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
                         <CalendarClock
@@ -378,7 +384,10 @@ import SectionHeading from '../ui/section-heading.astro';
             </article>
 
             {/* Block 3: PH Billing, HMO Receivables & Print-Ready Receipts */}
-            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <article
+                data-reveal
+                class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            >
                 <div class="min-w-0 space-y-5 lg:col-span-5">
                     <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
                         <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
@@ -482,7 +491,10 @@ import SectionHeading from '../ui/section-heading.astro';
                         statusLabel="A5 · 80mm · 58mm"
                     >
                         <div class="p-4 sm:p-5">
-                            <div class="print-document-preview mx-auto max-w-sm rounded-md border border-slate-300 p-4 text-xs shadow-md">
+                            <div
+                                data-reveal="paper"
+                                class="print-document-preview mx-auto max-w-sm rounded-md border border-slate-300 p-4 text-xs shadow-md"
+                            >
                                 <div class="flex items-center justify-between gap-2 border-b border-dashed border-slate-400 pb-2">
                                     <span class="font-bold text-slate-900">
                                         Payment Acknowledgment Receipt
@@ -514,7 +526,10 @@ import SectionHeading from '../ui/section-heading.astro';
             </article>
 
             {/* Block 4: Client Safety, Private Media & Vertical Tools */}
-            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <article
+                data-reveal
+                class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            >
                 <div class="min-w-0 space-y-5 lg:order-2 lg:col-span-5">
                     <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
                         <ShieldCheck
@@ -660,7 +675,10 @@ import SectionHeading from '../ui/section-heading.astro';
             </article>
 
             {/* Block 5: Retail Inventory, Counter Checkout & Offline Desktop Terminal */}
-            <article class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <article
+                data-reveal
+                class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            >
                 <div class="min-w-0 space-y-5 lg:col-span-5">
                     <div class="inline-flex items-center gap-2 rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300">
                         <ShoppingBag

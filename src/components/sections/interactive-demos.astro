@@ -18,8 +18,12 @@ import SectionHeading from '../ui/section-heading.astro';
         />
 
         <div class="mt-10 space-y-8 sm:mt-12 sm:space-y-10">
-            <ScPwdCalculator client:visible />
-            <QrDeskCardDemo client:visible />
+            <div data-reveal>
+                <ScPwdCalculator client:visible />
+            </div>
+            <div data-reveal style="--reveal-delay: 80ms">
+                <QrDeskCardDemo client:visible />
+            </div>
         </div>
     </div>
 </section>
