@@ -80,7 +80,7 @@ export default function VerticalTabs({ verticals }: VerticalTabsProps) {
         <div className="space-y-6">
             <div
                 role="tablist"
-                aria-label="Clinic and service business verticals"
+                aria-label="Service business verticals"
                 className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-wrap"
             >
                 {verticals.map((vertical, index) => {

@@ -4,6 +4,40 @@ import { useMemo, useState } from 'react';
 type TaxStatus = 'non-vat' | 'vat';
 type DiscountType = 'regular' | 'senior' | 'pwd';
 type ReceiptFormat = '80mm' | 'a5';
+type SampleBusinessId = 'salon' | 'dental' | 'vet';
+
+const SAMPLE_BUSINESSES: Record<
+    SampleBusinessId,
+    {
+        label: string;
+        name: string;
+        location: string;
+        service: string;
+        taxNote: string;
+    }
+> = {
+    salon: {
+        label: 'Salon & Spa',
+        name: 'Sola Hair & Wellness',
+        location: 'BGC, Taguig City',
+        service: 'Hair Treatment & Styling',
+        taxNote: 'Business',
+    },
+    dental: {
+        label: 'Dental Clinic',
+        name: 'San Lorenzo Dental',
+        location: 'Makati City, Metro Manila',
+        service: 'Oral Prophylaxis',
+        taxNote: 'Clinic',
+    },
+    vet: {
+        label: 'Vet Care',
+        name: 'PawCare Vet & Grooming',
+        location: 'Quezon City, Metro Manila',
+        service: 'Wellness Checkup',
+        taxNote: 'Clinic',
+    },
+};
 
 const PRESET_AMOUNTS = [800, 1500, 2500, 5000] as const;
 const MAX_GROSS_AMOUNT = 9_999_999.99;
@@ -98,6 +132,9 @@ export default function ScPwdCalculator() {
     const [discountType, setDiscountType] = useState<DiscountType>('senior');
     const [discountId, setDiscountId] = useState('');
     const [receiptFormat, setReceiptFormat] = useState<ReceiptFormat>('80mm');
+    const [sampleBusinessId, setSampleBusinessId] =
+        useState<SampleBusinessId>('salon');
+    const sampleBusiness = SAMPLE_BUSINESSES[sampleBusinessId];
 
     const numericGross = useMemo(() => {
         const parsed = Number.parseFloat(amountInput);
@@ -392,19 +429,45 @@ export default function ScPwdCalculator() {
                 </div>
 
                 <div className="min-w-0 bg-[#0b1120] p-4 sm:p-6 lg:col-span-7">
-                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
-                            <Receipt
-                                className="h-3.5 w-3.5 text-emerald-400"
-                                aria-hidden="true"
-                            />
-                            <span>Live printable receipt preview</span>
-                        </span>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            {(
+                                Object.keys(
+                                    SAMPLE_BUSINESSES,
+                                ) as SampleBusinessId[]
+                            ).map((id) => {
+                                const item = SAMPLE_BUSINESSES[id];
+                                const active = id === sampleBusinessId;
+                                return (
+                                    <button
+                                        key={id}
+                                        type="button"
+                                        aria-pressed={active}
+                                        onClick={() => setSampleBusinessId(id)}
+                                        className={[
+                                            'cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400',
+                                            active
+                                                ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                                                : 'border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700 hover:text-slate-200',
+                                        ].join(' ')}
+                                    >
+                                        {item.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
                         <span className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5 font-mono text-[11px] text-slate-300">
                             {receiptFormat === '80mm'
                                 ? 'Thermal 80mm · 80mm tape'
                                 : 'A5 Standard · 148 × 210 mm'}
                         </span>
+                    </div>
+                    <div className="mb-3 flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                        <Receipt
+                            className="h-3.5 w-3.5 text-emerald-400"
+                            aria-hidden="true"
+                        />
+                        <span>Live printable receipt preview</span>
                     </div>
 
                     {receiptFormat === '80mm' ? (
@@ -414,15 +477,15 @@ export default function ScPwdCalculator() {
                         >
                             <header className="space-y-1 border-b border-dashed border-slate-400 pb-2.5 text-center">
                                 <p className="text-xs font-bold tracking-wide uppercase">
-                                    Lumina Care Clinic
+                                    {sampleBusiness.name}
                                 </p>
                                 <p className="text-[10px] text-slate-600">
-                                    Makati City, Metro Manila
+                                    {sampleBusiness.location}
                                 </p>
                                 <p className="text-[10px] text-slate-600">
                                     {taxStatus === 'vat'
-                                        ? 'VAT-Registered Clinic (12%)'
-                                        : 'Non-VAT Registered Clinic'}
+                                        ? `VAT-Registered ${sampleBusiness.taxNote} (12%)`
+                                        : `Non-VAT Registered ${sampleBusiness.taxNote}`}
                                 </p>
                                 <p className="pt-1 text-[11px] font-bold uppercase">
                                     Payment Acknowledgment Receipt
@@ -440,10 +503,18 @@ export default function ScPwdCalculator() {
                                 </div>
                                 <div className="flex justify-between gap-2">
                                     <span className="text-slate-600">
+                                        Client:
+                                    </span>
+                                    <span className="text-right font-medium">
+                                        Elena Mendoza
+                                    </span>
+                                </div>
+                                <div className="flex justify-between gap-2">
+                                    <span className="text-slate-600">
                                         Service:
                                     </span>
                                     <span className="text-right font-medium">
-                                        Clinic Treatment
+                                        {sampleBusiness.service}
                                     </span>
                                 </div>
                                 <div className="flex justify-between gap-2">
@@ -548,10 +619,10 @@ export default function ScPwdCalculator() {
                             <header className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-slate-900 pb-3.5">
                                 <div className="min-w-0">
                                     <p className="text-base font-bold tracking-tight text-slate-950">
-                                        Lumina Care Clinic
+                                        {sampleBusiness.name}
                                     </p>
                                     <p className="mt-0.5 text-[11px] text-slate-600">
-                                        Makati City, Metro Manila · +63 (02)
+                                        {sampleBusiness.location} · +63 (02)
                                         8555 0194
                                     </p>
                                     <p className="text-[11px] font-medium text-slate-700">
@@ -572,11 +643,9 @@ export default function ScPwdCalculator() {
 
                             <dl className="grid grid-cols-1 gap-x-4 gap-y-2 border-b border-slate-200 py-3 text-[11px] sm:grid-cols-2">
                                 <div>
-                                    <dt className="text-slate-600">
-                                        Customer / Patient
-                                    </dt>
+                                    <dt className="text-slate-600">Client</dt>
                                     <dd className="font-semibold text-slate-900">
-                                        Walk-in Patient
+                                        Elena Mendoza
                                     </dd>
                                 </div>
                                 <div>
@@ -689,7 +758,7 @@ export default function ScPwdCalculator() {
 
                             <div className="mt-5 grid grid-cols-2 gap-4 text-[10px] text-slate-600 sm:gap-6">
                                 <div className="border-t border-slate-300 pt-1.5">
-                                    Patient / Representative
+                                    Client / Representative
                                 </div>
                                 <div className="border-t border-slate-300 pt-1.5">
                                     Received by (Front Desk)

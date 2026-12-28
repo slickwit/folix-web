@@ -24,12 +24,12 @@ interface CardPreset {
 const CARD_PRESETS: Record<CardType, CardPreset> = {
     intake: {
         id: 'intake',
-        label: 'Walk-In Intake Form',
-        badge: 'Walk-In Intake',
+        label: 'Client Intake & Waiver',
+        badge: 'Client Intake',
         accentColor: '#059669',
-        headline: 'Scan to Fill Out Intake Form',
+        headline: 'Scan for Client Intake & Waiver',
         instruction:
-            'Open your phone camera to enter patient details and sign RA 10173 consent before consultation.',
+            'Open your phone camera to share contact details, sensitivities, and signed RA 10173 consent before your visit.',
         footer: 'QR code stays the same even when intake questions are updated.',
         badgeBgClass: 'bg-emerald-600',
     },
@@ -46,10 +46,10 @@ const CARD_PRESETS: Record<CardType, CardPreset> = {
     },
     wifi: {
         id: 'wifi',
-        label: 'Clinic Wi-Fi',
-        badge: 'Clinic Wi-Fi',
+        label: 'Guest Wi-Fi',
+        badge: 'Guest Wi-Fi',
         accentColor: '#0f766e',
-        headline: 'Connect to Clinic Wi-Fi',
+        headline: 'Connect to Guest Wi-Fi',
         instruction:
             'Point your camera at the code to join the guest network automatically while waiting.',
         footer: 'Ask the front desk if you need help connecting your device.',
@@ -162,16 +162,16 @@ function buildQrMatrix(seedText: string): boolean[][] {
 }
 
 export default function QrDeskCardDemo() {
-    const [clinicName, setClinicName] = useState('Lumina Care Clinic');
+    const [businessName, setBusinessName] = useState('Sola Hair & Wellness');
     const [cardType, setCardType] = useState<CardType>('payment');
     const [printSize, setPrintSize] = useState<PrintSize>('a6');
 
     const preset = CARD_PRESETS[cardType];
     const sizeSpec = PRINT_SIZES[printSize];
-    const displayClinicName = clinicName.trim() || 'Lumina Care Clinic';
+    const displayBusinessName = businessName.trim() || 'Sola Hair & Wellness';
 
     const qrModules = useMemo(() => {
-        const matrix = buildQrMatrix(`${cardType}:${displayClinicName}`);
+        const matrix = buildQrMatrix(`${cardType}:${displayBusinessName}`);
         const rects: Array<{ x: number; y: number }> = [];
         for (let row = 0; row < QR_SIZE; row++) {
             for (let col = 0; col < QR_SIZE; col++) {
@@ -181,7 +181,7 @@ export default function QrDeskCardDemo() {
             }
         }
         return rects;
-    }, [cardType, displayClinicName]);
+    }, [cardType, displayBusinessName]);
 
     const toggleClass = (active: boolean) =>
         [
@@ -204,7 +204,7 @@ export default function QrDeskCardDemo() {
                             QR Studio Desk Card Demo
                         </h3>
                         <p className="text-xs text-slate-400">
-                            Preview print-ready clinic standees for intake
+                            Preview print-ready desk standees for client intake
                             waivers, QRPh / GCash payments, and guest Wi-Fi.
                         </p>
                     </div>
@@ -218,20 +218,20 @@ export default function QrDeskCardDemo() {
                 <div className="min-w-0 space-y-5 p-4 sm:p-6 lg:col-span-5">
                     <div className="space-y-1.5">
                         <label
-                            htmlFor="qr-clinic-name"
+                            htmlFor="qr-business-name"
                             className="block text-sm font-medium text-slate-200"
                         >
-                            Clinic name
+                            Business name
                         </label>
                         <input
-                            id="qr-clinic-name"
-                            name="clinicName"
+                            id="qr-business-name"
+                            name="businessName"
                             autoComplete="off"
                             type="text"
                             maxLength={60}
-                            value={clinicName}
-                            onChange={(e) => setClinicName(e.target.value)}
-                            placeholder="Lumina Care Clinic"
+                            value={businessName}
+                            onChange={(e) => setBusinessName(e.target.value)}
+                            placeholder="Sola Hair & Wellness"
                             className="min-h-11 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                         />
                     </div>
@@ -367,7 +367,7 @@ export default function QrDeskCardDemo() {
 
                     <div className="flex items-center justify-center py-1">
                         <article
-                            aria-label={`${preset.label} printable desk card preview for ${displayClinicName}`}
+                            aria-label={`${preset.label} printable desk card preview for ${displayBusinessName}`}
                             className={[
                                 'print-document-preview mx-auto w-full max-w-full overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-900 shadow-xl shadow-black/50 transition-[max-width] duration-200',
                                 sizeSpec.maxWidthClass,
@@ -381,7 +381,7 @@ export default function QrDeskCardDemo() {
                             <div className="flex flex-col items-center gap-4 px-5 py-6 text-center">
                                 <div className="w-full space-y-2">
                                     <p className="truncate text-sm font-bold tracking-tight text-slate-900">
-                                        {displayClinicName}
+                                        {displayBusinessName}
                                     </p>
 
                                     <span
@@ -453,7 +453,7 @@ export default function QrDeskCardDemo() {
                                                 Network:
                                             </span>
                                             <span className="truncate font-semibold text-slate-900">
-                                                ClinicGuest-5G
+                                                GuestWiFi-5G
                                             </span>
                                         </div>
                                         <div className="mt-0.5 flex justify-between gap-2">
@@ -476,7 +476,7 @@ export default function QrDeskCardDemo() {
 
                     <p className="mt-4 text-center text-xs text-slate-400">
                         Illustrative QR pattern for preview only. Live cards
-                        generated inside Folix encode your clinic’s verified
+                        generated inside Folix encode your business’s verified
                         intake link, Wi-Fi credentials, or exact QRPh payload.
                     </p>
                 </div>

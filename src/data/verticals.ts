@@ -51,86 +51,86 @@ export interface VerticalProfile {
 
 export const verticals: VerticalProfile[] = [
     {
-        id: 'dental',
-        slug: 'dental',
-        name: 'Dental Clinics',
-        shortName: 'Dental Clinics',
-        presetBadge: 'Built-in Dental Preset',
+        id: 'salons-spas',
+        slug: 'salons-spas',
+        name: 'Salons & Spas',
+        shortName: 'Salons & Spas',
+        presetBadge: 'Built-in Salon & Spa Presets',
         terminologyPreview: {
-            organization: 'Clinic',
-            client: 'Patient',
-            record: 'Treatment',
+            organization: 'Studio',
+            client: 'Guest',
+            record: 'Session',
         },
         summary:
-            'Purpose-built dental module with FDI two-digit tooth and surface charting, medical and allergy screening, and Philippine HMO receivable tracking.',
+            'Keep walk-in guests and booked appointments moving smoothly with stylist or therapist assignments, wellness waivers, and fast service catalog lookup.',
         setupPreset: {
-            name: 'Dental Clinic Preset',
+            name: 'Salon & Spa Presets',
             catalogSample: [
-                'Oral prophylaxis · ₱1,200',
-                'Composite restoration · ₱1,800',
-                'Tooth extraction · ₱1,500',
+                'Haircut & styling · ₱450',
+                'Full body massage · ₱950',
+                'Color treatment · ₱2,800',
             ],
-            defaultPayments: 'Cash, GCash, Card, Bank transfer, HMO',
+            defaultPayments: 'Cash, GCash, Bank transfer, Card',
         },
         dailyWorkflows: [
             {
-                title: 'FDI Tooth Charting & Tooth Surfaces',
-                detail: 'Log permanent (11–48) and primary (51–85) teeth alongside M, O, D, B, L, I surfaces directly inside every treatment record.',
+                title: 'Unified booked & walk-in guest queue',
+                detail: 'Manage reserved time slots beside busy walk-in traffic with clear stylist or therapist assignments and prefilled durations.',
             },
             {
-                title: 'Medical & allergy history via QR intake',
-                detail: 'Capture antibiotic and local anesthetic allergy flags plus signed RA 10173 consent before the patient enters the chair.',
+                title: 'Counter QR wellness & sensitivity waivers',
+                detail: 'Let new guests scan at reception to record scalp allergies, pressure preferences, or medical contraindications before their session.',
             },
             {
-                title: 'Philippine HMO claims, recall & oral care retail',
-                detail: 'Record Maxicare, Intellicare, MediCard, or PhilCare member IDs separately from daily cash, schedule recalls, and add take-home oral care kits or whitening sets right at checkout.',
+                title: 'Hair care retail, catalog & split-tender totals',
+                detail: 'Quote consistent PHP rates, ring up shampoos, treatments, or styling products beside services via Counter Checkout, and review confirmed Cash, GCash, and Card splits at closeout.',
             },
         ],
-        paymentFocus: 'Cash, GCash, Card, Bank transfer, and HMO receivables',
+        paymentFocus: 'Cash, GCash, Maya/Bank transfer, and Card',
         painPoints: [
             {
                 problem:
-                    'Paper dental charts bury allergy warnings and tooth surface history in thick folders.',
+                    'Walk-in rush hours collide with booked slots in a single messy paper logbook.',
                 resolution:
-                    'Pin penicillin or anesthetic alerts across 4 clinic views and log FDI tooth & surface notes inside every treatment record.',
+                    'Run scheduled appointments and walk-in guests side by side with clear stylist or therapist assignments.',
             },
             {
                 problem:
-                    'Unpaid Maxicare or Intellicare LOAs get mixed into today’s cash and GCash drawer totals.',
+                    'Sensitivity checks and wellness waivers slow down reception on first-time visits.',
                 resolution:
-                    'Track third-party HMO claims separately under Receivables while confirmed Cash, GCash, and Card entries calculate your received total.',
+                    'Let guests scan your counter QR standee on their phone while waiting—no re-encoding handwriting later.',
             },
             {
                 problem:
-                    'Revising one patient intake question forces reception to print new QR posters.',
+                    'End-of-day drawer closing wastes time reconciling Cash, GCash, and card slips.',
                 resolution:
-                    'Draft updates publish to the exact same QR Studio link while preserving each signed RA 10173 submission verbatim.',
+                    'Review confirmed totals broken down by payment method with an immutable void-and-replace correction trail.',
             },
         ],
         preview: {
-            urlPath: 'app.folix.com/workspace/service-records',
-            workspaceTitle: 'San Lorenzo Dental Clinic',
-            badge: 'FDI Charting Active',
+            urlPath: 'app.folix.com/workspace/appointments',
+            workspaceTitle: 'Tala Hair & Wellness Studio',
+            badge: 'Salon & Spa Preset',
             highlightBanner:
-                'Allergy flag pinned: Penicillin · Maxicare LOA pending verification',
+                'Counter QR active · guests check in sensitivity notes while seated',
             items: [
                 {
-                    primary: 'FDI #36 · Restoration (M, O, D)',
-                    secondary: 'Maria Santos · Dr. Bautista · Composite resin',
-                    status: 'Completed',
+                    primary: 'Balayage & treatment · 120 mins',
+                    secondary: 'Stylist: Bea · sensitivity waiver verified',
+                    status: 'In Progress',
                     tone: 'emerald',
                 },
                 {
-                    primary: 'FDI #16, #26 · Oral prophylaxis',
-                    secondary: 'Paolo Reyes · RA 10173 intake linked',
-                    status: 'In Progress',
+                    primary: 'Walk-in · Swedish massage (60 mins)',
+                    secondary: 'Therapist: Marco · assigned at front desk',
+                    status: 'Checked In',
                     tone: 'sky',
                 },
                 {
-                    primary: 'HMO Receivable · Maxicare',
-                    secondary: '₱4,500.00 pending · excluded from cash drawer',
-                    status: 'Pending LOA',
-                    tone: 'amber',
+                    primary: 'End-of-day collections split',
+                    secondary: 'Cash ₱5,400 · GCash ₱9,150 · Card ₱3,200',
+                    status: 'Confirmed',
+                    tone: 'slate',
                 },
             ],
         },
@@ -218,6 +218,91 @@ export const verticals: VerticalProfile[] = [
                         'Deposit paid via GCash · balance due next visit',
                     status: 'Scheduled',
                     tone: 'slate',
+                },
+            ],
+        },
+    },
+    {
+        id: 'dental',
+        slug: 'dental',
+        name: 'Dental Clinics',
+        shortName: 'Dental Clinics',
+        presetBadge: 'Built-in Dental Preset',
+        terminologyPreview: {
+            organization: 'Clinic',
+            client: 'Patient',
+            record: 'Treatment',
+        },
+        summary:
+            'Purpose-built dental module with FDI two-digit tooth and surface charting, medical and allergy screening, and Philippine HMO receivable tracking.',
+        setupPreset: {
+            name: 'Dental Clinic Preset',
+            catalogSample: [
+                'Oral prophylaxis · ₱1,200',
+                'Composite restoration · ₱1,800',
+                'Tooth extraction · ₱1,500',
+            ],
+            defaultPayments: 'Cash, GCash, Card, Bank transfer, HMO',
+        },
+        dailyWorkflows: [
+            {
+                title: 'FDI Tooth Charting & Tooth Surfaces',
+                detail: 'Log permanent (11–48) and primary (51–85) teeth alongside M, O, D, B, L, I surfaces directly inside every treatment record.',
+            },
+            {
+                title: 'Medical & allergy history via QR intake',
+                detail: 'Capture antibiotic and local anesthetic allergy flags plus signed RA 10173 consent before the patient enters the chair.',
+            },
+            {
+                title: 'Philippine HMO claims, recall & oral care retail',
+                detail: 'Record Maxicare, Intellicare, MediCard, or PhilCare member IDs separately from daily cash, schedule recalls, and add take-home oral care kits or whitening sets right at checkout.',
+            },
+        ],
+        paymentFocus: 'Cash, GCash, Card, Bank transfer, and HMO receivables',
+        painPoints: [
+            {
+                problem:
+                    'Paper dental charts bury allergy warnings and tooth surface history in thick folders.',
+                resolution:
+                    'Pin penicillin or anesthetic alerts across 4 clinic views and log FDI tooth & surface notes inside every treatment record.',
+            },
+            {
+                problem:
+                    'Unpaid Maxicare or Intellicare LOAs get mixed into today’s cash and GCash drawer totals.',
+                resolution:
+                    'Track third-party HMO claims separately under Receivables while confirmed Cash, GCash, and Card entries calculate your received total.',
+            },
+            {
+                problem:
+                    'Revising one patient intake question forces reception to print new QR posters.',
+                resolution:
+                    'Draft updates publish to the exact same QR Studio link while preserving each signed RA 10173 submission verbatim.',
+            },
+        ],
+        preview: {
+            urlPath: 'app.folix.com/workspace/service-records',
+            workspaceTitle: 'San Lorenzo Dental Clinic',
+            badge: 'FDI Charting Active',
+            highlightBanner:
+                'Allergy flag pinned: Penicillin · Maxicare LOA pending verification',
+            items: [
+                {
+                    primary: 'FDI #36 · Restoration (M, O, D)',
+                    secondary: 'Maria Santos · Dr. Bautista · Composite resin',
+                    status: 'Completed',
+                    tone: 'emerald',
+                },
+                {
+                    primary: 'FDI #16, #26 · Oral prophylaxis',
+                    secondary: 'Paolo Reyes · RA 10173 intake linked',
+                    status: 'In Progress',
+                    tone: 'sky',
+                },
+                {
+                    primary: 'HMO Receivable · Maxicare',
+                    secondary: '₱4,500.00 pending · excluded from cash drawer',
+                    status: 'Pending LOA',
+                    tone: 'amber',
                 },
             ],
         },
@@ -393,95 +478,10 @@ export const verticals: VerticalProfile[] = [
         },
     },
     {
-        id: 'salons-spas',
-        slug: 'salons-spas',
-        name: 'Salons & Spas',
-        shortName: 'Salons & Spas',
-        presetBadge: 'Built-in Salon & Spa Presets',
-        terminologyPreview: {
-            organization: 'Studio',
-            client: 'Guest',
-            record: 'Session',
-        },
-        summary:
-            'Keep walk-in guests and booked appointments moving smoothly with stylist or therapist assignments, wellness waivers, and fast service catalog lookup.',
-        setupPreset: {
-            name: 'Salon & Spa Presets',
-            catalogSample: [
-                'Haircut & styling · ₱450',
-                'Full body massage · ₱950',
-                'Color treatment · ₱2,800',
-            ],
-            defaultPayments: 'Cash, GCash, Bank transfer, Card',
-        },
-        dailyWorkflows: [
-            {
-                title: 'Unified booked & walk-in guest queue',
-                detail: 'Manage reserved time slots beside busy walk-in traffic with clear stylist or therapist assignments and prefilled durations.',
-            },
-            {
-                title: 'Counter QR wellness & sensitivity waivers',
-                detail: 'Let new guests scan at reception to record scalp allergies, pressure preferences, or medical contraindications before their session.',
-            },
-            {
-                title: 'Hair care retail, catalog & split-tender totals',
-                detail: 'Quote consistent PHP rates, ring up shampoos, treatments, or styling products beside services via Counter Checkout, and review confirmed Cash, GCash, and Card splits at closeout.',
-            },
-        ],
-        paymentFocus: 'Cash, GCash, Maya/Bank transfer, and Card',
-        painPoints: [
-            {
-                problem:
-                    'Walk-in rush hours collide with booked slots in a single messy paper logbook.',
-                resolution:
-                    'Run scheduled appointments and walk-in guests side by side with clear stylist or therapist assignments.',
-            },
-            {
-                problem:
-                    'Sensitivity checks and wellness waivers slow down reception on first-time visits.',
-                resolution:
-                    'Let guests scan your counter QR standee on their phone while waiting—no re-encoding handwriting later.',
-            },
-            {
-                problem:
-                    'End-of-day drawer closing wastes time reconciling Cash, GCash, and card slips.',
-                resolution:
-                    'Review confirmed totals broken down by payment method with an immutable void-and-replace correction trail.',
-            },
-        ],
-        preview: {
-            urlPath: 'app.folix.com/workspace/appointments',
-            workspaceTitle: 'Tala Hair & Wellness Studio',
-            badge: 'Salon & Spa Preset',
-            highlightBanner:
-                'Counter QR active · guests check in sensitivity notes while seated',
-            items: [
-                {
-                    primary: 'Balayage & treatment · 120 mins',
-                    secondary: 'Stylist: Bea · sensitivity waiver verified',
-                    status: 'In Progress',
-                    tone: 'emerald',
-                },
-                {
-                    primary: 'Walk-in · Swedish massage (60 mins)',
-                    secondary: 'Therapist: Marco · assigned at front desk',
-                    status: 'Checked In',
-                    tone: 'sky',
-                },
-                {
-                    primary: 'End-of-day collections split',
-                    secondary: 'Cash ₱5,400 · GCash ₱9,150 · Card ₱3,200',
-                    status: 'Confirmed',
-                    tone: 'slate',
-                },
-            ],
-        },
-    },
-    {
         id: 'general-practices',
         slug: 'general-practices',
-        name: 'General Practices & Service Studios',
-        shortName: 'General Practices',
+        name: 'Service Studios & General Practices',
+        shortName: 'Service Studios',
         presetBadge: 'Industry-Agnostic Core',
         terminologyPreview: {
             organization: 'Organization',

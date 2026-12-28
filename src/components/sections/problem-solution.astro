@@ -12,15 +12,15 @@ interface WorkflowComparison {
 
 const comparisons: WorkflowComparison[] = [
     {
-        area: 'Patient intake & RA 10173 consent',
+        area: 'Client intake & RA 10173 consent',
         bottleneckTitle:
             'Paper clipboards, re-encoded handwriting, and broken QR posters',
         bottleneckDetail:
-            'Reception re-types handwritten forms after clinic hours, signed waivers sit in filing cabinets, and changing one form question forces a new QR printout.',
+            'Reception re-types handwritten forms after closing hours, signed waivers sit in filing cabinets, and changing one question forces a new QR printout.',
         solutionTitle:
             'Stable QR Studio standees with versioned digital consent',
         solutionDetail:
-            'Patients scan once on their phone and sign RA 10173 consent directly. Draft updates publish to the exact same QR link while preserving the original wording on past submissions.',
+            'Clients scan once on their phone to share allergy or sensitivity notes and sign RA 10173 consent directly. Draft updates publish to the exact same QR link while preserving the original wording on past submissions.',
     },
     {
         area: 'Reception flow & walk-in traffic',
@@ -34,26 +34,26 @@ const comparisons: WorkflowComparison[] = [
             'Track Scheduled, Checked In, In Progress, Completed, and No-Show visits in one live desk view, with provider assignment and service catalog durations prefilled.',
     },
     {
-        area: 'Daily PHP collections & HMO billing',
+        area: 'Daily PHP collections & split billing',
         bottleneckTitle:
-            'GCash screenshots, HMO LOAs, and cash mixed into one spreadsheet',
+            'GCash screenshots, split payments, and claims mixed into one spreadsheet',
         bottleneckDetail:
-            'Unconfirmed bank transfers and unpaid HMO claims inflate daily totals, and accidental edits overwrite numbers without showing what changed.',
+            'Unconfirmed bank transfers and unpaid third-party accounts inflate daily totals, and accidental edits overwrite numbers without showing what changed.',
         solutionTitle:
             'Tamper-safe PHP ledger separating confirmed cash from receivables',
         solutionDetail:
-            'Confirmed Cash, GCash, Card, and Bank transfers determine your received total, while pending transfers and Maxicare or Intellicare HMO claims stay separate. Mistakes are voided with a recorded reason—never deleted.',
+            'Confirmed Cash, GCash/QRPh, Card, and split tenders determine your received total, while pending transfers and optional HMO or corporate accounts stay separate. Mistakes are voided with a recorded reason—never deleted.',
     },
     {
-        area: 'Treatment records & multi-specialty presets',
+        area: 'Service records & multi-industry presets',
         bottleneckTitle:
-            'Generic notes that ignore clinic terminology or edit history',
+            'Generic notes that ignore business terminology or edit history',
         bottleneckDetail:
-            'Rigid clinic apps force dental terms onto salons or veterinary desks, while plain text notes lose track of who updated a clinical entry.',
+            'Rigid single-industry apps force dental terms onto salons, spas, or veterinary desks, while plain text notes lose track of who updated a record.',
         solutionTitle:
-            'Audited service records tailored to your clinic or studio',
+            'Audited service records tailored to your salon, clinic, or studio',
         solutionDetail:
-            'Start with Dental FDI tooth and surface charting, Veterinary, Salon, Spa, or General presets—or customize your labels. Every record correction preserves the previous value and who made the change.',
+            'Start with Salon, Spa, Aesthetic, Veterinary, Optical, General Service, or optional Dental FDI charting presets—and customize every label. Every record correction preserves the previous value and who made the change.',
     },
 ];
 ---
