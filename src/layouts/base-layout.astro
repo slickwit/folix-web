@@ -3,7 +3,6 @@ import Analytics from '@vercel/analytics/astro';
 import TrialRequestModal from '../components/interactive/trial-request-modal';
 import SiteFooter from '../components/layout/site-footer.astro';
 import SiteHeader from '../components/layout/site-header.astro';
-import JsonLd from '../components/seo/json-ld';
 import { siteConfig } from '../config/site';
 import '../styles/global.css';
 
@@ -13,26 +12,29 @@ interface Props {
     canonicalPath?: string;
     ogImage?: string;
     ogImageAlt?: string;
+    noindex?: boolean;
     noIndex?: boolean;
     jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
-    title = `${siteConfig.name} — ${siteConfig.tagline}`,
+    title = `${siteConfig.seoName} — ${siteConfig.tagline}`,
     description = siteConfig.description,
     canonicalPath,
     ogImage = '/og-image.png',
-    ogImageAlt = `${siteConfig.name} — ${siteConfig.tagline}`,
-    noIndex = false,
+    ogImageAlt = `${siteConfig.seoName} — ${siteConfig.tagline}`,
+    noindex,
+    noIndex,
     jsonLd,
 } = Astro.props;
 
+const isNoIndex = noindex ?? noIndex ?? false;
 const baseSite = Astro.site ?? new URL(siteConfig.siteUrl);
-const canonicalUrl = new URL(
-    canonicalPath ?? Astro.url.pathname,
-    baseSite,
-).toString();
+const rawPath = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
+const canonicalUrl = new URL(normalizedPath, baseSite).toString();
 const ogImageUrl = new URL(ogImage, baseSite).toString();
+const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
@@ -46,7 +48,8 @@ const ogImageUrl = new URL(ogImage, baseSite).toString();
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
-        {noIndex && <meta name="robots" content="noindex, nofollow" />}
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        {isNoIndex && <meta name="robots" content="noindex, nofollow" />}
 
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -60,7 +63,7 @@ const ogImageUrl = new URL(ogImage, baseSite).toString();
         />
 
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content={siteConfig.name} />
+        <meta property="og:site_name" content={siteConfig.seoName} />
         <meta property="og:locale" content={siteConfig.locale} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -76,7 +79,13 @@ const ogImageUrl = new URL(ogImage, baseSite).toString();
         <meta name="twitter:image" content={ogImageUrl} />
         <meta name="twitter:image:alt" content={ogImageAlt} />
 
-        {jsonLd && <JsonLd schema={jsonLd} />}
+        {jsonLdItems.map((entry) => (
+            <script
+                is:inline
+                type="application/ld+json"
+                set:html={JSON.stringify(entry).replace(/</g, '\\u003c')}
+            />
+        ))}
     </head>
     <body class="flex min-h-dvh flex-col bg-[#090d16] text-slate-50 antialiased">
         <a
