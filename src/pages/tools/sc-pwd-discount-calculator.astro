@@ -1,0 +1,369 @@
+---
+import { ArrowRight, ChevronRight, Info } from 'lucide-react';
+import ScPwdCalculator from '../../components/interactive/sc-pwd-calculator';
+import CtaButton from '../../components/ui/cta-button.astro';
+import { siteConfig } from '../../config/site';
+import BaseLayout from '../../layouts/base-layout.astro';
+
+const pagePath = '/tools/sc-pwd-discount-calculator';
+const pageTitle =
+    'PH SC & PWD Discount Calculator (VAT & Non-VAT) | Folix Desk';
+const pageDescription =
+    'Free Philippine Senior Citizen & PWD 20% discount calculator with automatic 12% VAT exemption, Non-VAT mode, and thermal 80mm/A5 receipt preview.';
+
+const calculatorFaqs = [
+    {
+        question:
+            'What is the formula for Senior Citizen and PWD discounts in the Philippines?',
+        answer: 'For VAT-registered businesses, divide the VAT-inclusive gross amount by 1.12 to get the VAT-exempt base, then deduct 20% of that VAT-exempt base. For Non-VAT registered businesses, deduct a straight 20% from the gross amount.',
+    },
+    {
+        question:
+            'Why do you divide by 1.12 instead of subtracting 12% from the total?',
+        answer: 'A VAT-inclusive Philippine price represents 112% of the base service or product price (100% base + 12% VAT). Dividing by 1.12 removes the exact embedded 12% VAT rather than taking 12% of an already tax-inflated total.',
+    },
+    {
+        question:
+            'How do you compute a shared bill when only one client has an OSCA or PWD ID?',
+        answer: 'Apply the 12% VAT exemption and 20% discount strictly to the eligible individual’s own service or pro-rated share of the group bill, then charge regular rates on the remaining non-discounted items or guests.',
+    },
+    {
+        question:
+            'Is this receipt preview an official BIR Sales or Service Invoice?',
+        answer: 'No. Folix Desk previews and prints supplementary Payment Acknowledgment Receipts / Order Slips. Under BIR EOPT rules, businesses must continue issuing official BIR-accredited Sales or Service Invoices alongside supplementary records.',
+    },
+] as const;
+
+const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+        {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteConfig.siteUrl,
+        },
+        {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Tools',
+            item: `${siteConfig.siteUrl}/#demos`,
+        },
+        {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'SC & PWD Discount Calculator',
+            item: `${siteConfig.siteUrl}${pagePath}`,
+        },
+    ],
+};
+
+const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: calculatorFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+        },
+    })),
+};
+---
+
+<BaseLayout
+    title={pageTitle}
+    description={pageDescription}
+    canonicalPath={pagePath}
+    jsonLd={[breadcrumbSchema, faqSchema]}
+>
+    <article class="py-12 sm:py-16 lg:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <nav
+                aria-label="Breadcrumb"
+                class="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-slate-400"
+            >
+                <a href="/" class="hover:text-emerald-400">
+                    Home
+                </a>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <a href="/#demos" class="hover:text-emerald-400">
+                    Tools
+                </a>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span class="text-slate-200">
+                    SC &amp; PWD Discount Calculator
+                </span>
+            </nav>
+
+            <header class="max-w-3xl">
+                <p class="text-sm font-medium text-emerald-400">
+                    Free Philippine billing tool
+                </p>
+                <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
+                    Philippine SC &amp; PWD Discount Calculator (VAT &amp;
+                    Non-VAT)
+                </h1>
+                <p class="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
+                    Compute exact 12% VAT exemption and 20% Senior Citizen (RA
+                    9994) or PWD (RA 10754) discounts in Philippine pesos
+                    (PHP)—and preview clean white-paper 80mm thermal or A5
+                    acknowledgment receipts in real time.
+                </p>
+            </header>
+
+            <div class="mt-8 sm:mt-10">
+                <ScPwdCalculator client:load />
+            </div>
+
+            <section
+                aria-labelledby="worked-examples-heading"
+                class="mt-14 border-t border-slate-800/80 pt-12 sm:mt-16 sm:pt-14"
+            >
+                <div class="max-w-3xl">
+                    <h2
+                        id="worked-examples-heading"
+                        class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl"
+                    >
+                        How Philippine SC &amp; PWD discount math works
+                    </h2>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+                        Below is a side-by-side comparison for a{' '}
+                        <span class="font-mono text-slate-200 tabular-nums">
+                            ₱1,500.00
+                        </span>{' '}
+                        service fee under a VAT-registered business versus a
+                        Non-VAT registered business, rounded cleanly to two
+                        decimal places.
+                    </p>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+                    <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-lg font-semibold text-slate-50">
+                                VAT-Registered Business (12% VAT)
+                            </h3>
+                            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                                ÷ 1.12 then −20%
+                            </span>
+                        </div>
+                        <dl class="mt-5 space-y-2.5 text-sm tabular-nums">
+                            <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                                <dt class="text-slate-400">
+                                    Gross Service Fee (VAT-inclusive)
+                                </dt>
+                                <dd class="font-mono text-slate-100">
+                                    ₱1,500.00
+                                </dd>
+                            </div>
+                            <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                                <dt class="text-slate-400">
+                                    VAT-Exempt Base (₱1,500 ÷ 1.12)
+                                </dt>
+                                <dd class="font-mono text-slate-100">
+                                    ₱1,339.29
+                                </dd>
+                            </div>
+                            <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                                <dt class="text-slate-400">
+                                    Less 12% VAT Exemption
+                                </dt>
+                                <dd class="font-mono text-slate-300">
+                                    -₱160.71
+                                </dd>
+                            </div>
+                            <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                                <dt class="text-slate-400">
+                                    Less 20% SC / PWD Discount
+                                </dt>
+                                <dd class="font-mono text-slate-300">
+                                    -₱267.86
+                                </dd>
+                            </div>
+                            <div class="flex justify-between gap-4 pt-1 text-base font-semibold">
+                                <dt class="text-slate-50">Net Payable</dt>
+                                <dd class="font-mono text-emerald-400">
+                                    ₱1,071.43
+                                </dd>
+                            </div>
+                        </dl>
+                        <p class="mt-3 text-xs text-slate-400 tabular-nums">
+                            Total savings applied: ₱428.57 (₱160.71 VAT +
+                            ₱267.86 discount).
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-lg font-semibold text-slate-50">
+                                Non-VAT Registered Business
+                            </h3>
+                            <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
+                                Straight −20%
+                            </span>
+                        </div>
+                        <dl class="mt-5 space-y-2.5 text-sm tabular-nums">
+                            <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                                <dt class="text-slate-400">
+                                    Gross Service Fee
+                                </dt>
+                                <dd class="font-mono text-slate-100">
+                                    ₱1,500.00
+                                </dd>
+                            </div>
+                            <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                                <dt class="text-slate-400">
+                                    12% VAT Exemption
+                                </dt>
+                                <dd class="font-mono text-slate-500">₱0.00</dd>
+                            </div>
+                            <div class="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                                <dt class="text-slate-400">
+                                    Less 20% SC / PWD Discount
+                                </dt>
+                                <dd class="font-mono text-slate-300">
+                                    -₱300.00
+                                </dd>
+                            </div>
+                            <div class="flex justify-between gap-4 pt-1 text-base font-semibold">
+                                <dt class="text-slate-50">Net Payable</dt>
+                                <dd class="font-mono text-emerald-400">
+                                    ₱1,200.00
+                                </dd>
+                            </div>
+                        </dl>
+                        <p class="mt-3 text-xs text-slate-400 tabular-nums">
+                            Total savings applied: ₱300.00 (no embedded 12% VAT
+                            to remove).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
+                    <Info
+                        className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
+                        aria-hidden="true"
+                    />
+                    <p class="leading-relaxed">
+                        <strong>Compliance reminder:</strong> This calculator is
+                        provided for quick front-desk estimation and training.
+                        Confirm your official Sales or Service Invoice layout,
+                        percentage tax treatment, and BIR EOPT compliance with
+                        your licensed accountant or the Bureau of Internal
+                        Revenue.
+                    </p>
+                </div>
+            </section>
+
+            <section
+                aria-labelledby="calc-faq-heading"
+                class="mt-14 border-t border-slate-800/80 pt-12 sm:mt-16 sm:pt-14"
+            >
+                <div class="max-w-3xl">
+                    <h2
+                        id="calc-faq-heading"
+                        class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl"
+                    >
+                        Frequently asked questions on PH SC &amp; PWD receipts
+                    </h2>
+                </div>
+
+                <div class="mt-8 max-w-4xl space-y-3">
+                    {calculatorFaqs.map((item, index) => {
+                        const isInitialOpen = index === 0;
+                        const panelId = `calc-faq-panel-${index}`;
+                        const triggerId = `calc-faq-trigger-${index}`;
+
+                        return (
+                            <div
+                                data-faq-item
+                                data-open={isInitialOpen ? 'true' : 'false'}
+                                class="folix-faq-item group overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 transition-colors duration-200 data-[open=true]:border-slate-700 data-[open=true]:bg-slate-900"
+                            >
+                                <h3>
+                                    <button
+                                        id={triggerId}
+                                        type="button"
+                                        data-faq-trigger
+                                        aria-expanded={
+                                            isInitialOpen ? 'true' : 'false'
+                                        }
+                                        aria-controls={panelId}
+                                        class="flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-100 transition-colors hover:bg-slate-800/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400 sm:text-base"
+                                    >
+                                        <span>{item.question}</span>
+                                        <span
+                                            aria-hidden="true"
+                                            class="shrink-0 font-mono text-lg leading-none text-slate-400 transition-transform duration-200 ease-out group-data-[open=true]:rotate-45 group-data-[open=true]:text-emerald-400 motion-reduce:transition-none"
+                                        >
+                                            +
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div
+                                    id={panelId}
+                                    role="region"
+                                    aria-labelledby={triggerId}
+                                    class="folix-faq-panel"
+                                >
+                                    <div class="folix-faq-inner">
+                                        <div class="border-t border-slate-800/80 px-5 py-4 text-sm leading-relaxed text-slate-300">
+                                            {item.answer}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </section>
+
+            <section aria-labelledby="calc-cta-heading" class="mt-14 sm:mt-16">
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-6 shadow-2xl shadow-black/40 sm:p-10">
+                    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+                        <div class="max-w-2xl">
+                            <p class="text-sm font-medium text-emerald-400">
+                                Built right into Folix Desk
+                            </p>
+                            <h2
+                                id="calc-cta-heading"
+                                class="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl"
+                            >
+                                Stop computing receipts by hand — print clinic
+                                &amp; salon receipts automatically with Folix
+                                Desk
+                            </h2>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+                                Toggle VAT-registered or Non-VAT once in your
+                                workspace settings. Folix Desk automatically
+                                calculates SC/PWD discounts, checks for
+                                overpayments, and prints thermal 58mm/80mm or A5
+                                acknowledgment slips.
+                            </p>
+                        </div>
+
+                        <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+                            <CtaButton
+                                trialSource="SC/PWD Calculator Page CTA"
+                                variant="primary"
+                                size="lg"
+                            >
+                                Start {siteConfig.trialDays}-day free trial
+                            </CtaButton>
+                            <CtaButton href="/" variant="secondary" size="lg">
+                                <span>Explore Folix Desk</span>
+                                <ArrowRight
+                                    className="h-4 w-4"
+                                    aria-hidden="true"
+                                />
+                            </CtaButton>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </article>
+</BaseLayout>
