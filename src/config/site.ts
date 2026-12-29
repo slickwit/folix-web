@@ -35,6 +35,8 @@ export interface NavItem {
 export const siteConfig = {
     brandName: 'Folix',
     name: 'Folix',
+    seoName: 'Folix Desk',
+    ownerEmail: 'kennethryandy@folixdesk.com',
     domain,
     supportEmail,
     helloEmail,

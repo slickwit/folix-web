@@ -39,12 +39,37 @@ const toneClasses: Record<
     amber: 'border-amber-500/30 bg-amber-500/15 text-amber-300',
     slate: 'border-slate-700 bg-slate-800/90 text-slate-300',
 };
+const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+        {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteConfig.siteUrl,
+        },
+        {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Industries',
+            item: `${siteConfig.siteUrl}/#verticals`,
+        },
+        {
+            '@type': 'ListItem',
+            position: 3,
+            name: vertical.shortName,
+            item: `${siteConfig.siteUrl}/for/${vertical.slug}`,
+        },
+    ],
+};
 ---
 
 <BaseLayout
-    title={`Folix for ${vertical.name} — Philippine Service Operations`}
-    description={vertical.summary}
+    title={vertical.seoTitle}
+    description={vertical.seoDescription}
     canonicalPath={`/for/${vertical.slug}`}
+    jsonLd={breadcrumbSchema}
 >
     {/* Vertical Hero */}
     <section
@@ -61,7 +86,7 @@ const toneClasses: Record<
                 </a>
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                 <a href="/#verticals" class="hover:text-emerald-400">
-                    Verticals
+                    Industries
                 </a>
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                 <span class="text-slate-200">{vertical.shortName}</span>
@@ -151,7 +176,7 @@ const toneClasses: Record<
                         height={640}
                         loading="eager"
                         fetchpriority="high"
-                        alt={`${vertical.name} workspace preview in Folix`}
+                        alt={`${vertical.name} workspace preview in Folix Desk`}
                         title={vertical.preview.workspaceTitle}
                         urlPath={vertical.preview.urlPath}
                         statusLabel="Asia/Manila · PHT"

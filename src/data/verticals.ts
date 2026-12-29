@@ -20,6 +20,8 @@ export interface VerticalProfile {
     slug: string;
     name: string;
     shortName: string;
+    seoTitle: string;
+    seoDescription: string;
     presetBadge: string;
     terminologyPreview: {
         organization: string;
@@ -55,6 +57,9 @@ export const verticals: VerticalProfile[] = [
         slug: 'salons-spas',
         name: 'Salons & Spas',
         shortName: 'Salons & Spas',
+        seoTitle: 'Salon & Spa Front-Desk Software PH | Folix Desk',
+        seoDescription:
+            'Manage salon bookings, walk-in queues, stylist assignments, QR client waivers, and GCash/cash collections in one workspace built for Philippine salons & spas.',
         presetBadge: 'Built-in Salon & Spa Presets',
         terminologyPreview: {
             organization: 'Studio',
@@ -140,6 +145,9 @@ export const verticals: VerticalProfile[] = [
         slug: 'aesthetic-derma',
         name: 'Aesthetic & Derma Clinics',
         shortName: 'Aesthetic / Derma',
+        seoTitle: 'Aesthetic & Derma Clinic Software PH | Folix Desk',
+        seoDescription:
+            'Run Philippine aesthetic and derma clinics with versioned QR waivers, private before/after visit photos, pinned skin alerts, and PH SC/PWD billing.',
         presetBadge: 'Custom Intake & Session Logs',
         terminologyPreview: {
             organization: 'Clinic',
@@ -227,6 +235,9 @@ export const verticals: VerticalProfile[] = [
         slug: 'dental',
         name: 'Dental Clinics',
         shortName: 'Dental Clinics',
+        seoTitle: 'Dental Clinic Management Software PH | Folix Desk',
+        seoDescription:
+            'Dental software for Philippine clinics with FDI tooth charting, RA 10173 patient consent, HMO receivables tracking, recall follow-ups, and thermal receipts.',
         presetBadge: 'Built-in Dental Preset',
         terminologyPreview: {
             organization: 'Clinic',
@@ -312,6 +323,9 @@ export const verticals: VerticalProfile[] = [
         slug: 'veterinary',
         name: 'Veterinary & Pet Care',
         shortName: 'Vet Clinics',
+        seoTitle: 'Veterinary Clinic Software Philippines | Folix Desk',
+        seoDescription:
+            'Organize Philippine vet clinics and pet grooming desks with digital owner waivers, vaccine follow-up reminders, handling alerts, and retail stock tracking.',
         presetBadge: 'Built-in Pet Care Preset',
         terminologyPreview: {
             organization: 'Clinic',
@@ -397,6 +411,9 @@ export const verticals: VerticalProfile[] = [
         slug: 'optical',
         name: 'Optical Clinics',
         shortName: 'Optical',
+        seoTitle: 'Optical Clinic & Eyewear Software PH | Folix Desk',
+        seoDescription:
+            'Front-desk software for Philippine optical shops: exam records, frame & lens retail inventory, split cash/GCash counter checkout, and SC/PWD receipts.',
         presetBadge: 'Configurable Clinic Workspace',
         terminologyPreview: {
             organization: 'Clinic',
@@ -482,6 +499,9 @@ export const verticals: VerticalProfile[] = [
         slug: 'general-practices',
         name: 'Service Studios & General Practices',
         shortName: 'Service Studios',
+        seoTitle: 'Clinic & Service Desk Software PH | Folix Desk',
+        seoDescription:
+            'Adaptable front-desk software for Philippine clinics and appointment studios: QR intake, walk-in queues, audited PHP collections, and offline desktop sync.',
         presetBadge: 'Industry-Agnostic Core',
         terminologyPreview: {
             organization: 'Organization',

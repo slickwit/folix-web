@@ -15,10 +15,27 @@ import { faqItems } from '../data/faq';
 import { pricingPlan } from '../data/pricing';
 import BaseLayout from '../layouts/base-layout.astro';
 
+const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.seoName,
+    url: siteConfig.siteUrl,
+    logo: new URL('/apple-touch-icon.png', siteConfig.siteUrl).toString(),
+    email: siteConfig.ownerEmail,
+    areaServed: 'PH',
+};
+
+const webSiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.seoName,
+    url: siteConfig.siteUrl,
+};
+
 const softwareApplicationSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: siteConfig.name,
+    name: siteConfig.seoName,
     description: siteConfig.description,
     url: siteConfig.siteUrl,
     applicationCategory: 'BusinessApplication',
@@ -51,7 +68,17 @@ const faqPageSchema = {
 };
 ---
 
-<BaseLayout jsonLd={[softwareApplicationSchema, faqPageSchema]}>
+<BaseLayout
+    title="Clinic Management Software Philippines | Folix Desk"
+    description="Front-desk software for Philippine clinics, salons & spas: QR intake, walk-in queues, PH SC/PWD billing, retail checkout & offline desktop. Free 30-day trial."
+    canonicalPath="/"
+    jsonLd={[
+        organizationSchema,
+        webSiteSchema,
+        softwareApplicationSchema,
+        faqPageSchema,
+    ]}
+>
     <HeroSection />
     <PracticeMarquee />
     <PricingSection />
