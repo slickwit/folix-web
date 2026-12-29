@@ -38,6 +38,7 @@ const softwareApplicationSchema = {
     name: siteConfig.seoName,
     description: siteConfig.description,
     url: siteConfig.siteUrl,
+    image: new URL(siteConfig.defaultOgImage, siteConfig.siteUrl).toString(),
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web, Windows, macOS',
     featureList: [

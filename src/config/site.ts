@@ -56,6 +56,9 @@ export const siteConfig = {
     locale: 'en_PH',
     currency: 'PHP',
     timezone: 'Asia/Manila',
+    defaultOgImage: '/og-image-v2.png',
+    defaultOgImageAlt:
+        'Folix Desk — Appointments and online booking software for Philippine service businesses',
     contact: {
         supportEmail,
         salesEmail: helloEmail,

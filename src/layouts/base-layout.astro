@@ -21,8 +21,8 @@ const {
     title = `${siteConfig.seoName} — ${siteConfig.tagline}`,
     description = siteConfig.description,
     canonicalPath,
-    ogImage = '/og-image.png',
-    ogImageAlt = `${siteConfig.seoName} — ${siteConfig.tagline}`,
+    ogImage = siteConfig.defaultOgImage,
+    ogImageAlt = siteConfig.defaultOgImageAlt,
     noindex,
     noIndex,
     jsonLd,
@@ -69,6 +69,7 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={ogImageAlt} />
