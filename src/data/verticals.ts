@@ -57,9 +57,9 @@ export const verticals: VerticalProfile[] = [
         slug: 'salons-spas',
         name: 'Salons & Spas',
         shortName: 'Salons & Spas',
-        seoTitle: 'Salon & Spa Front-Desk Software PH | Folix Desk',
+        seoTitle: 'Salon & Spa Booking Software PH | Folix Desk',
         seoDescription:
-            'Manage salon bookings, walk-in queues, stylist assignments, QR client waivers, and GCash/cash collections in one workspace built for Philippine salons & spas.',
+            'Manage salon online booking for Facebook & IG, walk-in queues, multi-chair slots, QR waivers, and GCash/cash collections for Philippine salons & spas.',
         presetBadge: 'Built-in Salon & Spa Presets',
         terminologyPreview: {
             organization: 'Studio',
@@ -67,7 +67,7 @@ export const verticals: VerticalProfile[] = [
             record: 'Session',
         },
         summary:
-            'Keep walk-in guests and booked appointments moving smoothly with stylist or therapist assignments, wellness waivers, and fast service catalog lookup.',
+            'Run walk-in guests and booked appointments side by side, plus a shareable Facebook & IG booking link with multi-chair capacity, wellness waivers, and fast PHP checkout.',
         setupPreset: {
             name: 'Salon & Spa Presets',
             catalogSample: [
@@ -80,24 +80,24 @@ export const verticals: VerticalProfile[] = [
         dailyWorkflows: [
             {
                 title: 'Unified booked & walk-in guest queue',
-                detail: 'Manage reserved time slots beside busy walk-in traffic with clear stylist or therapist assignments and prefilled durations.',
+                detail: 'Manage reserved time slots beside busy walk-in traffic with stylist or therapist assignments, prefilled durations, and live overlap warnings when adding manual slots.',
             },
             {
-                title: 'Counter QR wellness & sensitivity waivers',
-                detail: 'Let new guests scan at reception to record scalp allergies, pressure preferences, or medical contraindications before their session.',
+                title: 'Facebook & IG online booking with multi-chair capacity',
+                detail: 'Share /book/{slug} on your Facebook Page "Book Now" button and IG bio. Toggle concurrent booking capacity for multiple chairs, set lunch breaks and lead times, and reply in 1 click on Messenger or Viber.',
             },
             {
-                title: 'Hair care retail, catalog & split-tender totals',
-                detail: 'Quote consistent PHP rates, ring up shampoos, treatments, or styling products beside services via Counter Checkout, and review confirmed Cash, GCash, and Card splits at closeout.',
+                title: 'Counter QR waivers, hair care retail & split totals',
+                detail: 'Let new guests scan sensitivity waivers at reception, ring up shampoos or treatments beside services via Counter Checkout, and close out Cash, GCash, and Card splits cleanly.',
             },
         ],
         paymentFocus: 'Cash, GCash, Maya/Bank transfer, and Card',
         painPoints: [
             {
                 problem:
-                    'Walk-in rush hours collide with booked slots in a single messy paper logbook.',
+                    'Weekend rush hours and endless "available pa po?" Messenger inquiries collide in one paper logbook.',
                 resolution:
-                    'Run scheduled appointments and walk-in guests side by side with clear stylist or therapist assignments.',
+                    'Share one /book/{slug} link with multi-chair slot capacity, lunch-break rules, and 1-click Messenger/Viber replies right beside your walk-in queue.',
             },
             {
                 problem:
@@ -117,11 +117,11 @@ export const verticals: VerticalProfile[] = [
             workspaceTitle: 'Tala Hair & Wellness Studio',
             badge: 'Salon & Spa Preset',
             highlightBanner:
-                'Counter QR active · guests check in sensitivity notes while seated',
+                'Online booking live (/book/tala-studio) · multi-chair capacity enabled',
             items: [
                 {
                     primary: 'Balayage & treatment · 120 mins',
-                    secondary: 'Stylist: Bea · sensitivity waiver verified',
+                    secondary: 'Stylist: Bea · booked via FB · waiver verified',
                     status: 'In Progress',
                     tone: 'emerald',
                 },
@@ -147,7 +147,7 @@ export const verticals: VerticalProfile[] = [
         shortName: 'Aesthetic / Derma',
         seoTitle: 'Aesthetic & Derma Clinic Software PH | Folix Desk',
         seoDescription:
-            'Run Philippine aesthetic and derma clinics with versioned QR waivers, private before/after visit photos, pinned skin alerts, and PH SC/PWD billing.',
+            'Run Philippine aesthetic and derma clinics with online booking requests, versioned QR waivers, private before/after photos, and PH SC/PWD billing.',
         presetBadge: 'Custom Intake & Session Logs',
         terminologyPreview: {
             organization: 'Clinic',
@@ -155,7 +155,7 @@ export const verticals: VerticalProfile[] = [
             record: 'Session',
         },
         summary:
-            'Capture signed procedure waivers and private before/after visit photos before every session, track multi-visit logs, and manage follow-up dates cleanly.',
+            'Screen facial and laser inquiries through Request-to-Book online links, hand off straight to signed RA 10173 waivers and private before/after photos, and manage multi-visit logs cleanly.',
         setupPreset: {
             name: 'Aesthetic & Derma Starter',
             catalogSample: [
@@ -167,31 +167,31 @@ export const verticals: VerticalProfile[] = [
         },
         dailyWorkflows: [
             {
-                title: 'Private before/after visit photos & consent',
-                detail: 'Attach progress photos and RA 10173 procedure waivers on private, organization-scoped storage—never exposed on public links.',
+                title: 'Scheduled consults, follow-ups & overlap warnings',
+                detail: 'Keep treatment rooms running on schedule with catalog durations, clinician notes, and live amber overlap warnings when booking urgent walk-in sessions.',
             },
             {
-                title: 'Multi-session logs with revision audit trail',
-                detail: 'Document skin settings, product notes, and clinician remarks across visits while keeping previous revisions and editor timestamps.',
+                title: 'Request-to-Book link with pre-visit intake handoff',
+                detail: 'Share /book/{slug} on Instagram and Facebook in Request-to-Book mode so staff review facial or laser slots first—then hand confirmed patients straight to your digital RA 10173 waiver.',
             },
             {
-                title: 'Follow-ups, split payments & skincare retail',
-                detail: 'Track due dates for recurring skin programs and ring up serums, cleansers, or sunscreens beside session balances using split Cash, GCash, Card, or bank transfer.',
+                title: 'Private visit photos, audit trail & skincare retail',
+                detail: 'Attach progress photos on private tenant storage, track multi-session revisions, and ring up serums or sunscreens beside session balances using split Cash, GCash, or Card.',
             },
         ],
         paymentFocus: 'GCash, Card, Bank transfer, and multi-payment sessions',
         painPoints: [
             {
                 problem:
-                    'Before/after progress photos sit in staff phone galleries or public chat threads.',
+                    'IG and Messenger treatment inquiries pile up without confirming whether the room or consent form is ready.',
                 resolution:
-                    'Capture up to 5 private authenticated photos or PDFs per visit stored strictly off public URLs.',
+                    'Collect structured booking requests via /book/{slug} (Request-to-Book mode), confirm in 1 click, and link clients straight to your digital pre-visit waiver.',
             },
             {
                 problem:
-                    'Multi-session skin and laser packages lose track of signed consent per visit date.',
+                    'Before/after progress photos sit in staff phone galleries or public chat threads.',
                 resolution:
-                    'Collect fresh QR procedure waivers that snapshot the exact wording shown, paired with revision-audited session notes.',
+                    'Capture up to 5 private authenticated photos or PDFs per visit stored strictly off public URLs.',
             },
             {
                 problem:
@@ -201,11 +201,11 @@ export const verticals: VerticalProfile[] = [
             },
         ],
         preview: {
-            urlPath: 'app.folixdesk.com/workspace/clients/session-log',
+            urlPath: 'app.folixdesk.com/workspace/online-booking',
             workspaceTitle: 'Claro Derma & Aesthetics',
-            badge: 'Private Media Disk',
+            badge: 'Request-to-Book',
             highlightBanner:
-                '2 private visit photos attached · visible only to authorized clinic staff',
+                '2 private visit photos attached · pre-visit RA 10173 intake linked',
             items: [
                 {
                     primary: 'Session 3 of 6 · Laser resurfacing',
@@ -214,18 +214,17 @@ export const verticals: VerticalProfile[] = [
                     tone: 'emerald',
                 },
                 {
+                    primary: 'Online request · HydraFacial consult',
+                    secondary: 'From IG bio (?src=ig) · FLX-2612-R4T9',
+                    status: 'Pending Review',
+                    tone: 'amber',
+                },
+                {
                     primary: 'Before / after photo set',
                     secondary:
                         'Stored on private tenant disk · auth-gated route',
                     status: 'Private',
                     tone: 'sky',
-                },
-                {
-                    primary: 'Follow-up due in 28 days',
-                    secondary:
-                        'Deposit paid via GCash · balance due next visit',
-                    status: 'Scheduled',
-                    tone: 'slate',
                 },
             ],
         },
@@ -237,7 +236,7 @@ export const verticals: VerticalProfile[] = [
         shortName: 'Dental Clinics',
         seoTitle: 'Dental Clinic Management Software PH | Folix Desk',
         seoDescription:
-            'Dental software for Philippine clinics with FDI tooth charting, RA 10173 patient consent, HMO receivables tracking, recall follow-ups, and thermal receipts.',
+            'Dental software for Philippine clinics: online booking without double-booking, FDI tooth charting, RA 10173 consent, HMO receivables & thermal slips.',
         presetBadge: 'Built-in Dental Preset',
         terminologyPreview: {
             organization: 'Clinic',
@@ -245,7 +244,7 @@ export const verticals: VerticalProfile[] = [
             record: 'Treatment',
         },
         summary:
-            'Purpose-built dental module with FDI two-digit tooth and surface charting, medical and allergy screening, and Philippine HMO receivable tracking.',
+            'Pair strict no-double-booking online scheduling for consults and cleanings with optional FDI tooth charting, medical and allergy screening, and Philippine HMO receivable tracking.',
         setupPreset: {
             name: 'Dental Clinic Preset',
             catalogSample: [
@@ -257,25 +256,25 @@ export const verticals: VerticalProfile[] = [
         },
         dailyWorkflows: [
             {
-                title: 'FDI Tooth Charting & Tooth Surfaces',
-                detail: 'Log permanent (11–48) and primary (51–85) teeth alongside M, O, D, B, L, I surfaces directly inside every treatment record.',
+                title: 'Chair appointments, walk-ins & FDI tooth charting',
+                detail: 'Track chair schedules beside walk-ins with live overlap warnings and log permanent (11–48) and primary (51–85) teeth plus M, O, D, B, L, I surfaces inside every treatment record.',
             },
             {
-                title: 'Medical & allergy history via QR intake',
-                detail: 'Capture antibiotic and local anesthetic allergy flags plus signed RA 10173 consent before the patient enters the chair.',
+                title: 'No-double-booking online link for consults & cleanings',
+                detail: 'Put /book/{slug} on your Facebook Page "Book Now" button and print a "Book Online" QR desk standee. Non-overlapping slots and buffer times stay enforced by default, with .ics / Google Calendar reminders and pre-visit allergy intake.',
             },
             {
                 title: 'Philippine HMO claims, recall & oral care retail',
-                detail: 'Record Maxicare, Intellicare, MediCard, or PhilCare member IDs separately from daily cash, schedule recalls, and add take-home oral care kits or whitening sets right at checkout.',
+                detail: 'Record Maxicare, Intellicare, MediCard, or PhilCare member IDs separately from daily cash, schedule recalls, and add take-home oral care kits right at checkout.',
             },
         ],
         paymentFocus: 'Cash, GCash, Card, Bank transfer, and HMO receivables',
         painPoints: [
             {
                 problem:
-                    'Paper dental charts bury allergy warnings and tooth surface history in thick folders.',
+                    'Double-booked cleaning and consultation slots squeeze chair prep and sterilizing buffers.',
                 resolution:
-                    'Pin penicillin or anesthetic alerts across 4 clinic views and log FDI tooth & surface notes inside every treatment record.',
+                    'Keep online booking strictly non-overlapping by default with symmetric buffer times, plus live amber warnings on manual entries.',
             },
             {
                 problem:
@@ -285,15 +284,15 @@ export const verticals: VerticalProfile[] = [
             },
             {
                 problem:
-                    'Revising one patient intake question forces reception to print new QR posters.',
+                    'Paper dental charts bury allergy warnings and tooth surface history in thick folders.',
                 resolution:
-                    'Draft updates publish to the exact same QR Studio link while preserving each signed RA 10173 submission verbatim.',
+                    'Pin penicillin or anesthetic alerts across 4 clinic views and log FDI tooth & surface notes inside every treatment record.',
             },
         ],
         preview: {
             urlPath: 'app.folixdesk.com/workspace/service-records',
             workspaceTitle: 'San Lorenzo Dental Clinic',
-            badge: 'FDI Charting Active',
+            badge: 'FDI + No Double-Book',
             highlightBanner:
                 'Allergy flag pinned: Penicillin · Maxicare LOA pending verification',
             items: [
@@ -304,9 +303,9 @@ export const verticals: VerticalProfile[] = [
                     tone: 'emerald',
                 },
                 {
-                    primary: 'FDI #16, #26 · Oral prophylaxis',
-                    secondary: 'Paolo Reyes · RA 10173 intake linked',
-                    status: 'In Progress',
+                    primary: 'Online booking · Oral prophylaxis',
+                    secondary: 'FLX-2612-D7P2 · 15m buffer · .ics sent',
+                    status: 'Confirmed',
                     tone: 'sky',
                 },
                 {
@@ -325,7 +324,7 @@ export const verticals: VerticalProfile[] = [
         shortName: 'Vet Clinics',
         seoTitle: 'Veterinary Clinic Software Philippines | Folix Desk',
         seoDescription:
-            'Organize Philippine vet clinics and pet grooming desks with digital owner waivers, vaccine follow-up reminders, handling alerts, and retail stock tracking.',
+            'Organize Philippine vet clinics with phone-friendly online booking, digital owner waivers, vaccine follow-up reminders, handling alerts & pet retail.',
         presetBadge: 'Built-in Pet Care Preset',
         terminologyPreview: {
             organization: 'Clinic',
@@ -333,7 +332,7 @@ export const verticals: VerticalProfile[] = [
             record: 'Care Record',
         },
         summary:
-            'Keep pinned pet handling notes visible at check-in, support shared household phone numbers, and manage vaccination or grooming follow-up queues.',
+            'Let pet owners request checkups or grooming slots from Messenger and Viber with no app download, keep pinned handling notes visible at check-in, and track vaccine boosters cleanly.',
         setupPreset: {
             name: 'Pet Care & Vet Preset',
             catalogSample: [
@@ -345,31 +344,31 @@ export const verticals: VerticalProfile[] = [
         },
         dailyWorkflows: [
             {
-                title: 'Pinned pet handling notes & care history',
-                detail: 'Keep temperament warnings, sedation notes, and special handling instructions pinned right where reception and vets check in each pet.',
+                title: 'Vet consults, grooming queues & handling alerts',
+                detail: 'Move scheduled consults and walk-in grooming visits through one board while keeping temperament warnings, sedation notes, and handling instructions pinned across 4 views.',
             },
             {
-                title: 'Shared family phones & guardian waivers',
-                detail: 'Allow multiple family members to share a household number without errors and capture authorized signer consent for drop-offs.',
+                title: 'Phone-friendly online booking for checkups & grooming',
+                detail: 'Pet owners pick wellness checkups or grooming durations on a 7-column month calendar straight from Messenger or Viber—no app download, email optional, and shared household phones supported—with Request-to-Book approval.',
             },
             {
-                title: 'Walk-in queue, boosters & pet retail checkout',
-                detail: 'Move scheduled consults and walk-in grooming visits through one board while tracking booster dates and ringing up pet meds, shampoos, or treats in the same counter slip.',
+                title: 'Guardian waivers, vaccine boosters & pet retail',
+                detail: 'Capture authorized drop-off consent, track booster due dates with 1-by-1 SMS and Messenger/Viber reminders, and ring up pet meds or treats on the same slip.',
             },
         ],
         paymentFocus: 'Cash, GCash, and itemized multi-service visit totals',
         painPoints: [
             {
                 problem:
-                    'Critical pet handling warnings are forgotten between busy grooming and vet shifts.',
+                    'Pet owners message on Messenger and Viber asking for open grooming or checkup slots all day.',
                 resolution:
-                    'Pin temperament and handling notes across profiles, check-ins, appointments, and care records.',
+                    'Send your /book/{slug} link so owners pick a duration and preferred slot on their phone—email optional, shared household numbers allowed.',
             },
             {
                 problem:
-                    'Household members sharing one mobile number trigger duplicate-contact errors.',
+                    'Critical pet handling warnings are forgotten between busy grooming and vet shifts.',
                 resolution:
-                    'Folix allows shared household contact numbers while supporting authorized representative drop-off consent.',
+                    'Pin temperament and handling notes across profiles, check-ins, appointments, and care records.',
             },
             {
                 problem:
@@ -393,8 +392,8 @@ export const verticals: VerticalProfile[] = [
                 },
                 {
                     primary: 'Bruno (Aspin) · Anti-rabies booster',
-                    secondary: 'Drop-off waiver signed by authorized guardian',
-                    status: 'Completed',
+                    secondary: 'Booked online via Viber · FLX-2612-V3B8',
+                    status: 'Confirmed',
                     tone: 'emerald',
                 },
                 {
@@ -413,7 +412,7 @@ export const verticals: VerticalProfile[] = [
         shortName: 'Optical',
         seoTitle: 'Optical Clinic & Eyewear Software PH | Folix Desk',
         seoDescription:
-            'Front-desk software for Philippine optical shops: exam records, frame & lens retail inventory, split cash/GCash counter checkout, and SC/PWD receipts.',
+            'Front-desk software for Philippine optical shops: online eye-exam booking, refraction records, frame & lens inventory, split checkout & SC/PWD slips.',
         presetBadge: 'Configurable Clinic Workspace',
         terminologyPreview: {
             organization: 'Clinic',
@@ -421,7 +420,7 @@ export const verticals: VerticalProfile[] = [
             record: 'Consultation',
         },
         summary:
-            'Record eye exam and refraction findings in structured service records while separating frame/lens deposits from pickup balances and HMO billing.',
+            'Let patients book eye exams and lens consults online inside your clinic hours, log structured refraction findings, and separate frame/lens deposits from pickup balances and HMO billing.',
         setupPreset: {
             name: 'Optical Clinic Setup',
             catalogSample: [
@@ -433,31 +432,31 @@ export const verticals: VerticalProfile[] = [
         },
         dailyWorkflows: [
             {
-                title: 'Structured eye exam & refraction notes',
-                detail: 'Document visual acuity, prescription measurements, and frame or lens notes in searchable consultation records with edit history.',
+                title: 'Eye exams, refraction records & overlap checks',
+                detail: 'Document visual acuity, prescription measurements, and frame or lens notes in searchable consultation records while live overlap warnings protect exam room schedules.',
             },
             {
-                title: 'Multi-payment deposits & pickup balances',
-                detail: 'Link a 50% downpayment and final pickup payment to the same service record so front-desk staff see the exact remaining balance.',
+                title: 'Shareable online booking for eye exams & consults',
+                detail: 'Publish /book/{slug} on Facebook and SMS replies so patients reserve exam windows strictly inside clinic hours and lunch breaks—with FLX- reference codes and Google Calendar / .ics handoff.',
             },
             {
-                title: 'HMO receivables, lens care retail & order slips',
-                detail: 'Separate unpaid corporate/HMO benefits from daily cash, sell lens solutions and eyewear accessories at checkout, and print crisp A5 or 58mm/80mm Order / Acknowledgment Slips.',
+                title: 'Deposits, HMO receivables & lens care retail',
+                detail: 'Attach 50% downpayments and pickup balances to the same record, separate corporate/HMO benefits, sell lens solutions at checkout, and print crisp A5 or 58mm/80mm Order Slips.',
             },
         ],
         paymentFocus: 'Deposits, balance pickups, GCash, Card, and HMO billing',
         painPoints: [
             {
                 problem:
-                    'Frame/lens downpayments and pickup balances get lost across separate receipt stubs.',
+                    'Walk-in frame shoppers and scheduled refraction exams compete for the same exam room.',
                 resolution:
-                    'Attach multiple partial payments to a single consultation record with automatic remaining-balance tracking.',
+                    'Let patients reserve eye-exam slots via /book/{slug} respecting lunch breaks and buffers, with instant FLX- confirmations.',
             },
             {
                 problem:
-                    'Corporate optical benefits and HMO vouchers inflate daily retail cash reports.',
+                    'Frame/lens downpayments and pickup balances get lost across separate receipt stubs.',
                 resolution:
-                    'Separate third-party receivables from confirmed Cash, GCash, and Card collections automatically.',
+                    'Attach multiple partial payments to a single consultation record with automatic remaining-balance tracking.',
             },
             {
                 problem:
@@ -469,10 +468,16 @@ export const verticals: VerticalProfile[] = [
         preview: {
             urlPath: 'app.folixdesk.com/workspace/payments',
             workspaceTitle: 'Clearview Optical Desk',
-            badge: 'Partial Payments',
+            badge: 'Exam Booking + Deposits',
             highlightBanner:
                 'Remaining balance auto-calculated across linked deposit & pickup entries',
             items: [
+                {
+                    primary: 'Eye exam · booked via SMS (?src=sms)',
+                    secondary: 'FLX-2612-OP51 · Google Calendar & .ics ready',
+                    status: 'Confirmed',
+                    tone: 'emerald',
+                },
                 {
                     primary: 'Refraction + progressive lens order',
                     secondary: 'Total ₱4,800.00 · Deposit ₱2,400.00 confirmed',
@@ -485,12 +490,6 @@ export const verticals: VerticalProfile[] = [
                     status: 'Pending Claim',
                     tone: 'sky',
                 },
-                {
-                    primary: 'Pickup acknowledgment slip',
-                    secondary: 'Thermal 80mm or A5 white-sheet layout ready',
-                    status: 'Print Ready',
-                    tone: 'emerald',
-                },
             ],
         },
     },
@@ -501,7 +500,7 @@ export const verticals: VerticalProfile[] = [
         shortName: 'Service Studios',
         seoTitle: 'Clinic & Service Desk Software PH | Folix Desk',
         seoDescription:
-            'Adaptable front-desk software for Philippine clinics and appointment studios: QR intake, walk-in queues, audited PHP collections, and offline desktop sync.',
+            'Adaptable front-desk software for Philippine clinics & studios: appointments, online booking, QR intake, audited PHP collections & offline desktop.',
         presetBadge: 'Industry-Agnostic Core',
         terminologyPreview: {
             organization: 'Organization',
@@ -509,7 +508,7 @@ export const verticals: VerticalProfile[] = [
             record: 'Service Record',
         },
         summary:
-            'Adapt terminology labels, intake questionnaires, service catalogs, and team permissions to fit therapy centers, diagnostic desks, and specialty consults.',
+            'Adapt terminology labels, appointment schedules, online booking rules, intake questionnaires, and team permissions to fit therapy centers, diagnostic desks, and specialty consults.',
         setupPreset: {
             name: 'General Service Workspace',
             catalogSample: [
@@ -521,25 +520,25 @@ export const verticals: VerticalProfile[] = [
         },
         dailyWorkflows: [
             {
-                title: 'HMO & corporate receivables tracking',
-                detail: 'Track third-party payers and pending LOAs separately from confirmed daily collections, with void-and-replace auditing on every entry.',
+                title: 'Adaptable schedules, walk-ins & custom terminology',
+                detail: 'Rename core labels—clients, visits, providers, and intake forms—and manage booked and walk-in queues with live amber overlap warnings across every screen.',
             },
             {
-                title: 'Customizable workspace terminology',
-                detail: 'Rename core labels—clients, visits, providers, and intake forms—so your front desk sees familiar wording across every screen.',
+                title: 'Controlled online booking with hours & capacity rules',
+                detail: 'Share /book/{slug} with channel tracking (?src=fb|ig|sms|qr), bounded max advance days, blocked holidays, symmetric buffer times, and strict no-double-booking by default (or optional concurrent slots).',
             },
             {
-                title: 'Backdated records, add-on supplies & retail checkout',
-                detail: 'Encode notes after hours with full revision history, and optionally track barcode-scanned supplies or take-home products alongside service sessions.',
+                title: 'Audited records, HMO receivables & optional retail',
+                detail: 'Track third-party payers separately from confirmed PHP collections, backdate notes with full edit history, and optionally track barcode-scanned supplies at checkout.',
             },
         ],
         paymentFocus: 'Configurable PHP payment methods and third-party payers',
         painPoints: [
             {
                 problem:
-                    'Dental-only clinic apps force awkward medical labels onto non-dental service desks.',
+                    'Dental-only clinic apps force awkward medical labels and inflexible booking rules onto non-dental desks.',
                 resolution:
-                    'Rename core labels—clients, visits, providers, and intake forms—so your whole team uses familiar wording.',
+                    'Rename core labels and configure your own hours, breaks, holidays, buffer times, and overlap rules on /book/{slug}.',
             },
             {
                 problem:
@@ -562,18 +561,18 @@ export const verticals: VerticalProfile[] = [
                 'Tenant-isolated workspace · every link, edit, and void is logged',
             items: [
                 {
+                    primary: 'Online booking · /book/kalinaw-desk',
+                    secondary:
+                        'Channel tags ?src=fb|ig|sms|qr · holidays blocked',
+                    status: 'Live',
+                    tone: 'emerald',
+                },
+                {
                     primary: 'Third-party receivables queue',
                     secondary:
                         'Pending HMO & corporate claims separated by payer',
                     status: 'Tracked',
                     tone: 'amber',
-                },
-                {
-                    primary: 'Custom terminology mapped',
-                    secondary:
-                        'Client · Consultation · Provider · Organization',
-                    status: 'Configured',
-                    tone: 'emerald',
                 },
                 {
                     primary: 'Organization activity log',
