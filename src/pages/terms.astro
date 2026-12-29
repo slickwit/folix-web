@@ -2,7 +2,8 @@
 import { siteConfig } from '../config/site';
 import BaseLayout from '../layouts/base-layout.astro';
 
-const effectiveDate = '[EFFECTIVE DATE — UPDATE BEFORE LAUNCH]';
+const effectiveDate = 'December 29, 2026';
+const contactEmail = siteConfig.ownerEmail;
 ---
 
 <BaseLayout
@@ -24,25 +25,45 @@ const effectiveDate = '[EFFECTIVE DATE — UPDATE BEFORE LAUNCH]';
         </header>
 
         <section
-            aria-label="Company and legal entity details placeholder"
-            class="mt-8 rounded-xl border border-amber-500/35 bg-amber-500/10 p-5 text-sm text-amber-100"
+            aria-label="Operator and support contact details"
+            class="mt-8 rounded-xl border border-emerald-500/25 bg-slate-900/80 p-5 text-sm text-slate-300"
         >
-            <p class="font-semibold text-amber-300">
-                [COMPANY / LEGAL ENTITY DETAILS]
-            </p>
-            <p class="mt-2 leading-relaxed">
-                Replace all bracketed placeholders with your finalized corporate
-                and tax registration details before commercial launch:
-            </p>
-            <ul class="mt-3 list-disc space-y-1 pl-5 text-xs text-amber-100/90">
-                <li>[LEGAL ENTITY NAME]</li>
-                <li>[SEC / DTI REGISTRATION NUMBER]</li>
-                <li>[REGISTERED OFFICE ADDRESS, PHILIPPINES]</li>
-                <li>
-                    [BILLING &amp; SUPPORT CONTACT — e.g.{' '}
-                    {siteConfig.contact.supportEmail}]
-                </li>
-            </ul>
+            <h2 class="text-sm font-semibold text-emerald-300">
+                Operator &amp; Support Contact
+            </h2>
+            <dl class="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2">
+                <div>
+                    <dt class="text-xs font-medium text-slate-400">Operator</dt>
+                    <dd class="mt-0.5 text-slate-100">
+                        Kenneth Ryan Dy (Independent Software Developer)
+                    </dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-medium text-slate-400">Service</dt>
+                    <dd class="mt-0.5 text-slate-100">
+                        Folix Desk (https://folixdesk.com)
+                    </dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-medium text-slate-400">Location</dt>
+                    <dd class="mt-0.5 text-slate-100">
+                        Davao City, Philippines
+                    </dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-medium text-slate-400">
+                        Billing &amp; Support Contact
+                    </dt>
+                    <dd class="mt-0.5">
+                        <a
+                            href={`mailto:${contactEmail}`}
+                            class="font-medium text-emerald-400 hover:text-emerald-300"
+                        >
+                            {contactEmail}
+                        </a>
+                    </dd>
+                </div>
+            </dl>
         </section>
 
         <div class="mt-10 space-y-8 text-sm leading-relaxed text-slate-300">
@@ -51,12 +72,12 @@ const effectiveDate = '[EFFECTIVE DATE — UPDATE BEFORE LAUNCH]';
                     1. Service Scope &amp; Free Trial
                 </h2>
                 <p>
-                    {siteConfig.name} provides a multi-tenant service operations
-                    software-as-a-service (SaaS) platform. New organizations may
-                    evaluate the platform under a {siteConfig.trialDays}-day
-                    free trial. After the trial, the all-inclusive subscription
-                    is ₱999 per month per location, as displayed on the
-                    marketing site.
+                    {siteConfig.seoName} provides a multi-tenant service
+                    operations software-as-a-service (SaaS) platform. New
+                    organizations may evaluate the platform under a{' '}
+                    {siteConfig.trialDays}-day free trial. After the trial, the
+                    all-inclusive subscription is ₱999 per month per location,
+                    as displayed on the marketing site.
                 </p>
             </section>
 
@@ -135,7 +156,7 @@ const effectiveDate = '[EFFECTIVE DATE — UPDATE BEFORE LAUNCH]';
                 <p>
                     To the maximum extent permitted by law,{' '}
                     <strong class="font-medium text-slate-100">
-                        [LEGAL ENTITY NAME]
+                        Kenneth Ryan Dy (operating Folix Desk)
                     </strong>{' '}
                     shall not be liable for indirect or consequential losses
                     arising from clinical decisions, tax filing errors, or

@@ -11,8 +11,9 @@ const rawTurnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as
 const trimTrailingSlash = (url: string): string => url.replace(/\/+$/, '');
 
 export const domain = rawSiteDomain?.trim() || 'folixdesk.com';
-export const supportEmail = rawSupportEmail?.trim() || `support@${domain}`;
-export const helloEmail = rawHelloEmail?.trim() || `hello@${domain}`;
+export const supportEmail =
+    rawSupportEmail?.trim() || `kennethryandy@${domain}`;
+export const helloEmail = rawHelloEmail?.trim() || `kennethryandy@${domain}`;
 
 export const siteUrl = trimTrailingSlash(
     rawSiteUrl?.trim() ||
