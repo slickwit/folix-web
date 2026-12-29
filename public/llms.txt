@@ -1,0 +1,36 @@
+# Folix Desk
+
+> Front-desk and counter operations software for Philippine clinics, salons, spas, veterinary shops, optical stores, and appointment-based service businesses.
+
+- Website: https://folixdesk.com
+- Web App: https://app.folixdesk.com
+- Contact: kennethryandy@folixdesk.com
+- Pricing: 30-day free trial, then PHP 999/month per location (cancel anytime)
+- Supported Regions & Currency: Philippines (PHP, Asia/Manila)
+
+## Core Capabilities
+
+- QR Studio & versioned digital intake forms with RA 10173 Data Privacy consent
+- Scheduled appointments, walk-in queue management, and follow-up reminders
+- Audited PHP collections separating confirmed Cash/GCash/Card from pending HMO claims
+- Automatic Senior Citizen (RA 9994) & PWD (RA 10754) 20% discount and 12% VAT-exemption billing
+- Printable light-mode Payment Acknowledgment Receipts (A5, Thermal 80mm, Thermal 58mm)
+- Optional included modules: Dental FDI charting and HMO / third-party payer receivables
+- Optional Pro add-ons: Retail Inventory & Stock Ledger, Counter Checkout, Offline Desktop Terminal (Windows & macOS)
+
+## Key Pages
+
+- [Home](https://folixdesk.com/): Product overview, modular pricing, interactive previews, and FAQs
+- [SC & PWD Discount Calculator](https://folixdesk.com/tools/sc-pwd-discount-calculator): Free interactive Philippine VAT & Non-VAT SC/PWD receipt calculator with worked examples
+- [Salons & Spas](https://folixdesk.com/for/salons-spas)
+- [Aesthetic & Derma Clinics](https://folixdesk.com/for/aesthetic-derma)
+- [Dental Clinics](https://folixdesk.com/for/dental)
+- [Veterinary & Pet Care](https://folixdesk.com/for/veterinary)
+- [Optical Clinics](https://folixdesk.com/for/optical)
+- [Service Studios & General Practices](https://folixdesk.com/for/general-practices)
+- [Privacy Policy](https://folixdesk.com/privacy)
+- [Terms of Service](https://folixdesk.com/terms)
+
+## Important Compliance Note
+
+Folix Desk generates supplementary Payment Acknowledgment Receipts and Order Slips only (`"THIS DOCUMENT IS NOT VALID FOR CLAIM OF INPUT TAX."`), not official BIR-accredited POS Sales or Service Invoices.

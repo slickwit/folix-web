@@ -342,7 +342,7 @@ export default function VerticalTabs({ verticals }: VerticalTabsProps) {
                                                 activeVertical.preview
                                                     .screenshotSrc
                                             }
-                                            alt={`${activeVertical.name} workspace preview in Folix`}
+                                            alt={`${activeVertical.name} workspace preview in Folix Desk`}
                                             width={960}
                                             height={640}
                                             loading="lazy"
