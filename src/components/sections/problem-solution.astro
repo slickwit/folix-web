@@ -12,7 +12,28 @@ interface WorkflowComparison {
 
 const comparisons: WorkflowComparison[] = [
     {
-        area: 'Client intake & RA 10173 consent',
+        area: '1 · Appointments & walk-in traffic',
+        bottleneckTitle:
+            'Booked appointments colliding with walk-in rush hours',
+        bottleneckDetail:
+            'Staff juggle a paper logbook alongside Viber and SMS messages, making it unclear who is waiting in the lobby, in the chair, or accidentally double-booked.',
+        solutionTitle: 'Unified daily queue with live overlap warnings',
+        solutionDetail:
+            'Track Scheduled, Checked In, In Progress, Completed, and No-Show visits in one live desk view, with provider assignments, catalog durations, and a non-blocking amber overlap warning card whenever a manual slot touches an existing booking or pending online request.',
+    },
+    {
+        area: '2 · Online Booking for Facebook, Messenger, IG & SMS',
+        bottleneckTitle:
+            'Endless "available po ba?" chat threads just to confirm one slot',
+        bottleneckDetail:
+            'Reception replies back and forth on Messenger, Viber, and texts checking open times by hand—often missing lunch breaks or accidentally booking two clients into the same slot.',
+        solutionTitle:
+            'Shareable /book/{slug} link with zero double-booking by default',
+        solutionDetail:
+            'Post one mobile-first link on your Facebook Page "Book Now" button, IG bio, or Messenger reply (or print a "Book Online" QR desk card). Clients pick a service and date on a 7-column month calendar with no app download—phone-only works. Approve via Request-to-Book with 1-click SMS/Messenger/Viber replies, or use Instant Confirm.',
+    },
+    {
+        area: '3 · Client intake & RA 10173 consent',
         bottleneckTitle:
             'Paper clipboards, re-encoded handwriting, and broken QR posters',
         bottleneckDetail:
@@ -23,18 +44,7 @@ const comparisons: WorkflowComparison[] = [
             'Clients scan once on their phone to share allergy or sensitivity notes and sign RA 10173 consent directly. Draft updates publish to the exact same QR link while preserving the original wording on past submissions.',
     },
     {
-        area: 'Reception flow & walk-in traffic',
-        bottleneckTitle:
-            'Booked appointments colliding with walk-in rush hours',
-        bottleneckDetail:
-            'Staff juggle a paper logbook alongside Viber and SMS messages, making it unclear who is waiting in the lobby, in the chair, or overdue for follow-up.',
-        solutionTitle:
-            'Unified daily queue for scheduled bookings and walk-ins',
-        solutionDetail:
-            'Track Scheduled, Checked In, In Progress, Completed, and No-Show visits in one live desk view, with provider assignment and service catalog durations prefilled.',
-    },
-    {
-        area: 'Daily PHP collections & split billing',
+        area: '4 · Daily PHP collections & split billing',
         bottleneckTitle:
             'GCash screenshots, split payments, and claims mixed into one spreadsheet',
         bottleneckDetail:
@@ -45,7 +55,7 @@ const comparisons: WorkflowComparison[] = [
             'Confirmed Cash, GCash/QRPh, Card, and split tenders determine your received total, while pending transfers and optional HMO or corporate accounts stay separate. Mistakes are voided with a recorded reason—never deleted.',
     },
     {
-        area: 'Service records & multi-industry presets',
+        area: '5 · Service records & multi-industry presets',
         bottleneckTitle:
             'Generic notes that ignore business terminology or edit history',
         bottleneckDetail:
@@ -68,7 +78,7 @@ const comparisons: WorkflowComparison[] = [
             id="problem-solution-heading"
             eyebrow="Front-desk reality vs. structured operations"
             title="Built around what slows down Philippine service front desks"
-            description="Many appointment tools assume every client books online and pays by credit card. Folix supports walk-in arrivals, counter QR intake, GCash transfers, and optional third-party payer tracking."
+            description="Folix handles both walk-in arrivals and Philippine-friendly online booking (no app download, phone-only works)—plus counter QR intake, GCash transfers, and optional third-party payer tracking."
         />
 
         <div class="mt-10 space-y-4 sm:mt-12">

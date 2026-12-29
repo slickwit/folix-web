@@ -18,6 +18,32 @@ export interface CoreFeature {
 
 export const coreFeatures: CoreFeature[] = [
     {
+        id: 'queue-appointments',
+        kicker: 'Appointments & Walk-Ins',
+        title: 'One live desk board for booked slots, walk-ins & overlap warnings',
+        description:
+            'Philippine service desks rarely run on appointments alone. Manage scheduled bookings right beside walk-in traffic from check-in to checkout—with live amber overlap warnings when adding manual slots.',
+        icon: 'calendar-clock',
+        highlights: [
+            'Clear status progression: Scheduled, Checked In, In Progress, Completed, No-Show',
+            'Live overlap warning card checks active appointments and pending online requests',
+            'Prefill durations and base rates directly from your service catalog',
+        ],
+    },
+    {
+        id: 'online-booking',
+        kicker: 'Online Booking (/book/{slug})',
+        title: 'Shareable mobile booking link for Facebook, IG, Messenger & SMS',
+        description:
+            'Let clients pick a service and open slot on a bounded 7-column month calendar without downloading an app. Choose Request-to-Book or Instant Confirm with strict no-double-booking by default.',
+        icon: 'qr-code',
+        highlights: [
+            '3-step mobile flow (Service -> Date & Time -> Details) with phone-only option',
+            'FLX- reference code, Google Calendar + .ics download & optional QR Intake handoff',
+            '1-click SMS/Messenger/Viber replies, channel tags (?src=fb|ig|sms|qr) & "Book Online" QR card',
+        ],
+    },
+    {
         id: 'qr-intake',
         kicker: 'QR Studio & Digital Consent',
         title: 'Counter QR intake that never breaks your printed standee',
@@ -28,19 +54,6 @@ export const coreFeatures: CoreFeature[] = [
             'Preserves the exact questions and consent wording shown on every submission',
             'Supports adult clients or authorized representative signers (parents/guardians)',
             'Audited staff linking to client profiles without altering original answers',
-        ],
-    },
-    {
-        id: 'queue-appointments',
-        kicker: 'Appointments & Walk-Ins',
-        title: 'One live desk board for booked slots and walk-in arrivals',
-        description:
-            'Philippine clinics rarely run on appointments alone. Manage scheduled bookings right beside walk-in traffic from check-in to chair time and checkout.',
-        icon: 'calendar-clock',
-        highlights: [
-            'Clear status progression: Scheduled, Checked In, In Progress, Completed, No-Show',
-            'Assign dentists, doctors, therapists, or stylists per visit',
-            'Prefill durations and base rates directly from your service catalog',
         ],
     },
     {

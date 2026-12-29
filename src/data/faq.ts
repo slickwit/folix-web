@@ -6,6 +6,12 @@ export interface FaqItem {
 
 export const faqItems: FaqItem[] = [
     {
+        id: 'online-booking',
+        question:
+            'Does Folix Desk include online booking for Facebook and Messenger?',
+        answer: 'Yes. Every workspace includes a shareable mobile booking link (app.folixdesk.com/book/your-slug) you can add to your Facebook Page "Book Now" button, Instagram bio, Messenger, Viber, or SMS replies—plus a printable "Book Online" QR desk card in QR Studio. Clients pick a service and date on a 7-column month calendar without downloading an app (phone-only works, email is optional). Choose Request to Book (approve from your Pending queue with 1-click SMS/Messenger/Viber reply snippets) or Instant Confirm, with strict no-double-booking on by default.',
+    },
+    {
         id: 'qr-updates',
         question:
             'If we update our intake questions, do we have to reprint our counter QR standee?',

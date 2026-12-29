@@ -1,5 +1,5 @@
 ---
-import { QrCode, Wallet } from 'lucide-react';
+import { CalendarCheck2, Wallet } from 'lucide-react';
 import { siteConfig } from '../../config/site';
 import HeroWorkspacePreview from '../interactive/hero-workspace-preview';
 import CtaButton from '../ui/cta-button.astro';
@@ -36,18 +36,18 @@ import CtaButton from '../ui/cta-button.astro';
                     class="folix-hero-enter mt-5 text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]"
                     style="--hero-delay: 45ms"
                 >
-                    Reception, signed intake, and daily collections in one front
-                    desk.
+                    Appointments, online booking, and daily collections in one
+                    front desk.
                 </h1>
 
                 <p
                     class="folix-hero-enter mt-4 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
                     style="--hero-delay: 90ms"
                 >
-                    Replace paper clipboards, Viber intake photos, and
-                    end-of-day GCash guesswork. Folix keeps scheduled bookings,
-                    walk-in queues, service records, and daily collections
-                    organized across your front desk.
+                    Run daily schedules and walk-in queues alongside a shareable
+                    booking link for Facebook, Messenger, Instagram, and texts—
+                    plus QR intake and SC/PWD-ready receipts without end-of-day
+                    GCash guesswork.
                 </p>
 
                 <div
@@ -75,16 +75,18 @@ import CtaButton from '../ui/cta-button.astro';
                     style="--hero-delay: 175ms"
                 >
                     <div class="flex items-start gap-2.5">
-                        <QrCode
+                        <CalendarCheck2
                             className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
                             aria-hidden="true"
                         />
                         <div>
                             <dt class="font-medium text-slate-200">
-                                QR Studio &amp; RA 10173 consent
+                                Appointments &amp; Online Booking Link
                             </dt>
                             <dd class="mt-0.5 text-xs text-slate-400">
-                                Digital signatures on private tenant storage
+                                Shareable <code>/book</code> link for FB, IG
+                                &amp; Messenger with no double-booking by
+                                default
                             </dd>
                         </div>
                     </div>
@@ -96,10 +98,11 @@ import CtaButton from '../ui/cta-button.astro';
                         />
                         <div>
                             <dt class="font-medium text-slate-200">
-                                Cash, GCash &amp; split-tender ledger
+                                QR Intake &amp; Cash / GCash Ledger
                             </dt>
                             <dd class="mt-0.5 text-xs text-slate-400">
-                                Optional HMO claims separated from cash
+                                RA 10173 consent, SC/PWD billing &amp; optional
+                                HMO receivables
                             </dd>
                         </div>
                     </div>

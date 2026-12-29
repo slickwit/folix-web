@@ -2,11 +2,13 @@
 import {
     AlertTriangle,
     BarChart3,
+    Calendar,
     CalendarClock,
     Camera,
     CheckCircle2,
     Copy,
     FileCheck2,
+    Globe,
     Lock,
     Mail,
     MessageSquare,
@@ -20,6 +22,23 @@ import {
 } from 'lucide-react';
 import ScreenshotFrame from '../ui/screenshot-frame.astro';
 import SectionHeading from '../ui/section-heading.astro';
+
+const miniCalendarDays = [
+    { label: '27', state: 'muted' },
+    { label: '28', state: 'muted' },
+    { label: '29', state: 'selected' },
+    { label: '30', state: 'open' },
+    { label: '31', state: 'open' },
+    { label: '1', state: 'closed' },
+    { label: '2', state: 'open' },
+    { label: '3', state: 'closed' },
+    { label: '4', state: 'open' },
+    { label: '5', state: 'open' },
+    { label: '6', state: 'full' },
+    { label: '7', state: 'open' },
+    { label: '8', state: 'open' },
+    { label: '9', state: 'open' },
+] as const;
 ---
 
 <section
@@ -31,12 +50,486 @@ import SectionHeading from '../ui/section-heading.astro';
         <SectionHeading
             id="features-heading"
             eyebrow="Verified workspace capabilities"
-            title="Built for every step between check-in and closing the cash drawer"
-            description="Five connected workflows designed around real Philippine front desks—from QR intake and appointments to retail counter checkout and offline desktop sync."
+            title="Built for every step between online booking and closing the cash drawer"
+            description="Six connected workflows designed around real Philippine front desks—starting with Appointments and Online Booking, through QR intake, SC/PWD billing, retail checkout, and offline desktop sync."
         />
 
         <div class="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
-            {/* Block 1: Digital Intake, Walk-In Queue & QR Studio */}
+            {/* Block 1: Appointments, Walk-In Queue & PH-Friendly Messaging */}
+            <article
+                data-reveal
+                class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            >
+                <div class="min-w-0 space-y-5 lg:col-span-5">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+                        <CalendarClock
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                        />
+                        <span>
+                            1 · Appointments, Walk-In Queue &amp; Reminders
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                        Run booked slots and walk-ins with live overlap warnings
+                    </h3>
+
+                    <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
+                        Manage scheduled appointments, walk-in queues, and due
+                        recalls in one view. When staff create or reschedule a
+                        booking manually, a live amber overlap warning card
+                        flags any conflicting appointment or pending online
+                        request without blocking urgent walk-in overrides.
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <AlertTriangle
+                                className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Live overlap warning cards
+                                </strong>{' '}
+                                check active appointments and unlinked pending
+                                online requests as you pick date and time
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <Mail
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Email reminders &amp; 1-by-1{' '}
+                                    <code>sms:</code> deep links
+                                </strong>{' '}
+                                — opens one recipient at a time so phone numbers
+                                are never leaked in group texts
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <Copy
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    1-click Copy for Messenger / Viber
+                                </strong>{' '}
+                                so receptionists paste clean, accurate details
+                                in seconds
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="min-w-0 space-y-4 lg:col-span-7">
+                    <ScreenshotFrame
+                        title="Appointments & Follow-Up Tracker"
+                        urlPath="app.folixdesk.com/workspace/appointments"
+                        statusLabel="Booked + Walk-In"
+                    >
+                        <div class="space-y-2.5 p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                                <p class="text-sm font-semibold text-slate-100">
+                                    Today’s Schedule &amp; Overlap Guard
+                                </p>
+                                <span class="rounded border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+                                    Live Check Active
+                                </span>
+                            </div>
+
+                            <div class="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-100">
+                                <div class="flex items-start gap-2">
+                                    <AlertTriangle
+                                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400"
+                                        aria-hidden="true"
+                                    />
+                                    <div class="min-w-0 flex-1">
+                                        <p class="font-semibold">
+                                            Overlaps with 1 existing booking
+                                        </p>
+                                        <p class="mt-0.5 text-amber-200/90 tabular-nums">
+                                            Andrea Villanueva · 2:00 PM – 2:30
+                                            PM · Pending Online · FLX-2612-K8M2
+                                        </p>
+                                        <p class="mt-1 text-[11px] text-amber-200/75">
+                                            You can still save as an override,
+                                            or pick another time.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 p-3 sm:flex-row sm:items-center">
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-medium text-slate-100">
+                                        Mochi (Reyes) · Annual Vaccine Booster
+                                        Due
+                                    </p>
+                                    <p class="text-xs text-slate-400">
+                                        PawCare Vet · Booster reminder ready
+                                    </p>
+                                </div>
+                                <span class="w-fit rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+                                    Tomorrow
+                                </span>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+
+                    <ScreenshotFrame
+                        title="PH-Friendly Messaging Panel"
+                        urlPath="app.folixdesk.com/workspace/follow-ups"
+                        statusLabel="1-by-1 Privacy"
+                    >
+                        <div class="flex flex-wrap items-center gap-2 p-4">
+                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200">
+                                <Mail
+                                    className="h-3.5 w-3.5 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                                Send Email
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300">
+                                <MessageSquare
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                />
+                                1-by-1 SMS Queue (sms:)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200">
+                                <Copy
+                                    className="h-3.5 w-3.5 text-emerald-400"
+                                    aria-hidden="true"
+                                />
+                                Copy for Messenger / Viber
+                            </span>
+                        </div>
+                    </ScreenshotFrame>
+                </div>
+            </article>
+
+            {/* Block 2: Online Booking (/book/{slug}) */}
+            <article
+                id="online-booking"
+                data-reveal
+                class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            >
+                <div class="min-w-0 space-y-5 lg:order-2 lg:col-span-5">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+                        <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>2 · Online Booking (/book/&#123;slug&#125;)</span>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                        Turn Facebook &amp; Messenger inquiries into confirmed
+                        slots—no app download
+                    </h3>
+
+                    <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
+                        Share one mobile-first link (
+                        <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-emerald-300">
+                            app.folixdesk.com/book/your-slug
+                        </code>
+                        ) on your Facebook Page “Book Now” button, Instagram
+                        bio, Viber, or SMS replies—with clean Open Graph link
+                        previews and channel tags (
+                        <code class="font-mono text-xs text-slate-300">
+                            ?src=fb|ig|sms|qr
+                        </code>
+                        ).
+                    </p>
+
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    3-step mobile flow:
+                                </strong>{' '}
+                                Service (category tabs &amp; search) → bounded
+                                7-column Sun–Sat month calendar (lunch breaks,
+                                blocked dates, Morning / Afternoon / Evening
+                                slots) → Details (phone-only works, email
+                                optional)
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    No double-booking by default
+                                </strong>{' '}
+                                with symmetric buffer times, lead-time rules,
+                                and an optional multi-chair concurrency toggle (
+                                <code>max_concurrent_bookings</code>)
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    Request-to-Book or Instant Confirm
+                                </strong>{' '}
+                                — approve pending requests with 1-click SMS /
+                                Messenger / Viber reply snippets, or
+                                auto-confirm straight onto your schedule
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <Calendar
+                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                                aria-hidden="true"
+                            />
+                            <span>
+                                <strong class="font-medium text-slate-100">
+                                    FLX- reference code, Add to Calendar &amp;
+                                    QR card
+                                </strong>{' '}
+                                — Google Calendar + <code>.ics</code> download,
+                                optional pre-visit QR Intake handoff, and a
+                                printable “Book Online” desk standee in QR
+                                Studio
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                {/* Note: Replace ScreenshotFrame inner previews with live /book/{slug} captures when ready */}
+                <div class="min-w-0 space-y-4 lg:order-1 lg:col-span-7">
+                    <ScreenshotFrame
+                        title="3-Step Mobile Booking Storefront"
+                        urlPath="app.folixdesk.com/book/tala-studio"
+                        statusLabel="No App Needed"
+                    >
+                        <div class="p-4 sm:p-5">
+                            <div class="print-document-preview mx-auto rounded-xl border border-slate-200 p-4 text-slate-900 shadow-lg">
+                                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-[11px] font-bold text-white">
+                                            TS
+                                        </span>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-900">
+                                                Tala Hair &amp; Wellness Studio
+                                            </p>
+                                            <p class="text-[10px] text-emerald-700">
+                                                ● Open today · 9:00 AM – 6:00 PM
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                                        Asia/Manila
+                                    </span>
+                                </div>
+
+                                <div class="mt-3 flex items-center justify-between gap-1 text-[10px] font-medium text-slate-500">
+                                    <span class="inline-flex items-center gap-1 text-emerald-700">
+                                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-[9px] text-white">
+                                            ✓
+                                        </span>
+                                        Service
+                                    </span>
+                                    <span class="h-px flex-1 bg-slate-200" />
+                                    <span class="inline-flex items-center gap-1 text-slate-900">
+                                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-[9px] text-white">
+                                            2
+                                        </span>
+                                        Date &amp; Time
+                                    </span>
+                                    <span class="h-px flex-1 bg-slate-200" />
+                                    <span class="inline-flex items-center gap-1">
+                                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-[9px] text-slate-600">
+                                            3
+                                        </span>
+                                        Details
+                                    </span>
+                                </div>
+
+                                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-12">
+                                    <div class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 sm:col-span-7">
+                                        <div class="mb-2 flex items-center justify-between text-[11px] font-semibold text-slate-800">
+                                            <span>Dec 2026 – Jan 2027</span>
+                                            <span class="text-[10px] font-normal text-slate-500">
+                                                Bounded by max days
+                                            </span>
+                                        </div>
+                                        <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-semibold text-slate-400">
+                                            <span>SUN</span>
+                                            <span>MON</span>
+                                            <span>TUE</span>
+                                            <span>WED</span>
+                                            <span>THU</span>
+                                            <span>FRI</span>
+                                            <span>SAT</span>
+                                        </div>
+                                        <div class="mt-1 grid grid-cols-7 gap-1 text-center text-[10px] tabular-nums">
+                                            {miniCalendarDays.map((day) => (
+                                                <span
+                                                    class:list={[
+                                                        'flex flex-col items-center justify-center rounded-md py-1 font-medium',
+                                                        day.state ===
+                                                            'selected' &&
+                                                            'bg-emerald-600 font-semibold text-white',
+                                                        day.state === 'open' &&
+                                                            'bg-white text-slate-800 ring-1 ring-slate-200',
+                                                        day.state === 'full' &&
+                                                            'bg-amber-50 text-amber-700 ring-1 ring-amber-200',
+                                                        day.state ===
+                                                            'closed' &&
+                                                            'text-slate-300 line-through',
+                                                        day.state === 'muted' &&
+                                                            'text-slate-300',
+                                                    ]}
+                                                >
+                                                    {day.label}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <div class="mt-2 flex flex-wrap items-center gap-2 text-[9px] text-slate-500">
+                                            <span>
+                                                <span class="text-emerald-600">
+                                                    ●
+                                                </span>{' '}
+                                                Open
+                                            </span>
+                                            <span>
+                                                <span class="text-amber-500">
+                                                    ●
+                                                </span>{' '}
+                                                Full
+                                            </span>
+                                            <span class="line-through">
+                                                Closed
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-2 sm:col-span-5">
+                                        <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                                            Morning
+                                        </p>
+                                        <div class="grid grid-cols-2 gap-1.5 text-center text-[10px] font-medium tabular-nums">
+                                            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-slate-700">
+                                                9:30 AM
+                                            </span>
+                                            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-slate-700">
+                                                10:30 AM
+                                            </span>
+                                        </div>
+                                        <p class="pt-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                                            Afternoon
+                                        </p>
+                                        <div class="grid grid-cols-2 gap-1.5 text-center text-[10px] font-medium tabular-nums">
+                                            <span class="rounded-md border border-emerald-600 bg-emerald-50 px-2 py-1 font-semibold text-emerald-800">
+                                                2:00 PM
+                                            </span>
+                                            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-slate-700">
+                                                3:30 PM
+                                            </span>
+                                        </div>
+                                        <p class="pt-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                                            Evening
+                                        </p>
+                                        <div class="grid grid-cols-2 gap-1.5 text-center text-[10px] font-medium tabular-nums">
+                                            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-slate-700">
+                                                5:00 PM
+                                            </span>
+                                            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-slate-700">
+                                                5:30 PM
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+
+                    <ScreenshotFrame
+                        title="Confirmation Card, Reply Kit & Book Online QR"
+                        urlPath="app.folixdesk.com/workspace/online-booking"
+                        statusLabel="Request or Instant"
+                    >
+                        <div class="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
+                            <div class="print-document-preview rounded-lg border border-slate-200 p-3 text-slate-900">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                                        Confirmed
+                                    </span>
+                                    <span class="font-mono text-[10px] font-semibold text-slate-700">
+                                        FLX-2612-K8M2
+                                    </span>
+                                </div>
+                                <p class="mt-2 text-xs font-semibold text-slate-900">
+                                    Haircut &amp; Styling · 45 min
+                                </p>
+                                <p class="mt-0.5 text-[10px] text-slate-600 tabular-nums">
+                                    Tue, Dec 29 · 2:00 PM – 2:45 PM
+                                </p>
+                                <div class="mt-2.5 flex flex-wrap gap-1.5 text-[9px] font-medium">
+                                    <span class="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-slate-700">
+                                        Google Calendar
+                                    </span>
+                                    <span class="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-slate-700">
+                                        .ics Download
+                                    </span>
+                                    <span class="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-emerald-800">
+                                        Pre-Visit Intake
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/90 p-3 text-xs">
+                                <div>
+                                    <p class="font-semibold text-slate-100">
+                                        1-Click Front-Desk Reply Kit
+                                    </p>
+                                    <p class="mt-1 text-[11px] text-slate-400">
+                                        Copy pre-filled confirmations,
+                                        reschedules, or channel-tagged links (
+                                        <code class="font-mono text-emerald-300">
+                                            ?src=fb
+                                        </code>
+                                        ).
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 text-[10px]">
+                                    <span class="inline-flex items-center gap-1 rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-1 font-medium text-emerald-300">
+                                        <Copy
+                                            className="h-3 w-3"
+                                            aria-hidden="true"
+                                        />
+                                        SMS / Messenger / Viber
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-1 font-medium text-slate-200">
+                                        <QrCode
+                                            className="h-3 w-3 text-emerald-400"
+                                            aria-hidden="true"
+                                        />
+                                        “Book Online” QR Card
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </ScreenshotFrame>
+                </div>
+            </article>
+
+            {/* Block 3: Digital Intake, Walk-In Queue & QR Studio */}
             <article
                 data-reveal
                 class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
@@ -45,7 +538,7 @@ import SectionHeading from '../ui/section-heading.astro';
                     <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
                         <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>
-                            Digital Intake, Walk-In Queue &amp; QR Studio
+                            3 · Digital Intake, Walk-In Queue &amp; QR Studio
                         </span>
                     </div>
 
@@ -90,7 +583,8 @@ import SectionHeading from '../ui/section-heading.astro';
                             />
                             <span>
                                 QR Studio prints crisp A6, A5, and A4 standees
-                                for intake forms, Wi-Fi, or QRPh/GCash payments
+                                for <strong>Book Online</strong>, intake forms,
+                                Wi-Fi, or QRPh/GCash payments
                             </span>
                         </li>
                     </ul>
@@ -98,11 +592,6 @@ import SectionHeading from '../ui/section-heading.astro';
 
                 <div class="min-w-0 space-y-4 lg:col-span-7">
                     <ScreenshotFrame
-                        src="/images/screenshots/intake-mobile-form.webp"
-                        width={960}
-                        height={640}
-                        loading="lazy"
-                        alt="Mobile client intake form with allergy screening, RA 10173 consent text, and digital signature pad."
                         title="Mobile Intake & Consent Form"
                         urlPath="app.folixdesk.com/intake/01j9x..."
                         statusLabel="Versioned QR"
@@ -157,11 +646,6 @@ import SectionHeading from '../ui/section-heading.astro';
 
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <ScreenshotFrame
-                            src="/images/screenshots/walk-in-queue-link.webp"
-                            width={960}
-                            height={640}
-                            loading="lazy"
-                            alt="Front-desk walk-in queue showing unlinked intake submissions ready to be matched to an existing or new client profile."
                             title="Walk-In Queue Linking"
                             urlPath="app.folixdesk.com/workspace/check-ins"
                             statusLabel="Audited Link"
@@ -183,11 +667,6 @@ import SectionHeading from '../ui/section-heading.astro';
                         </ScreenshotFrame>
 
                         <ScreenshotFrame
-                            src="/images/screenshots/qr-studio-desk-card.webp"
-                            width={960}
-                            height={640}
-                            loading="lazy"
-                            alt="Printable light-mode QR Studio counter standee for walk-in intake."
                             title="QR Studio Desk Card"
                             urlPath="app.folixdesk.com/workspace/qr-studio"
                             statusLabel="A6 / A5 / A4"
@@ -199,7 +678,7 @@ import SectionHeading from '../ui/section-heading.astro';
                                         Sola Hair &amp; Wellness
                                     </p>
                                     <p class="mt-0.5 text-[10px] text-slate-600">
-                                        Scan for Client Intake &amp; Waiver
+                                        Scan for Book Online or Intake Waiver
                                     </p>
                                 </div>
                             </div>
@@ -208,190 +687,17 @@ import SectionHeading from '../ui/section-heading.astro';
                 </div>
             </article>
 
-            {/* Block 2: Appointments, Follow-Ups & PH-Friendly Messaging */}
+            {/* Block 4: PH Billing, HMO Receivables & Print-Ready Receipts */}
             <article
                 data-reveal
                 class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
             >
                 <div class="min-w-0 space-y-5 lg:order-2 lg:col-span-5">
                     <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
-                        <CalendarClock
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                        />
-                        <span>Appointments, Follow-Ups &amp; PH Messaging</span>
-                    </div>
-
-                    <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
-                        Follow up on Philippine channels without leaking phone
-                        numbers
-                    </h3>
-
-                    <p class="text-sm leading-relaxed text-slate-400 sm:text-base">
-                        Manage booked appointments and walk-in queues beside due
-                        recalls. When it is time to remind clients, reach them
-                        on the channels Filipinos actually read—without risky
-                        group text blasts or expensive SMS gateways.
-                    </p>
-
-                    <ul class="space-y-3 text-sm text-slate-300">
-                        <li class="flex items-start gap-2.5">
-                            <Mail
-                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                                aria-hidden="true"
-                            />
-                            <span>
-                                <strong class="font-medium text-slate-100">
-                                    Email reminders
-                                </strong>{' '}
-                                ready to send directly from appointment and
-                                follow-up rows
-                            </span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <MessageSquare
-                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                                aria-hidden="true"
-                            />
-                            <span>
-                                <strong class="font-medium text-slate-100">
-                                    Privacy-safe 1-by-1 <code>sms:</code>{' '}
-                                    deep-link queue
-                                </strong>{' '}
-                                — opens one recipient at a time, never group
-                                texts that expose other clients’ mobile numbers
-                            </span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <Copy
-                                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                                aria-hidden="true"
-                            />
-                            <span>
-                                <strong class="font-medium text-slate-100">
-                                    1-click Copy for Messenger / Viber
-                                </strong>{' '}
-                                so receptionists paste clean, accurate details
-                                in seconds
-                            </span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="min-w-0 space-y-4 lg:order-1 lg:col-span-7">
-                    <ScreenshotFrame
-                        src="/images/screenshots/appointments-followup-tracker.webp"
-                        width={960}
-                        height={640}
-                        loading="lazy"
-                        alt="Appointments board and recall follow-up tracker displaying due dates, assigned providers, and visit statuses."
-                        title="Appointments & Follow-Up Tracker"
-                        urlPath="app.folixdesk.com/workspace/follow-ups"
-                        statusLabel="Booked + Walk-In"
-                    >
-                        <div class="space-y-2.5 p-4 sm:p-5">
-                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-                                <p class="text-sm font-semibold text-slate-100">
-                                    Upcoming Follow-Ups &amp; Recalls
-                                </p>
-                                <span class="rounded border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">
-                                    3 Due This Week
-                                </span>
-                            </div>
-
-                            <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 p-3 sm:flex-row sm:items-center">
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-medium text-slate-100">
-                                        Andrea Villanueva · Balayage &amp;
-                                        Keratin Touch-Up
-                                    </p>
-                                    <p class="text-xs text-slate-400">
-                                        Stylist: Bea · 6-week maintenance recall
-                                    </p>
-                                </div>
-                                <span class="w-fit rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                                    Due Today
-                                </span>
-                            </div>
-
-                            <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 p-3 sm:flex-row sm:items-center">
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-medium text-slate-100">
-                                        Mochi (Reyes) · Annual Vaccine Booster
-                                        Due
-                                    </p>
-                                    <p class="text-xs text-slate-400">
-                                        PawCare Vet · Booster reminder ready
-                                    </p>
-                                </div>
-                                <span class="w-fit rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
-                                    Tomorrow
-                                </span>
-                            </div>
-
-                            <div class="flex flex-col justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 p-3 sm:flex-row sm:items-center">
-                                <div class="min-w-0">
-                                    <p class="truncate text-sm font-medium text-slate-100">
-                                        Sophia Tan · HydraFacial Maintenance
-                                        Follow-Up
-                                    </p>
-                                    <p class="text-xs text-slate-400">
-                                        Lumina Skin Studio · 4-week skin cycle
-                                    </p>
-                                </div>
-                                <span class="w-fit rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                                    In 3 Days
-                                </span>
-                            </div>
-                        </div>
-                    </ScreenshotFrame>
-
-                    <ScreenshotFrame
-                        src="/images/screenshots/ph-messaging-panel.webp"
-                        width={960}
-                        height={640}
-                        loading="lazy"
-                        alt="Philippine-friendly reminder panel with Email, 1-by-1 SMS deep-link queue, and 1-click Copy for Messenger or Viber."
-                        title="PH-Friendly Messaging Panel"
-                        urlPath="app.folixdesk.com/workspace/appointments"
-                        statusLabel="1-by-1 Privacy"
-                    >
-                        <div class="flex flex-wrap items-center gap-2 p-4">
-                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200">
-                                <Mail
-                                    className="h-3.5 w-3.5 text-emerald-400"
-                                    aria-hidden="true"
-                                />
-                                Send Email
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300">
-                                <MessageSquare
-                                    className="h-3.5 w-3.5"
-                                    aria-hidden="true"
-                                />
-                                1-by-1 SMS Queue (sms:)
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200">
-                                <Copy
-                                    className="h-3.5 w-3.5 text-emerald-400"
-                                    aria-hidden="true"
-                                />
-                                Copy for Messenger / Viber
-                            </span>
-                        </div>
-                    </ScreenshotFrame>
-                </div>
-            </article>
-
-            {/* Block 3: PH Billing, HMO Receivables & Print-Ready Receipts */}
-            <article
-                data-reveal
-                class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
-            >
-                <div class="min-w-0 space-y-5 lg:col-span-5">
-                    <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
                         <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>PH Billing, HMO Receivables &amp; Prints</span>
+                        <span>
+                            4 · PH Billing, HMO Receivables &amp; Prints
+                        </span>
                     </div>
 
                     <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
@@ -443,13 +749,8 @@ import SectionHeading from '../ui/section-heading.astro';
                     </ul>
                 </div>
 
-                <div class="min-w-0 space-y-4 lg:col-span-7">
+                <div class="min-w-0 space-y-4 lg:order-1 lg:col-span-7">
                     <ScreenshotFrame
-                        src="/images/screenshots/billing-sc-pwd-ledger.webp"
-                        width={960}
-                        height={640}
-                        loading="lazy"
-                        alt="PHP billing ledger showing confirmed payments, SC/PWD VAT-exempt calculation, and pending HMO receivables."
                         title="PHP Billing & HMO Receivables Ledger"
                         urlPath="app.folixdesk.com/workspace/receivables"
                         statusLabel="No Silent Deletes"
@@ -481,11 +782,6 @@ import SectionHeading from '../ui/section-heading.astro';
                     </ScreenshotFrame>
 
                     <ScreenshotFrame
-                        src="/images/screenshots/receipt-print-light.webp"
-                        width={960}
-                        height={640}
-                        loading="lazy"
-                        alt="Light-mode printable Payment Acknowledgment Receipt supporting A5, Thermal 80mm, and Thermal 58mm paper sizes."
                         title="Light-Mode Receipt Printouts"
                         urlPath="app.folixdesk.com/workspace/print/receipt"
                         statusLabel="A5 · 80mm · 58mm"
@@ -525,19 +821,19 @@ import SectionHeading from '../ui/section-heading.astro';
                 </div>
             </article>
 
-            {/* Block 4: Client Safety, Private Media & Vertical Tools */}
+            {/* Block 5: Client Safety, Private Media & Vertical Tools */}
             <article
                 data-reveal
                 class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
             >
-                <div class="min-w-0 space-y-5 lg:order-2 lg:col-span-5">
+                <div class="min-w-0 space-y-5 lg:col-span-5">
                     <div class="inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
                         <ShieldCheck
                             className="h-3.5 w-3.5"
                             aria-hidden="true"
                         />
                         <span>
-                            Client Safety, Private Media &amp; Verticals
+                            5 · Client Safety, Private Media &amp; Verticals
                         </span>
                     </div>
 
@@ -596,13 +892,8 @@ import SectionHeading from '../ui/section-heading.astro';
                     </ul>
                 </div>
 
-                <div class="min-w-0 space-y-4 lg:order-1 lg:col-span-7">
+                <div class="min-w-0 space-y-4 lg:col-span-7">
                     <ScreenshotFrame
-                        src="/images/screenshots/client-profile-alerts-media.webp"
-                        width={960}
-                        height={640}
-                        loading="lazy"
-                        alt="Client profile displaying pinned safety and sensitivity alerts and private authenticated before/after session photos."
                         title="Client Alerts & Private Visit Media"
                         urlPath="app.folixdesk.com/workspace/clients/01j9..."
                         statusLabel="Private Disk"
@@ -674,18 +965,20 @@ import SectionHeading from '../ui/section-heading.astro';
                 </div>
             </article>
 
-            {/* Block 5: Retail Inventory, Counter Checkout & Offline Desktop Terminal */}
+            {/* Block 6: Retail Inventory, Counter Checkout & Offline Desktop Terminal */}
             <article
                 data-reveal
                 class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
             >
-                <div class="min-w-0 space-y-5 lg:col-span-5">
+                <div class="min-w-0 space-y-5 lg:order-2 lg:col-span-5">
                     <div class="inline-flex items-center gap-2 rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300">
                         <ShoppingBag
                             className="h-3.5 w-3.5"
                             aria-hidden="true"
                         />
-                        <span>Pro Add-Ons · Retail &amp; Offline Counter</span>
+                        <span>
+                            6 · Pro Add-Ons · Retail &amp; Offline Counter
+                        </span>
                     </div>
 
                     <h3 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
@@ -767,7 +1060,7 @@ import SectionHeading from '../ui/section-heading.astro';
                     </ul>
                 </div>
 
-                <div class="min-w-0 space-y-4 lg:col-span-7">
+                <div class="min-w-0 space-y-4 lg:order-1 lg:col-span-7">
                     <ScreenshotFrame
                         title="Retail & Margin Reporting Roll-Up"
                         urlPath="app.folixdesk.com/workspace/reports"
