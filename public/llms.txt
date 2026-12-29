@@ -1,6 +1,6 @@
 # Folix Desk
 
-> Front-desk and counter operations software for Philippine clinics, salons, spas, veterinary shops, optical stores, and appointment-based service businesses.
+> Front-desk and online booking software for Philippine appointment and service businesses (salons, spas, optical shops, dental, aesthetic/derma, veterinary, and general practices).
 
 - Website: https://folixdesk.com
 - Web App: https://app.folixdesk.com
@@ -35,7 +35,7 @@
 - [Aesthetic & Derma Clinics](https://folixdesk.com/for/aesthetic-derma)
 - [Dental Clinics](https://folixdesk.com/for/dental)
 - [Veterinary & Pet Care](https://folixdesk.com/for/veterinary)
-- [Optical Clinics](https://folixdesk.com/for/optical)
+- [Optical Shops & Eyewear](https://folixdesk.com/for/optical)
 - [Service Studios & General Practices](https://folixdesk.com/for/general-practices)
 - [Privacy Policy](https://folixdesk.com/privacy)
 - [Terms of Service](https://folixdesk.com/terms)

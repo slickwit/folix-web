@@ -408,21 +408,21 @@ export const verticals: VerticalProfile[] = [
     {
         id: 'optical',
         slug: 'optical',
-        name: 'Optical Clinics',
+        name: 'Optical Shops & Eyewear',
         shortName: 'Optical',
-        seoTitle: 'Optical Clinic & Eyewear Software PH | Folix Desk',
+        seoTitle: 'Optical Shop & Eyewear Software PH | Folix Desk',
         seoDescription:
             'Front-desk software for Philippine optical shops: online eye-exam booking, refraction records, frame & lens inventory, split checkout & SC/PWD slips.',
-        presetBadge: 'Configurable Clinic Workspace',
+        presetBadge: 'Configurable Optical Workspace',
         terminologyPreview: {
-            organization: 'Clinic',
+            organization: 'Optical Shop',
             client: 'Patient',
             record: 'Consultation',
         },
         summary:
-            'Let patients book eye exams and lens consults online inside your clinic hours, log structured refraction findings, and separate frame/lens deposits from pickup balances and HMO billing.',
+            'Let patients book eye exams and lens consults online inside your store hours, log structured refraction findings, and separate frame/lens deposits from pickup balances and HMO billing.',
         setupPreset: {
-            name: 'Optical Clinic Setup',
+            name: 'Optical Shop Setup',
             catalogSample: [
                 'Eye exam & refraction · ₱500',
                 'Single-vision lens · ₱2,200',
@@ -437,7 +437,7 @@ export const verticals: VerticalProfile[] = [
             },
             {
                 title: 'Shareable online booking for eye exams & consults',
-                detail: 'Publish /book/{slug} on Facebook and SMS replies so patients reserve exam windows strictly inside clinic hours and lunch breaks—with FLX- reference codes and Google Calendar / .ics handoff.',
+                detail: 'Publish /book/{slug} on Facebook and SMS replies so patients reserve exam windows strictly inside store hours and lunch breaks—with FLX- reference codes and Google Calendar / .ics handoff.',
             },
             {
                 title: 'Deposits, HMO receivables & lens care retail',

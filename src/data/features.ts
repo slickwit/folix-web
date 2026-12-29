@@ -61,7 +61,7 @@ export const coreFeatures: CoreFeature[] = [
         kicker: 'Audited Service History',
         title: 'Structured treatment records with non-destructive revisions',
         description:
-            'Log multiple procedures in a single visit or backdate entries encoded after clinic hours. When a clinician updates a note, Folix retains the previous version and who changed it.',
+            'Log multiple services in a single visit or backdate entries encoded after business hours. When a provider updates a note, Folix retains the previous version and who changed it.',
         icon: 'clipboard-check',
         highlights: [
             'Optional Dental FDI tooth (11–48, 51–85) and surface (M, O, D, B, L, I) charting',
