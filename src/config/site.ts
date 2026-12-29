@@ -49,7 +49,7 @@ export const siteConfig = {
     tagline:
         'Front-desk & counter system for Philippine appointment and service businesses',
     description:
-        'Manage QR intake, scheduled and walk-in queues, service records, retail inventory, counter checkout slips, and offline desktop operations built for Philippine clinics, salons, spas, vet shops, optical stores, and appointment businesses.',
+        'Manage appointments, shareable online booking links for Facebook & Messenger, QR intake, service records, retail counter checkout slips, and offline desktop operations built for Philippine clinics, salons, spas, vet shops, optical stores, and appointment businesses.',
     loginUrl: `${appUrl}/login`,
     registerUrl: `${appUrl}/register`,
     trialDays: 30,

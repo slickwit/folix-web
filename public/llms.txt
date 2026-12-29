@@ -10,17 +10,26 @@
 
 ## Core Capabilities
 
-- QR Studio & versioned digital intake forms with RA 10173 Data Privacy consent
-- Scheduled appointments, walk-in queue management, and follow-up reminders
+- Scheduled appointments, walk-in queue management, follow-up reminders, and live non-blocking overlap warning cards
+- Online Booking (`/book/{slug}`) — shareable mobile-first booking link for Facebook Page "Book Now", Instagram bio, Messenger, Viber, and SMS replies
+- QR Studio (printable A6/A5/A4 cards for Book Online, Intake, Wi-Fi & QRPh/GCash) and versioned digital intake forms with RA 10173 Data Privacy consent
 - Audited PHP collections separating confirmed Cash/GCash/Card from pending HMO claims
 - Automatic Senior Citizen (RA 9994) & PWD (RA 10754) 20% discount and 12% VAT-exemption billing
 - Printable light-mode Payment Acknowledgment Receipts (A5, Thermal 80mm, Thermal 58mm)
 - Optional included modules: Dental FDI charting and HMO / third-party payer receivables
 - Optional Pro add-ons: Retail Inventory & Stock Ledger, Counter Checkout, Offline Desktop Terminal (Windows & macOS)
 
+## Online Booking
+
+- 3-step mobile flow with no app download required (phone-only works, email is optional): Service (with category tabs & search) -> bounded 7-column Sun–Sat month calendar (`max_advance_days`, lunch breaks, blocked dates, Morning/Afternoon/Evening slots) -> Details
+- Two booking modes: **Request to Book** (approve from Pending queue with 1-click SMS / Messenger / Viber reply snippets) and **Instant Confirm**
+- Strict no-double-booking by default with symmetric buffer handling and optional multi-chair concurrency toggle (`max_concurrent_bookings`)
+- Human-friendly reference code (`FLX-...`), Add to Calendar (Google Calendar + `.ics` download), optional pre-visit QR Intake form handoff
+- Printable **"Book Online"** QR desk card inside QR Studio and channel tracking tags (`?src=fb|ig|sms|viber|qr`)
+
 ## Key Pages
 
-- [Home](https://folixdesk.com/): Product overview, modular pricing, interactive previews, and FAQs
+- [Home](https://folixdesk.com/): Product overview, Online Booking preview, modular pricing, interactive demos, and FAQs
 - [SC & PWD Discount Calculator](https://folixdesk.com/tools/sc-pwd-discount-calculator): Free interactive Philippine VAT & Non-VAT SC/PWD receipt calculator with worked examples
 - [Salons & Spas](https://folixdesk.com/for/salons-spas)
 - [Aesthetic & Derma Clinics](https://folixdesk.com/for/aesthetic-derma)
