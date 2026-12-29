@@ -84,7 +84,7 @@ export const verticals: VerticalProfile[] = [
             },
             {
                 title: 'Facebook & IG online booking with multi-chair capacity',
-                detail: 'Share /book/{slug} on your Facebook Page "Book Now" button and IG bio. Toggle concurrent booking capacity for multiple chairs, set lunch breaks and lead times, and reply in 1 click on Messenger or Viber.',
+                detail: 'Share your online booking link on your Facebook Page "Book Now" button and IG bio. Toggle concurrent booking capacity for multiple chairs, set lunch breaks and lead times, and reply in 1 click on Messenger or Viber.',
             },
             {
                 title: 'Counter QR waivers, hair care retail & split totals',
@@ -97,7 +97,7 @@ export const verticals: VerticalProfile[] = [
                 problem:
                     'Weekend rush hours and endless "available pa po?" Messenger inquiries collide in one paper logbook.',
                 resolution:
-                    'Share one /book/{slug} link with multi-chair slot capacity, lunch-break rules, and 1-click Messenger/Viber replies right beside your walk-in queue.',
+                    'Share one online booking link with multi-chair slot capacity, lunch-break rules, and 1-click Messenger/Viber replies right beside your walk-in queue.',
             },
             {
                 problem:
@@ -172,7 +172,7 @@ export const verticals: VerticalProfile[] = [
             },
             {
                 title: 'Request-to-Book link with pre-visit intake handoff',
-                detail: 'Share /book/{slug} on Instagram and Facebook in Request-to-Book mode so staff review facial or laser slots first—then hand confirmed patients straight to your digital RA 10173 waiver.',
+                detail: 'Share your booking link on Instagram and Facebook in Request-to-Book mode so staff review facial or laser slots first—then hand confirmed patients straight to your digital RA 10173 waiver.',
             },
             {
                 title: 'Private visit photos, audit trail & skincare retail',
@@ -185,7 +185,7 @@ export const verticals: VerticalProfile[] = [
                 problem:
                     'IG and Messenger treatment inquiries pile up without confirming whether the room or consent form is ready.',
                 resolution:
-                    'Collect structured booking requests via /book/{slug} (Request-to-Book mode), confirm in 1 click, and link clients straight to your digital pre-visit waiver.',
+                    'Collect structured booking requests via your online booking link (Request-to-Book mode), confirm in 1 click, and link clients straight to your digital pre-visit waiver.',
             },
             {
                 problem:
@@ -261,7 +261,7 @@ export const verticals: VerticalProfile[] = [
             },
             {
                 title: 'No-double-booking online link for consults & cleanings',
-                detail: 'Put /book/{slug} on your Facebook Page "Book Now" button and print a "Book Online" QR desk standee. Non-overlapping slots and buffer times stay enforced by default, with .ics / Google Calendar reminders and pre-visit allergy intake.',
+                detail: 'Put your booking link on your Facebook Page "Book Now" button and print a "Book Online" QR desk standee. Non-overlapping slots and buffer times stay enforced by default, with .ics / Google Calendar reminders and pre-visit allergy intake.',
             },
             {
                 title: 'Philippine HMO claims, recall & oral care retail',
@@ -362,7 +362,7 @@ export const verticals: VerticalProfile[] = [
                 problem:
                     'Pet owners message on Messenger and Viber asking for open grooming or checkup slots all day.',
                 resolution:
-                    'Send your /book/{slug} link so owners pick a duration and preferred slot on their phone—email optional, shared household numbers allowed.',
+                    'Send your online booking link so owners pick a duration and preferred slot on their phone—email optional, shared household numbers allowed.',
             },
             {
                 problem:
@@ -437,7 +437,7 @@ export const verticals: VerticalProfile[] = [
             },
             {
                 title: 'Shareable online booking for eye exams & consults',
-                detail: 'Publish /book/{slug} on Facebook and SMS replies so patients reserve exam windows strictly inside store hours and lunch breaks—with FLX- reference codes and Google Calendar / .ics handoff.',
+                detail: 'Publish your booking link on Facebook and SMS replies so patients reserve exam windows strictly inside store hours and lunch breaks—with FLX- reference codes and Google Calendar / .ics handoff.',
             },
             {
                 title: 'Deposits, HMO receivables & lens care retail',
@@ -450,7 +450,7 @@ export const verticals: VerticalProfile[] = [
                 problem:
                     'Walk-in frame shoppers and scheduled refraction exams compete for the same exam room.',
                 resolution:
-                    'Let patients reserve eye-exam slots via /book/{slug} respecting lunch breaks and buffers, with instant FLX- confirmations.',
+                    'Let patients reserve eye-exam slots via online booking respecting lunch breaks and buffers, with instant FLX- confirmations.',
             },
             {
                 problem:
@@ -525,7 +525,7 @@ export const verticals: VerticalProfile[] = [
             },
             {
                 title: 'Controlled online booking with hours & capacity rules',
-                detail: 'Share /book/{slug} with channel tracking (?src=fb|ig|sms|qr), bounded max advance days, blocked holidays, symmetric buffer times, and strict no-double-booking by default (or optional concurrent slots).',
+                detail: 'Share your booking link with channel tracking (?src=fb|ig|sms|qr), bounded max advance days, blocked holidays, symmetric buffer times, and strict no-double-booking by default (or optional concurrent slots).',
             },
             {
                 title: 'Audited records, HMO receivables & optional retail',
@@ -538,7 +538,7 @@ export const verticals: VerticalProfile[] = [
                 problem:
                     'Dental-only clinic apps force awkward medical labels and inflexible booking rules onto non-dental desks.',
                 resolution:
-                    'Rename core labels and configure your own hours, breaks, holidays, buffer times, and overlap rules on /book/{slug}.',
+                    'Rename core labels and configure your own hours, breaks, holidays, buffer times, and overlap rules for online booking.',
             },
             {
                 problem:

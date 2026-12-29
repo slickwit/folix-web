@@ -32,7 +32,7 @@ export const coreFeatures: CoreFeature[] = [
     },
     {
         id: 'online-booking',
-        kicker: 'Online Booking (/book/{slug})',
+        kicker: 'Online Booking',
         title: 'Shareable mobile booking link for Facebook, IG, Messenger & SMS',
         description:
             'Let clients pick a service and open slot on a bounded 7-column month calendar without downloading an app. Choose Request-to-Book or Instant Confirm with strict no-double-booking by default.',
